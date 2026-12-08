@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "Subpt": [
+      "SUBPT.g.cs",
+      "SubptMain.Text.g.cs",
+      "SubptMain.g.cs"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "Brief": [
+      "BIGGER.g.cs",
+      "BRIEF.g.cs",
+      "BriefMain.Text.g.cs",
+      "BriefMain.g.cs",
+      "DISPLY.g.cs",
+      "DISTIM.g.cs",
+      "FILTEM.g.cs",
+      "GETNAM.g.cs",
+      "INC.g.cs",
+      "MAKNAM.g.cs",
+      "MCHBOC.g.cs",
+      "OBJACT.g.cs",
+      "OBJADD.g.cs",
+      "OBJCF1.g.cs",
+      "OBJCF2.g.cs",
+      "OBJCHK.g.cs",
+      "OBJCMP.g.cs",
+      "OBJFND.g.cs",
+      "OBJGET.g.cs",
+      "OBJINL.g.cs",
+      "OBJMOD.g.cs",
+      "OBJNTH.g.cs",
+      "OBJNXT.g.cs",
+      "OBJREM.g.cs",
+      "OBJSBC.g.cs",
+      "OBJSBF.g.cs",
+      "OBJSET.g.cs",
+      "OBJSIZ.g.cs",
+      "OBJVAL.g.cs",
+      "PRNAME.g.cs",
+      "RNDEM.g.cs",
+      "WRITIT.g.cs"
+    ]
+  }
+}

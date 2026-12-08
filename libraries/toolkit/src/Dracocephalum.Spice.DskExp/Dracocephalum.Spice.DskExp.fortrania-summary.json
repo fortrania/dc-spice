@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.DskExp",
+  "ownBytes": 1408,
+  "reachBytes": 381592,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "DskExp",
+      "namespace": "Dracocephalum.Spice.DskExp",
+      "class": "DskExpMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"USAGE","line":597,"arguments":[],"deepest":{"bytes":6514,"chain":"USAGE TOSTDO STDIO SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

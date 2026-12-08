@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.Cookbook.Tictoc",
+  "ownBytes": 72,
+  "reachBytes": 380256,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Tictoc",
+      "namespace": "Dracocephalum.Spice.Cookbook.Tictoc",
+      "class": "TictocMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

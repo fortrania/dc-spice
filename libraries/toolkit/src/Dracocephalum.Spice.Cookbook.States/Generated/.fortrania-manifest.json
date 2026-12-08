@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "States": [
+      "STATES.g.cs",
+      "StatesMain.Text.g.cs",
+      "StatesMain.g.cs"
+    ]
+  }
+}

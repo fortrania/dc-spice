@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.Cookbook.Simple",
+  "ownBytes": 880,
+  "reachBytes": 381064,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Simple",
+      "namespace": "Dracocephalum.Spice.Cookbook.Simple",
+      "class": "SimpleMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

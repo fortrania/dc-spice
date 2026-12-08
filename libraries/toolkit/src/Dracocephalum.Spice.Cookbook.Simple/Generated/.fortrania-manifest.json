@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "Simple": [
+      "SIMPLE.g.cs",
+      "SimpleMain.Text.g.cs",
+      "SimpleMain.g.cs"
+    ]
+  }
+}

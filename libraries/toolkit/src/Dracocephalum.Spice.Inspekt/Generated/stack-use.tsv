@@ -1,0 +1,107 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Dracocephalum.Spice.Inspekt	Inspekt	BGROUP_1	0	5386	False	False	BGROUP_1 > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CHUNK	32	5418	False	False	CHUNK > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLADV	0	5386	False	False	CLADV > SSIZEC > ENCHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLGAC	0	6252	False	False	CLGAC > NSPCHT > TIMOUT > TTRANS > UNITIM > ELEMC > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLGAI	0	6252	False	False	CLGAI > NSPCHT > TIMOUT > TTRANS > UNITIM > ELEMC > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLGQAL	0	1070	False	False	CLGQAL > CHKOUT > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLMGR	0	0	False	False	CLMGR
+Dracocephalum.Spice.Inspekt	Inspekt	CLN2ID	0	5386	False	False	CLN2ID > SSIZEC > ENCHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLNCMP	0	10414	False	False	CLNCMP > EKNELT > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLNEW	0	5386	False	False	CLNEW > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLNID	0	5386	False	False	CLNID > SSIZEC > ENCHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLNUM	0	5386	False	False	CLNUM > SSIZEC > ENCHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLPAC	0	6252	False	False	CLPAC > NSPCHT > TIMOUT > TTRANS > UNITIM > ELEMC > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLPAI	0	5386	False	False	CLPAI > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLPVAL	0	10414	False	False	CLPVAL > EKGC > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLQ2ID	0	0	False	False	CLQ2ID
+Dracocephalum.Spice.Inspekt	Inspekt	CLSCOP	0	23819	False	False	CLSCOP > ZZEKENCD > ZZEKTRES > ZZEKTCNV > SCPARS > SCPART > SCPR01 > ZZSCUP01 > ZZSCAD01 > SCLD01 > DTPOOL > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLSPEL	0	5905	False	False	CLSPEL > BESTWD > MSPELD > MATCHE > REMSUB > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLSROW	0	1070	False	False	CLSROW > CHKOUT > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	CLUNLD	0	5386	False	False	CLUNLD > SSIZEC > ENCHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	DOHELP	0	8449	False	False	DOHELP > SUBTEX > PROC > VAR > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	EXPAND	272	5661	False	False	EXPAND > SWAPAC > CYACIP > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	FETCHA	0	6252	False	False	FETCHA > CLGAI > NSPCHT > TIMOUT > TTRANS > UNITIM > ELEMC > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	FGROUP_1	0	5386	False	False	FGROUP_1 > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	FMTDP	132	5552	False	False	FMTDP > DPFMT > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	FMTINT	132	5552	False	False	FMTINT > DPFMT > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	FMTTIM	212	6581	False	False	FMTTIM > SCE2S > SCDECD > SCFMT > SCFM01 > ZZSCUP01 > ZZSCAD01 > SCLD01 > DTPOOL > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	HLPINT	0	6342	False	False	HLPINT > NICEPR_1 > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	HLPMEN	0	0	False	False	HLPMEN
+Dracocephalum.Spice.Inspekt	Inspekt	HLPSIZ	0	0	False	False	HLPSIZ
+Dracocephalum.Spice.Inspekt	Inspekt	HLPTXT	0	5386	False	False	HLPTXT > SCARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	INSPEKT	0	24026	False	False	INSPEKT > _INSPEKT_base > CMLOOP > INSPKN > NSPFND > CLSCOP > ZZEKENCD > ZZEKTRES > ZZEKTCNV > SCPARS > SCPART > SCPR01 > ZZSCUP01 > ZZSCAD01 > SCLD01 > DTPOOL > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	INSPKN	0	23819	False	False	INSPKN > NSPFND > CLSCOP > ZZEKENCD > ZZEKTRES > ZZEKTCNV > SCPARS > SCPART > SCPR01 > ZZSCUP01 > ZZSCAD01 > SCLD01 > DTPOOL > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	KERMAN	0	0	False	False	KERMAN
+Dracocephalum.Spice.Inspekt	Inspekt	LIST	281	5794	False	False	LIST > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	LITER	228	5635	False	False	LITER > PARAMS > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NAMXPN	513	6765	False	False	NAMXPN > CLGAC > NSPCHT > TIMOUT > TTRANS > UNITIM > ELEMC > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPCHT	304	6252	False	False	NSPCHT > TIMOUT > TTRANS > UNITIM > ELEMC > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPDEL	172	10586	False	False	NSPDEL > WRTNPR > CLNCMP > EKNELT > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPEKC	0	11381	False	False	NSPEKC > NSPSHC > DASRFR > ZZDASRFR > ZZDDHPPF > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPEKS	0	6921	False	False	NSPEKS > DASFNH > ZZDDHFNH > ZZDDHF2H > ZZDDHMNM > ZZDDHPPF > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPFLG	352	10766	False	False	NSPFLG > CLNCMP > EKNELT > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPFND	0	23819	False	False	NSPFND > CLSCOP > ZZEKENCD > ZZEKTRES > ZZEKTCNV > SCPARS > SCPART > SCPR01 > ZZSCUP01 > ZZSCAD01 > SCLD01 > DTPOOL > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPFRP	0	10414	False	False	NSPFRP > CLPVAL > EKGC > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPFRW	0	0	False	False	NSPFRW
+Dracocephalum.Spice.Inspekt	Inspekt	NSPHI	172	5558	False	False	NSPHI > NSPGST > ZZNSPPOK > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPHLP	1	8450	False	False	NSPHLP > DOHELP > SUBTEX > PROC > VAR > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPINT	318	6660	False	False	NSPINT > HLPINT > NICEPR_1 > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPLD	0	14067	False	False	NSPLD > EKLEF > DASCLS > DASSDR > DASADI > DASCUD > DASRRI > ZZDASGRI > ZZDDHHLU > ZZDDHGTU > GETLUN > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPSET	0	7492	False	False	NSPSET > M2CHCK > META_2 > M2GMCH > M2MTCH > BESTWD > MSPELD > MATCHE > REMSUB > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPSHC	3887	11381	False	False	NSPSHC > DASRFR > ZZDASRFR > ZZDDHPPF > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPSHO	0	11381	False	False	NSPSHO > NSPEKC > NSPSHC > DASRFR > ZZDASRFR > ZZDDHPPF > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPTAB	6266	16681	False	False	NSPTAB > TABRPT > NSPTV > CLPVAL > EKGC > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPTV	1	10415	False	False	NSPTV > CLPVAL > EKGC > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPULD	0	14067	False	False	NSPULD > EKUEF > EKCLS > DASCLS > DASSDR > DASADI > DASCUD > DASRRI > ZZDASGRI > ZZDDHHLU > ZZDDHGTU > GETLUN > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	NSPVRB	328	10742	False	False	NSPVRB > CLNCMP > EKNELT > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	OTHER	264	5777	False	False	OTHER > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	PARAM	1584	7097	False	False	PARAM > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	PARAMS	21	5407	False	False	PARAMS > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	PREP	0	5386	False	False	PREP > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	PREPRC	0	0	False	False	PREPRC
+Dracocephalum.Spice.Inspekt	Inspekt	PROC	32	8449	False	False	PROC > VAR > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	SETCHR	0	5386	False	False	SETCHR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	SIZE	0	5407	False	False	SIZE > PARAMS > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	SUBTEX	0	8449	False	False	SUBTEX > PROC > VAR > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	TEMPB	4	5390	False	False	TEMPB > PAGPUT > NSPWLN > WRITLN > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	TITLE	276	5789	False	False	TITLE > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	TOKENS	5	5513	False	False	TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	VAR	2904	8417	False	False	VAR > TOKENS > CUTSTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	WRTNPR	0	10414	False	False	WRTNPR > CLNCMP > EKNELT > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	WRTPRS	0	10414	False	False	WRTPRS > CLNCMP > EKNELT > ZZEKJSRT > ZZEKVCMP > ZZEKECMP > ZZEKRSD > ZZEKRD08 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP000	0	12	False	False	ZZHLP000 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP001	0	12	False	False	ZZHLP001 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP002	0	12	False	False	ZZHLP002 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP003	0	12	False	False	ZZHLP003 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP004	0	12	False	False	ZZHLP004 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP005	0	12	False	False	ZZHLP005 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP006	0	12	False	False	ZZHLP006 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP007	0	12	False	False	ZZHLP007 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP008	0	12	False	False	ZZHLP008 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP009	0	12	False	False	ZZHLP009 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP010	0	12	False	False	ZZHLP010 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP011	0	12	False	False	ZZHLP011 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP012	0	12	False	False	ZZHLP012 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP013	0	12	False	False	ZZHLP013 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP014	0	12	False	False	ZZHLP014 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP015	0	12	False	False	ZZHLP015 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP016	0	12	False	False	ZZHLP016 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP017	0	12	False	False	ZZHLP017 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP018	0	12	False	False	ZZHLP018 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP019	0	12	False	False	ZZHLP019 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP020	0	12	False	False	ZZHLP020 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP021	0	12	False	False	ZZHLP021 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP022	0	12	False	False	ZZHLP022 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP023	0	12	False	False	ZZHLP023 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP024	0	12	False	False	ZZHLP024 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP025	0	12	False	False	ZZHLP025 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP026	0	12	False	False	ZZHLP026 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP027	0	12	False	False	ZZHLP027 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP028	0	12	False	False	ZZHLP028 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP029	0	12	False	False	ZZHLP029 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP030	0	12	False	False	ZZHLP030 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP031	0	12	False	False	ZZHLP031 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	ZZHLP032	0	12	False	False	ZZHLP032 > REPMC > ZZREPSUB > SUMAI
+Dracocephalum.Spice.Inspekt	Inspekt	_INSPEKT_base	207	24026	False	False	_INSPEKT_base > CMLOOP > INSPKN > NSPFND > CLSCOP > ZZEKENCD > ZZEKTRES > ZZEKTCNV > SCPARS > SCPART > SCPR01 > ZZSCUP01 > ZZSCAD01 > SCLD01 > DTPOOL > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.Inspekt	Inspekt	_INSPEKT_windows	207	24026	False	False	_INSPEKT_windows > CMLOOP > INSPKN > NSPFND > CLSCOP > ZZEKENCD > ZZEKTRES > ZZEKTCNV > SCPARS > SCPART > SCPR01 > ZZSCUP01 > ZZSCAD01 > SCLD01 > DTPOOL > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR

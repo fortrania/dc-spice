@@ -1,0 +1,5 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Dracocephalum.Spice.MsopCK	MsopCK	LINROT_M	168	5682	False	False	LINROT_M > RAXISA > M2Q > ISROT > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.MsopCK	MsopCK	MKFCLK	0	5420	False	False	MKFCLK > DPFMT > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.MsopCK	MsopCK	MSOPCK	286	17163	False	False	MSOPCK > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.MsopCK	MsopCK	ZZMCKDMP	0	8833	False	False	ZZMCKDMP > CKGR02 > DAFGDA > DAFGDR > ZZDAFGDR > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR

@@ -1,0 +1,35 @@
+<Project>
+
+  <!--
+    What every library built on the toolkit shares in its build: each
+    project of libraries/toolkit imports this file, and each library built
+    on it will.
+
+    The version comes first, one for every library, so that each release
+    builds them all together: the toolkit's number, then ApiVersion, which
+    goes up when what any of them offers a caller breaks, then the release
+    under it, by the rule PENDING.md sets out in "The toolkit's version
+    leads every version here". ToolkitVersion is
+    written by the toolkit's translation from what its sources give in
+    TKVRSN, 67 for N0067, and is not changed by hand. The other two parts
+    are ours; a new toolkit starts them again at 0.
+  -->
+  <PropertyGroup>
+    <ToolkitVersion>67</ToolkitVersion>
+    <ApiVersion>0</ApiVersion>
+    <ReleaseNumber>0</ReleaseNumber>
+    <VersionPrefix>$(ToolkitVersion).$(ApiVersion).$(ReleaseNumber)</VersionPrefix>
+  </PropertyGroup>
+
+  <!--
+    The translation is committed, so a build compiles it as it lies and
+    translates nothing: it needs neither NAIF's sources nor a download, on a
+    developer's machine as on a server. Translating again is asked for, by
+    -p:FortraniaTranslate=ifChanged or always, and is committed on its own:
+    docs/rules/translated-code.md.
+  -->
+  <PropertyGroup>
+    <FortraniaTranslate Condition="'$(FortraniaTranslate)' == ''">never</FortraniaTranslate>
+  </PropertyGroup>
+
+</Project>

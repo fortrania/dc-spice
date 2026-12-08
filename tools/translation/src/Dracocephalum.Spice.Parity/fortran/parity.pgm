@@ -1,0 +1,132 @@
+C     SPDX-License-Identifier: Apache-2.0
+C
+C     This repository's own program, not part of the SPICE Toolkit. It
+C     calls some thirty of the toolkit's routines over forty epochs and
+C     prints each value they compute to 17 significant digits, so that
+C     two builds of the same sources can be compared to the bit: the
+C     translation's and the reference compiler's. The kernels it reads
+C     are made as it runs, by the toolkit's test utilities.
+C
+      PROGRAM PARITY
+      IMPLICIT NONE
+      DOUBLE PRECISION      UNITIM
+      DOUBLE PRECISION      VSEP
+      DOUBLE PRECISION      ET,     LT,     STATE  ( 6 )
+      DOUBLE PRECISION      ROT    ( 3, 3 ), XFORM ( 6, 6 )
+      DOUBLE PRECISION      Q      ( 4 ),   A1,    A2,    A3
+      DOUBLE PRECISION      AXIS   ( 3 ),   ANGLE
+      DOUBLE PRECISION      V      ( 3 ),   W     ( 3 )
+      DOUBLE PRECISION      R,     LON,    LAT,   ALT,   COLAT
+      DOUBLE PRECISION      ELTS   ( 8 ),   PV    ( 6 )
+      DOUBLE PRECISION      SPOINT ( 3 ),   TRGEPC, SRFVEC ( 3 )
+      DOUBLE PRECISION      X
+      INTEGER               HANDLE, I, J, K
+      CHARACTER*40          UTC
+      CHARACTER*8           TARG   ( 4 )
+      CHARACTER*8           ABC    ( 3 )
+      DATA TARG / 'MOON', 'MARS', 'JUPITER', 'SUN' /
+      DATA ABC  / 'NONE', 'LT', 'CN+S' /
+
+      CALL TSTLSK
+      CALL TSTPCK ( 'parity.tpc', .TRUE., .FALSE. )
+      CALL TSTSPK ( 'parity.bsp', .TRUE., HANDLE )
+
+      CALL STR2ET ( '1995 JAN 1 12:34:56.789', ET )
+      CALL PARPUT ( 'STR2ET', 1, ET )
+      CALL STR2ET ( '2004-06-11T19:32:00.123456', ET )
+      CALL PARPUT ( 'STR2ET', 1, ET )
+      X = UNITIM ( ET, 'TDB', 'TAI' )
+      CALL PARPUT ( 'UNITIM', 1, X )
+      X = UNITIM ( ET, 'TDB', 'JDTDB' )
+      CALL PARPUT ( 'UNITIM', 1, X )
+
+      DO I = 0, 39
+         ET = -4.9D8 + DBLE ( I ) * 2.4D7 + 0.123456789D0 * I
+         CALL ET2UTC ( ET, 'ISOC', 6, UTC )
+         WRITE ( *, '(A)' ) 'ET2UTC ' // UTC
+
+         DO J = 1, 4
+            DO K = 1, 3
+               CALL SPKEZR ( TARG(J), ET, 'J2000', ABC(K), 'EARTH',
+     .                       STATE, LT )
+               CALL PARPUT ( 'SPKEZR', 6, STATE )
+               CALL PARPUT ( 'LT', 1, LT )
+            END DO
+         END DO
+
+         CALL PXFORM ( 'IAU_EARTH', 'J2000', ET, ROT )
+         CALL PARPUT ( 'PXFORM', 9, ROT )
+         CALL SXFORM ( 'IAU_MARS', 'ECLIPJ2000', ET, XFORM )
+         CALL PARPUT ( 'SXFORM', 36, XFORM )
+
+         CALL M2Q ( ROT, Q )
+         CALL PARPUT ( 'M2Q', 4, Q )
+         CALL Q2M ( Q, ROT )
+         CALL PARPUT ( 'Q2M', 9, ROT )
+         CALL M2EUL ( ROT, 3, 1, 3, A1, A2, A3 )
+         CALL PARPUT ( 'M2EUL', 1, A1 )
+         CALL PARPUT ( 'M2EUL', 1, A2 )
+         CALL PARPUT ( 'M2EUL', 1, A3 )
+         CALL EUL2M ( A3, A2, A1, 1, 2, 3, ROT )
+         CALL PARPUT ( 'EUL2M', 9, ROT )
+         CALL RAXISA ( ROT, AXIS, ANGLE )
+         CALL PARPUT ( 'RAXISA', 3, AXIS )
+         CALL PARPUT ( 'RAXISA', 1, ANGLE )
+         CALL AXISAR ( AXIS, ANGLE * 0.7D0, ROT )
+         CALL PARPUT ( 'AXISAR', 9, ROT )
+
+         CALL SPKPOS ( 'MOON', ET, 'IAU_EARTH', 'NONE', 'EARTH',
+     .                 V, LT )
+         CALL RECGEO ( V, 6378.14D0, 1.0D0 / 298.257D0, LON, LAT, ALT )
+         CALL PARPUT ( 'RECGEO', 1, LON )
+         CALL PARPUT ( 'RECGEO', 1, LAT )
+         CALL PARPUT ( 'RECGEO', 1, ALT )
+         CALL GEOREC ( LON, LAT, ALT, 6378.14D0, 1.0D0 / 298.257D0, W )
+         CALL PARPUT ( 'GEOREC', 3, W )
+         CALL RECLAT ( V, R, LON, LAT )
+         CALL PARPUT ( 'RECLAT', 1, R )
+         CALL PARPUT ( 'RECLAT', 1, LON )
+         CALL PARPUT ( 'RECLAT', 1, LAT )
+         CALL RECSPH ( V, R, COLAT, LON )
+         CALL PARPUT ( 'RECSPH', 1, COLAT )
+         CALL SPKPOS ( 'SUN', ET, 'IAU_EARTH', 'NONE', 'EARTH',
+     .                 W, LT )
+         X = VSEP ( V, W )
+         CALL PARPUT ( 'VSEP', 1, X )
+         CALL TWOVEC ( V, 1, W, 2, ROT )
+         CALL PARPUT ( 'TWOVEC', 9, ROT )
+
+         CALL SPKEZR ( 'MOON', ET, 'J2000', 'NONE', 'EARTH',
+     .                 STATE, LT )
+         CALL OSCELT ( STATE, ET, 3.986004418D5, ELTS )
+         CALL PARPUT ( 'OSCELT', 8, ELTS )
+         CALL CONICS ( ELTS, ET + 86400.0D0 * I, PV )
+         CALL PARPUT ( 'CONICS', 6, PV )
+         CALL PROP2B ( 3.986004418D5, STATE, 3600.0D0 * I, PV )
+         CALL PARPUT ( 'PROP2B', 6, PV )
+
+         CALL SUBPNT ( 'NEAR POINT/ELLIPSOID', 'EARTH', ET,
+     .                 'IAU_EARTH', 'LT+S', 'MOON',
+     .                 SPOINT, TRGEPC, SRFVEC )
+         CALL PARPUT ( 'SUBPNT', 3, SPOINT )
+         CALL PARPUT ( 'SUBPNT', 1, TRGEPC )
+         CALL PARPUT ( 'SUBPNT', 3, SRFVEC )
+      END DO
+
+      CALL SPKUEF ( HANDLE )
+      CALL KILFIL ( 'parity.bsp' )
+      END
+
+C
+C     Prints values under a label, one a line, each with its place.
+C
+      SUBROUTINE PARPUT ( LABEL, N, VALUES )
+      IMPLICIT NONE
+      CHARACTER*(*)         LABEL
+      INTEGER               N
+      DOUBLE PRECISION      VALUES ( N )
+      INTEGER               I
+      DO I = 1, N
+         WRITE ( *, '(A,1X,I2,1X,1PE25.16E3)' ) LABEL, I, VALUES(I)
+      END DO
+      END

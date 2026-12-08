@@ -1,0 +1,18 @@
+{
+  "sources": {
+    "FrmDiff": [
+      "CHWCML.g.cs",
+      "CKCOVR.g.cs",
+      "DPSTRP.g.cs",
+      "DR2STR.g.cs",
+      "ET2STR.g.cs",
+      "FRMDIFF.g.cs",
+      "FrmDiffMain.Text.g.cs",
+      "FrmDiffMain.g.cs",
+      "GETQAV.g.cs",
+      "LDKLST.g.cs",
+      "RTDIFF.g.cs",
+      "SC01S2D.g.cs"
+    ]
+  }
+}

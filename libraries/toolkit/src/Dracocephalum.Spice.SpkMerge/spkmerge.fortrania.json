@@ -1,0 +1,23 @@
+{
+  // The SPICE Toolkit's program spkmerge, translated from NAIF's
+  // FORTRAN 77 sources by Fortrania into this folder when a build asks for
+  // it, against the toolkit's library it calls into. Paths are taken from
+  // this file's folder. The sources are never part of the repository: cache/
+  // at its root is ignored, and is filled from NAIF's own server when it is
+  // not there. A local link in its place is used as it is.
+  "variables": {
+    "SpiceLinux": {
+      "path": "../../../../cache/N0067/PC_Linux_64bit",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/misc/tspice/N0067/PC_Linux_64bit/tspice.tar",
+      "sha256": "5ee6d1c6435586023c02c08410bed833dbd78e58a88e76b5fb4a3bb91d85b306",
+      "strip": 1
+    }
+  },
+
+  // Generated/ beside this file, which is committed as it is written.
+  "output": ".",
+
+  "sources": [
+    { "name": "SpkMerge", "class": "SpkMergeMain", "files": [ { "paths": [ "$(SpiceLinux)/src/spkmerge/*.f", "$(SpiceLinux)/src/spkmerge/spkmerge.pgm" ] } ] }
+  ]
+}

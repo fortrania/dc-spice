@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "Chronos": [
+      "CHRONOS.g.cs",
+      "CRCNST.g.cs",
+      "CRONOS.g.cs",
+      "ChronosMain.Text.g.cs",
+      "ChronosMain.g.cs",
+      "DSPLAY.g.cs",
+      "LS.g.cs",
+      "LSTMID.g.cs",
+      "SPEAKR.g.cs"
+    ]
+  }
+}

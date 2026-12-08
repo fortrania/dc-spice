@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.Parity",
+  "ownBytes": 760,
+  "reachBytes": 1928288,
+  "references": ["Dracocephalum.Spice.TSpice","Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Parity",
+      "namespace": "Dracocephalum.Spice.Parity",
+      "class": "ParityMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.TSpice.TestUtil"],
+      "procedures": [
+        {"name":"PARPUT","line":123,"arguments":[{"name":"LABEL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"N","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"VALUES","kind":"array","type":"doublePrecision","rank":1,"uses":"read"}],"deepest":{"bytes":0,"chain":"PARPUT","isRecursive":false}}
+      ]
+    }
+  ]
+}

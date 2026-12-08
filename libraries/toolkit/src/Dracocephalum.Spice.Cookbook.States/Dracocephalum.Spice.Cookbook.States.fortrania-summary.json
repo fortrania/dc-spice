@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.Cookbook.States",
+  "ownBytes": 0,
+  "reachBytes": 380184,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "States",
+      "namespace": "Dracocephalum.Spice.Cookbook.States",
+      "class": "StatesMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

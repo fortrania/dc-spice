@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <!-- Translated code works on pointers, as the FORTRAN worked on addresses. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dracocephalum.Fortrania.Build" PrivateAssets="all" />
+    <PackageReference Include="Dracocephalum.Fortrania.Runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The translated test program, for its test utilities, which make the
+         kernels the program reads, and the library through it. Both
+         translate as they build from NAIF's sources: this project is in no
+         solution, so that no build of a solution downloads them. -->
+    <ProjectReference Include="../../../../libraries/toolkit/src/Dracocephalum.Spice.TSpice/Dracocephalum.Spice.TSpice.csproj" />
+  </ItemGroup>
+
+</Project>

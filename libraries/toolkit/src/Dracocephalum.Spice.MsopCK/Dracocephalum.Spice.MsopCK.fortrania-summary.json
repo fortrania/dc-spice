@@ -1,0 +1,20 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.MsopCK",
+  "ownBytes": 456,
+  "reachBytes": 380640,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "MsopCK",
+      "namespace": "Dracocephalum.Spice.MsopCK",
+      "class": "MsopCKMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"LINROT_M","line":3,"arguments":[{"name":"INIT","kind":"array","type":"doublePrecision","rank":2,"uses":"read"},{"name":"FINAL","kind":"array","type":"doublePrecision","rank":2,"uses":"read"},{"name":"FRAC","kind":"variable","type":"doublePrecision","rank":0,"uses":"read"},{"name":"R","kind":"array","type":"doublePrecision","rank":2,"uses":"written"},{"name":"SCLDAV","kind":"array","type":"doublePrecision","rank":1,"uses":"written"}],"deepest":{"bytes":5682,"chain":"LINROT_M RAXISA M2Q ISROT SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"MKFCLK","line":3,"arguments":[{"name":"SCLK","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"SCID","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"REFET","kind":"variable","type":"doublePrecision","rank":0,"uses":"read"},{"name":"MADEBY","kind":"variable","type":"character","rank":0,"uses":"read"}],"deepest":{"bytes":5420,"chain":"MKFCLK DPFMT SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"ZZMCKDMP","line":3,"arguments":[{"name":"CKFILE","kind":"variable","type":"character","rank":0,"uses":"read"}],"deepest":{"bytes":8833,"chain":"ZZMCKDMP CKGR02 DAFGDA DAFGDR ZZDAFGDR ZZXLATED SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

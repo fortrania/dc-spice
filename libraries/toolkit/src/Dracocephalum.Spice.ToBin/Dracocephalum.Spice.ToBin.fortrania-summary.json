@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.ToBin",
+  "ownBytes": 256,
+  "reachBytes": 380440,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "ToBin",
+      "namespace": "Dracocephalum.Spice.ToBin",
+      "class": "ToBinMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"ZZCONVTB","line":3,"arguments":[{"name":"TXTFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"ARCH","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"TYPE","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"BINFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"NUMBER","kind":"variable","type":"integer","rank":0,"uses":"read"}],"deepest":{"bytes":24707,"chain":"ZZCONVTB DASTB DASCLS DASSDR DASADI DASCUD DASRRI ZZDASGRI ZZDDHHLU ZZDDHGTU GETLUN SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

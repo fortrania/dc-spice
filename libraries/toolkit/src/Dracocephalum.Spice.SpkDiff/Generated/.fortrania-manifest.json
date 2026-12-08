@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "SpkDiff": [
+      "CHWCML.g.cs",
+      "DR2STR.g.cs",
+      "GETSTA.g.cs",
+      "LDKLST.g.cs",
+      "SPKDIFF.g.cs",
+      "STDIFF.g.cs",
+      "SpkDiffMain.Text.g.cs",
+      "SpkDiffMain.g.cs"
+    ]
+  }
+}

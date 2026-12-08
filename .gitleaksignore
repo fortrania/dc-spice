@@ -1,0 +1,5 @@
+# What the secret scan takes for a secret and is none, each by its fingerprint.
+#
+# A keyword of an instrument kernel in an example NAIF wrote in the header of
+# VUPACK, carried into the translation as every comment is.
+libraries/toolkit/src/Dracocephalum.Spice.Toolkit/Generated/SpiceLib/VUPACK.g.cs:generic-api-key:191

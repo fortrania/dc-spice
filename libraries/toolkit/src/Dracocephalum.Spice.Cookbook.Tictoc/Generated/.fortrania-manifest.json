@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "Tictoc": [
+      "TICTOC.g.cs",
+      "TictocMain.Text.g.cs",
+      "TictocMain.g.cs"
+    ]
+  }
+}

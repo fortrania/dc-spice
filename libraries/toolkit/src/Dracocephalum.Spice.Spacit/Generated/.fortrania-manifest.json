@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "Spacit": [
+      "CKGSS.g.cs",
+      "CKWSS.g.cs",
+      "GETCHR.g.cs",
+      "GETINT.g.cs",
+      "PCKGSS.g.cs",
+      "PCKWSS.g.cs",
+      "SPAB2T.g.cs",
+      "SPACIT.g.cs",
+      "SPALOG.g.cs",
+      "SPARDC.g.cs",
+      "SPASUM.g.cs",
+      "SPAT2B.g.cs",
+      "SPKGSS.g.cs",
+      "SPKWSS.g.cs",
+      "SUMCK.g.cs",
+      "SUMEK.g.cs",
+      "SUMPCK.g.cs",
+      "SUMSPK.g.cs",
+      "SpacitMain.Text.g.cs",
+      "SpacitMain.g.cs",
+      "ZZCONVTB.g.cs"
+    ]
+  }
+}

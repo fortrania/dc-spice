@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "DskBrief": [
+      "ATTCMP.g.cs",
+      "CORTAB.g.cs",
+      "DSKB04.g.cs",
+      "DSKBRIEF.g.cs",
+      "DSKD04.g.cs",
+      "DSKI04.g.cs",
+      "DSPDSC.g.cs",
+      "DSPGAP.g.cs",
+      "DskBriefMain.Text.g.cs",
+      "DskBriefMain.g.cs",
+      "GRPSEG.g.cs",
+      "PRCINF.g.cs",
+      "SUM02.g.cs",
+      "SUM04.g.cs"
+    ]
+  }
+}

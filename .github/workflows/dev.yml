@@ -1,0 +1,82 @@
+# Builds and tests every pull request that changes what the build reads,
+# as a dev build: one that is published nowhere. Nothing this pipeline
+# does can reach a registry, which is what makes it safe to run on any
+# change anyone proposes.
+#
+# Copied from agentics/templates/dev.yml, with build.yml beside it. The
+# list under `on:` is the repository's own; the rest is used as it is.
+# agentics/rules/delivery/github.md has the reasons.
+name: Dev
+
+on:
+  pull_request:
+    # What the build reads, and nothing else. A change that touches none of
+    # these starts no run, so a change to a document builds nothing.
+    # agentics/rules/scrub.md checks the list against the tree.
+    paths:
+      # The pipeline itself, and the steps it shares.
+      - .github/workflows/dev.yml
+      - .github/workflows/build.yml
+      - .github/workflows/parity.yml
+      # What every project inherits from the root, and what decides the
+      # bytes of a checkout.
+      - .editorconfig
+      - .gitattributes
+      - BannedSymbols.txt
+      - Directory.Build.props
+      - Directory.Build.targets
+      - Directory.Packages.props
+      - global.json
+      - nuget.config
+      - Packaging.props
+      - StyleCop.props
+      - stylecop.json
+      - stylecop.ruleset
+      - Tests.props
+      - Version.props
+      # What is packed beside the assemblies.
+      - LICENSE
+      - NOTICE
+      # All the code: each category folder, with its components.
+      - 'libraries/**'
+      - 'tools/**'
+      # No document is built. One that is packed, or read by a build, is
+      # named after this line, which then no longer takes it away.
+      - '!**/*.md'
+      # A package's own page, which is packed, and the terms of a component
+      # that holds what is translated, which are its package's licence.
+      - 'libraries/**/PACKAGE.md'
+      - 'libraries/**/LICENSE.md'
+
+# A newer push to a pull request makes the run for the older one pointless.
+concurrency:
+  group: dev-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    # TEMPORARY, 1 of 3: to read the Fortrania packages, ci versions that
+    # another repository publishes to the host's registry. The other two
+    # are in build.yml, and all three go with Fortrania's first release;
+    # TODO.md has the entry.
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/build.yml
+    with:
+      build-kind: dev
+
+  # What the translation computes, beside what the reference compiler's
+  # build computes. The toolkit's own test families are not run here:
+  # they are run on a developer's machine, tools/translation/README.md.
+  parity:
+    name: Parity
+    # TEMPORARY, as above: the same packages are restored.
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/parity.yml

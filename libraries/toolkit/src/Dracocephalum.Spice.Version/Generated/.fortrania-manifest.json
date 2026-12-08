@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "Version": [
+      "VERSION.g.cs",
+      "VersionMain.Text.g.cs",
+      "VersionMain.g.cs"
+    ]
+  }
+}

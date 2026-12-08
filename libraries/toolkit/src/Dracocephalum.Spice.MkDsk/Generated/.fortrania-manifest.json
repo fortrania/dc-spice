@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "MkDsk": [
+      "ADDCOM.g.cs",
+      "EXTMSI.g.cs",
+      "MAKVTX.g.cs",
+      "MKDSK.g.cs",
+      "MKGRID.base.g.cs",
+      "MKGRID.g.cs",
+      "MKGRID.windows.g.cs",
+      "MKVARR.g.cs",
+      "MkDskMain.Text.g.cs",
+      "MkDskMain.g.cs",
+      "PRCINF.g.cs",
+      "PRCSET.g.cs",
+      "PRSCML.g.cs",
+      "RC2COR.g.cs",
+      "RDFFDI.g.cs",
+      "RDFFPL.base.g.cs",
+      "RDFFPL.g.cs",
+      "RDFFPL.windows.g.cs",
+      "RDGRD5.g.cs",
+      "WRTDSK.g.cs",
+      "ZZPSXTNT.base.g.cs",
+      "ZZPSXTNT.g.cs",
+      "ZZPSXTNT.windows.g.cs",
+      "ZZTRGNVX.base.g.cs",
+      "ZZTRGNVX.g.cs",
+      "ZZTRGNVX.windows.g.cs",
+      "ZZVOXSCL.base.g.cs",
+      "ZZVOXSCL.g.cs",
+      "ZZVOXSCL.windows.g.cs",
+      "ZZWSEG02.base.g.cs",
+      "ZZWSEG02.g.cs",
+      "ZZWSEG02.windows.g.cs"
+    ]
+  }
+}

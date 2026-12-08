@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "ToBin": [
+      "TOBIN.g.cs",
+      "ToBinMain.Text.g.cs",
+      "ToBinMain.g.cs",
+      "ZZCONVTB.g.cs"
+    ]
+  }
+}

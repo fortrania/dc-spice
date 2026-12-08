@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.Cookbook.Subpt",
+  "ownBytes": 808,
+  "reachBytes": 380992,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Subpt",
+      "namespace": "Dracocephalum.Spice.Cookbook.Subpt",
+      "class": "SubptMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

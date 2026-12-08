@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.Commnt",
+  "ownBytes": 0,
+  "reachBytes": 380184,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Commnt",
+      "namespace": "Dracocephalum.Spice.Commnt",
+      "class": "CommntMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"CLCOMM","line":3,"arguments":[],"deepest":{"bytes":16877,"chain":"CLCOMM SPCAC DAFARR DAFBFS DAFGSR ZZDAFGSR ZZXLATED SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

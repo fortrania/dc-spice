@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Translated code works on pointers, as the FORTRAN worked on addresses. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- A program and no package: it is handed out with the toolkit's other
+         programs as files of a release: PENDING.md, Three components, and
+         every project of the toolkit translated. -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dracocephalum.Fortrania.Build" PrivateAssets="all" />
+    <PackageReference Include="Dracocephalum.Fortrania.Runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Dracocephalum.Spice.Toolkit/Dracocephalum.Spice.Toolkit.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- TEMPORARY: cross-component project reference. Components reference each
+         other as packages (agentics/rules/layout.md); this one is for the build
+         alone, and TODO.md has what is to become of it. -->
+    <ProjectReference Include="../../../../tools/translation/src/Dracocephalum.Spice.Translation/Dracocephalum.Spice.Translation.csproj"
+                      ReferenceOutputAssembly="false"
+                      OutputItemType="FortraniaPlugin" />
+  </ItemGroup>
+
+</Project>

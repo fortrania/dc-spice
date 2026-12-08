@@ -1,0 +1,12 @@
+{
+  "sources": {
+    "MsopCK": [
+      "LINROT_M.g.cs",
+      "MKFCLK.g.cs",
+      "MSOPCK.g.cs",
+      "MsopCKMain.Text.g.cs",
+      "MsopCKMain.g.cs",
+      "ZZMCKDMP.g.cs"
+    ]
+  }
+}

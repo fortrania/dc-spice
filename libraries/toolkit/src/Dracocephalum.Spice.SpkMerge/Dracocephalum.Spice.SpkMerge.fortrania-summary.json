@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.SpkMerge",
+  "ownBytes": 208,
+  "reachBytes": 380392,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "SpkMerge",
+      "namespace": "Dracocephalum.Spice.SpkMerge",
+      "class": "SpkMergeMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"CPARSE","line":3,"arguments":[{"name":"KWDSYM","kind":"array","type":"character","rank":1,"uses":"none"},{"name":"KWDPTR","kind":"array","type":"integer","rank":1,"uses":"none"},{"name":"KWDVAL","kind":"array","type":"character","rank":1,"uses":"none"},{"name":"HEAD","kind":"variable","type":"character","rank":0,"uses":"none"},{"name":"LINE","kind":"variable","type":"character","rank":0,"uses":"none"},{"name":"EOC","kind":"variable","type":"logical","rank":0,"uses":"none"},{"name":"CMDSYM","kind":"array","type":"character","rank":1,"uses":"none"},{"name":"CMDPTR","kind":"array","type":"integer","rank":1,"uses":"none"},{"name":"CMDVAL","kind":"array","type":"character","rank":1,"uses":"none"},{"name":"ERR","kind":"variable","type":"logical","rank":0,"uses":"none"},{"name":"REASON","kind":"variable","type":"character","rank":0,"uses":"none"},{"name":"LINNUM","kind":"variable","type":"integer","rank":0,"uses":"none"}],"deepest":{"bytes":5386,"chain":"CPARSE SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"CPERR","line":1384,"arguments":[{"name":"REASON","kind":"variable","type":"character","rank":0,"uses":"written"},{"name":"LINNUM","kind":"variable","type":"integer","rank":0,"uses":"written"}],"deepest":{"bytes":0,"chain":"CPERR","isRecursive":false}},
+        {"name":"EVALCP","line":796,"arguments":[{"name":"LINE","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"EOC","kind":"variable","type":"logical","rank":0,"uses":"read"},{"name":"CMDSYM","kind":"array","type":"character","rank":1,"uses":"read, written"},{"name":"CMDPTR","kind":"array","type":"integer","rank":1,"uses":"read, written"},{"name":"CMDVAL","kind":"array","type":"character","rank":1,"uses":"read, written"},{"name":"ERR","kind":"variable","type":"logical","rank":0,"uses":"written"}],"deepest":{"bytes":6520,"chain":"EVALCP CRTPTR SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"INITCP","line":485,"arguments":[{"name":"KWDSYM","kind":"array","type":"character","rank":1,"uses":"read"},{"name":"KWDPTR","kind":"array","type":"integer","rank":1,"uses":"read"},{"name":"KWDVAL","kind":"array","type":"character","rank":1,"uses":"read"},{"name":"HEAD","kind":"variable","type":"character","rank":0,"uses":"read"}],"deepest":{"bytes":5386,"chain":"INITCP CARDC DECHAR SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"RDCMD","line":3,"arguments":[{"name":"CMDFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"CMDSYM","kind":"array","type":"character","rank":1,"uses":"read, written"},{"name":"CMDPTR","kind":"array","type":"integer","rank":1,"uses":"read, written"},{"name":"CMDVAL","kind":"array","type":"character","rank":1,"uses":"read, written"}],"deepest":{"bytes":6520,"chain":"RDCMD EVALCP CRTPTR SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"WRDNLN","line":3,"arguments":[{"name":"K","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"V","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"I","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"UNIT","kind":"variable","type":"integer","rank":0,"uses":"read"}],"deepest":{"bytes":5386,"chain":"WRDNLN WRITLN SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

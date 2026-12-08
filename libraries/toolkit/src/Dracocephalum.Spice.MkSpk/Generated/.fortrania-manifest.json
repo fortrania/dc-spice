@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "MkSpk": [
+      "CHCKDO.g.cs",
+      "CMLARG.g.cs",
+      "MKSPK.g.cs",
+      "MkSpkMain.Text.g.cs",
+      "MkSpkMain.g.cs",
+      "PARSDO.g.cs",
+      "REDBUF.g.cs",
+      "REORBD.g.cs",
+      "SETELM.g.cs",
+      "SETUP.g.cs",
+      "TLE2SPK.g.cs"
+    ]
+  }
+}

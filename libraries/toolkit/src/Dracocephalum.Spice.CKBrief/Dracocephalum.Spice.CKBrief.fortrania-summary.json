@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.CKBrief",
+  "ownBytes": 52088,
+  "reachBytes": 432272,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "CKBrief",
+      "namespace": "Dracocephalum.Spice.CKBrief",
+      "class": "CKBriefMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"DISPSM","line":3,"arguments":[{"name":"NOBJ","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"IDS","kind":"array","type":"integer","rank":1,"uses":"read, written"},{"name":"TSTRTS","kind":"array","type":"doublePrecision","rank":1,"uses":"read"},{"name":"TENDS","kind":"array","type":"doublePrecision","rank":1,"uses":"read"},{"name":"AVFS","kind":"array","type":"integer","rank":1,"uses":"read"},{"name":"FRAMES","kind":"array","type":"integer","rank":1,"uses":"read"},{"name":"TOUT","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"FDSP","kind":"variable","type":"logical","rank":0,"uses":"read"},{"name":"TDSP","kind":"variable","type":"logical","rank":0,"uses":"read"},{"name":"GDSP","kind":"variable","type":"logical","rank":0,"uses":"read"},{"name":"NDSP","kind":"variable","type":"logical","rank":0,"uses":"read"}],"deepest":{"bytes":8417,"chain":"DISPSM PRINST TIMECN SCDECD SCFMT SCFM01 ZZSCUP01 ZZSCAD01 SCLD01 DTPOOL SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"FIXUNI","line":3,"arguments":[],"deepest":{"bytes":5386,"chain":"FIXUNI SWPOOL CARDC DECHAR SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"PRINSR","line":446,"arguments":[],"deepest":{"bytes":0,"chain":"PRINSR","isRecursive":false}},
+        {"name":"PRINST","line":3,"arguments":[{"name":"ID","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"TBEGIN","kind":"variable","type":"doublePrecision","rank":0,"uses":"read"},{"name":"TEND","kind":"variable","type":"doublePrecision","rank":0,"uses":"read"},{"name":"AVFLAG","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"FRAME","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"TOUT","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"FDSP","kind":"variable","type":"logical","rank":0,"uses":"read"},{"name":"TDSP","kind":"variable","type":"logical","rank":0,"uses":"read"},{"name":"GDSP","kind":"variable","type":"logical","rank":0,"uses":"read"},{"name":"NDSP","kind":"variable","type":"logical","rank":0,"uses":"read"}],"deepest":{"bytes":7905,"chain":"PRINST TIMECN SCDECD SCFMT SCFM01 ZZSCUP01 ZZSCAD01 SCLD01 DTPOOL SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"REPMCW","line":3,"arguments":[{"name":"IN","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"MARKER","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"VALUE","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"WIDTH","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"OUT","kind":"variable","type":"character","rank":0,"uses":"read, written"}],"deepest":{"bytes":5398,"chain":"REPMCW REPSUB SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}},
+        {"name":"TIMECN","line":3,"arguments":[{"name":"TCONV","kind":"variable","type":"doublePrecision","rank":0,"uses":"read"},{"name":"IDS","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"TOUT","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"LINET","kind":"variable","type":"character","rank":0,"uses":"read, written"}],"deepest":{"bytes":6369,"chain":"TIMECN SCDECD SCFMT SCFM01 ZZSCUP01 ZZSCAD01 SCLD01 DTPOOL SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+# Compares what the toolkit computes in its translation with what the
+# reference compiler's build of the same sources computes: the program of
+# tools/translation, Dracocephalum.Spice.Parity, and its script. dev.yml
+# and ci.yml call it, and nothing is deployed that does not pass it.
+#
+# As it is called, it needs no compiler and none of NAIF's sources: the
+# translation is committed, and the script compares its output with the
+# reference build's output kept in the repository for the runner's system.
+#
+# Started by hand, it makes those kept outputs again: it downloads NAIF's
+# sources, builds them with the reference compiler, and leaves the two
+# outputs as an artifact, to be committed by a pull request. They are
+# numbers the toolkit computes. The sources themselves are in no artifact
+# and no cache: PENDING.md, What a pipeline here may carry.
+#
+# This file is the repository's own, and no copy of a template's.
+name: Parity
+
+on:
+  workflow_call:
+    inputs:
+      # Whether the reference build's outputs are made again and kept as
+      # an artifact; otherwise the translation is compared with those the
+      # repository has.
+      keep:
+        required: false
+        type: boolean
+        default: false
+      # The runner, for a system other than the pipelines' own: its kept
+      # outputs are compared with, or made, there.
+      runner:
+        required: false
+        type: string
+        default: ubuntu-latest
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: The runner the reference build is made on.
+        required: false
+        type: string
+        default: ubuntu-latest
+
+# No permissions are named here for a call: a called workflow has what
+# the job that calls it was given. Started by hand it has the same two.
+permissions:
+  contents: read
+  packages: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  PROGRAM: tools/translation/src/Dracocephalum.Spice.Parity
+  # Started by hand, the outputs are always made again.
+  KEEP: ${{ github.event_name == 'workflow_dispatch' || inputs.keep }}
+
+jobs:
+  compare:
+    name: Translation and reference build
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    # One shell on every system: the script is a POSIX one, and Windows'
+    # runner has such a shell beside its own.
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # What computed the values: a mathematical library may take another
+      # way through its code on another processor, so a difference found
+      # one day can be laid beside a change of the machine.
+      - name: Name the processor
+        run: |
+          grep -m 1 'model name' /proc/cpuinfo 2> /dev/null || sysctl -n machdep.cpu.brand_string 2> /dev/null || echo "The processor's name was not found."
+          uname -srm
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      # TEMPORARY, as in build.yml, 2 of 3 there: to read the Fortrania
+      # packages, ci versions that another repository publishes to the
+      # host's registry. It goes with Fortrania's first release; TODO.md
+      # has the entry.
+      - name: Point the restore at the host's registry
+        env:
+          PACKAGES: 'Dracocephalum.Fortrania*'
+        run: |
+          sed -e 's|</packageSources>|  <add key="github" value="https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" />\n  </packageSources>|' \
+              -e 's|</packageSourceMapping>|  <packageSource key="github">\n      <package pattern="'"$PACKAGES"'" />\n    </packageSource>\n  </packageSourceMapping>\n  <packageSourceCredentials>\n    <github>\n      <add key="Username" value="token" />\n      <add key="ClearTextPassword" value="%GITHUB_PACKAGES_TOKEN%" />\n    </github>\n  </packageSourceCredentials>|' \
+              nuget.config > nuget.local.config
+          grep -q 'key="github"' nuget.local.config && grep -q '<packageSourceCredentials>' nuget.local.config || { echo "nuget.config has changed shape; the registry was not added whole."; exit 1; }
+          printf '%s\n' '<Project>' '  <PropertyGroup>' '    <RestoreConfigFile>$(MSBuildThisFileDirectory)nuget.local.config</RestoreConfigFile>' '  </PropertyGroup>' '</Project>' > Build.local.props
+      - name: Restore
+        # TEMPORARY, as in build.yml, 3 of 3 there: the run's own token,
+        # under the name the file reads. No secret is stored.
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ github.token }}
+        run: dotnet restore "$PROGRAM" --locked-mode
+      # Only where the outputs are made again. The reference compiler
+      # comes from the machine: the runner's image has it, and a runner
+      # that does not installs it.
+      - name: Find the reference compiler
+        if: env.KEEP == 'true'
+        run: |
+          command -v gfortran > /dev/null 2>&1 || { [ "$RUNNER_OS" = Linux ] && sudo apt-get update && sudo apt-get install -y gfortran; }
+          gfortran --version | head -n 1
+      # A build that translates downloads NAIF's sources into cache/,
+      # each checked against the hash the settings name; the native build
+      # is made from them. What it translates again is not kept.
+      - name: Download NAIF's sources
+        if: env.KEEP == 'true'
+        run: dotnet build libraries/toolkit/src/Dracocephalum.Spice.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
+      - name: Build
+        run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
+      # A level of optimization that has nothing to be compared with fails
+      # the script: it never passes for having compared nothing.
+      - name: Compare
+        if: env.KEEP != 'true'
+        run: sh "$PROGRAM/parity.sh"
+      - name: Build natively, compare, and keep the outputs
+        if: env.KEEP == 'true'
+        run: sh "$PROGRAM/parity.sh" --keep
+      # The two outputs and nothing else: the path names them, so that no
+      # source and no build of one can come to be uploaded with them.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && env.KEEP == 'true'
+        with:
+          name: parity-reference
+          path: |
+            tools/translation/src/Dracocephalum.Spice.Parity/reference/*/gfortran-O0.txt
+            tools/translation/src/Dracocephalum.Spice.Parity/reference/*/gfortran-O2.txt
+          if-no-files-found: error
+          retention-days: 7

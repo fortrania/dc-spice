@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "Commnt": [
+      "CLCOMM.g.cs",
+      "COMMNT.g.cs",
+      "CommntMain.Text.g.cs",
+      "CommntMain.g.cs"
+    ]
+  }
+}

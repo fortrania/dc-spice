@@ -1,0 +1,11 @@
+{
+  // This repository's own program that prints what the toolkit computes, to
+  // be compared with the reference compiler's build of the same sources. It
+  // is translated by Fortrania as the project builds, and
+  // calls into the toolkit's translation as the test program does.
+  "output": "$(IntermediateOutput)/fortrania",
+
+  "sources": [
+    { "name": "Parity", "class": "ParityMain", "files": [ { "paths": [ "fortran/parity.pgm" ] } ] }
+  ]
+}

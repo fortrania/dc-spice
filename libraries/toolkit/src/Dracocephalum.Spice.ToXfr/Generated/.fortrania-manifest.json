@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "ToXfr": [
+      "TOXFR.g.cs",
+      "ToXfrMain.Text.g.cs",
+      "ToXfrMain.g.cs"
+    ]
+  }
+}

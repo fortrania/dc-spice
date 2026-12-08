@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.Version",
+  "ownBytes": 1072,
+  "reachBytes": 381256,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Version",
+      "namespace": "Dracocephalum.Spice.Version",
+      "class": "VersionMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": []
+    }
+  ]
+}

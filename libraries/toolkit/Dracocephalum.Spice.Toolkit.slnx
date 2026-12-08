@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dracocephalum.Spice.Toolkit/Dracocephalum.Spice.Toolkit.csproj" />
+    <Project Path="src/Dracocephalum.Spice.TSpice/Dracocephalum.Spice.TSpice.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Brief/Dracocephalum.Spice.Brief.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Chronos/Dracocephalum.Spice.Chronos.csproj" />
+    <Project Path="src/Dracocephalum.Spice.CKBrief/Dracocephalum.Spice.CKBrief.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Commnt/Dracocephalum.Spice.Commnt.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Cookbook.Simple/Dracocephalum.Spice.Cookbook.Simple.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Cookbook.States/Dracocephalum.Spice.Cookbook.States.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Cookbook.Subpt/Dracocephalum.Spice.Cookbook.Subpt.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Cookbook.Tictoc/Dracocephalum.Spice.Cookbook.Tictoc.csproj" />
+    <Project Path="src/Dracocephalum.Spice.DskBrief/Dracocephalum.Spice.DskBrief.csproj" />
+    <Project Path="src/Dracocephalum.Spice.DskExp/Dracocephalum.Spice.DskExp.csproj" />
+    <Project Path="src/Dracocephalum.Spice.FrmDiff/Dracocephalum.Spice.FrmDiff.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Inspekt/Dracocephalum.Spice.Inspekt.csproj" />
+    <Project Path="src/Dracocephalum.Spice.MkDsk/Dracocephalum.Spice.MkDsk.csproj" />
+    <Project Path="src/Dracocephalum.Spice.MkSpk/Dracocephalum.Spice.MkSpk.csproj" />
+    <Project Path="src/Dracocephalum.Spice.MsopCK/Dracocephalum.Spice.MsopCK.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Spacit/Dracocephalum.Spice.Spacit.csproj" />
+    <Project Path="src/Dracocephalum.Spice.SpkDiff/Dracocephalum.Spice.SpkDiff.csproj" />
+    <Project Path="src/Dracocephalum.Spice.SpkMerge/Dracocephalum.Spice.SpkMerge.csproj" />
+    <Project Path="src/Dracocephalum.Spice.ToBin/Dracocephalum.Spice.ToBin.csproj" />
+    <Project Path="src/Dracocephalum.Spice.ToXfr/Dracocephalum.Spice.ToXfr.csproj" />
+    <Project Path="src/Dracocephalum.Spice.Version/Dracocephalum.Spice.Version.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Dracocephalum.Spice.Toolkit.Tests/Dracocephalum.Spice.Toolkit.Tests.csproj" />
+  </Folder>
+</Solution>

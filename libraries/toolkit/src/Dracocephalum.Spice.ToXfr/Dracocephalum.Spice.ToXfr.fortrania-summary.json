@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Dracocephalum.Spice.ToXfr",
+  "ownBytes": 0,
+  "reachBytes": 380184,
+  "references": ["Dracocephalum.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "ToXfr",
+      "namespace": "Dracocephalum.Spice.ToXfr",
+      "class": "ToXfrMain",
+      "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
+      "procedures": []
+    }
+  ]
+}

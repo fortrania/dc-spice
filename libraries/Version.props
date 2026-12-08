@@ -1,0 +1,13 @@
+<Project>
+
+  <!--
+    The version of every package built beneath this folder is the toolkit's,
+    which Toolkit.props beside this file holds and the translation's plugin
+    keeps: 67.0.0 for N0067, by the rule PENDING.md sets out in "The
+    toolkit's version leads every version here". Packaging.props at the root
+    looks for the nearest Version.props above a project, finds this one
+    before the root's, and appends what the kind of build asks for.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)Toolkit.props" />
+
+</Project>

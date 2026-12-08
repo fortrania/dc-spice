@@ -1,0 +1,42 @@
+{
+  // The SPICE Toolkit's test program and its test utilities, translated from
+  // NAIF's FORTRAN 77 sources by Fortrania into this folder when a build asks
+  // for it, against the toolkit's library it calls into. Paths are taken from
+  // this file's folder. The sources are never part of the repository: cache/
+  // at its root is ignored, and is filled from NAIF's own server when it is
+  // not there, a folder for each platform's test package, named as NAIF names
+  // it. A local link in its place is used as it is.
+  "variables": {
+    "SpiceLinux": {
+      "path": "../../../../cache/N0067/PC_Linux_64bit",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/misc/tspice/N0067/PC_Linux_64bit/tspice.tar",
+      "sha256": "5ee6d1c6435586023c02c08410bed833dbd78e58a88e76b5fb4a3bb91d85b306",
+      "strip": 1
+    },
+    "SpiceWindows": {
+      "path": "../../../../cache/N0067/PC_Windows_64bit",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/misc/tspice/N0067/PC_Windows_64bit/tspice.tar",
+      "sha256": "9fee60398fd9272402ffb11bf39e7c6b6f4263a98df90c868ce3b8a460eab7b3",
+      "strip": 1
+    }
+  },
+
+  // Generated/ beside this file, which is committed as it is written.
+  "output": ".",
+
+  "sources": [
+    { "name": "TestUtil", "files": [ { "paths": [ "$(SpiceLinux)/src/testutil/*.f" ] } ] },
+    {
+      "name": "TSpice",
+      "class": "TSpiceMain",
+      "files": [
+        // Linux's copy is the base. Windows' copies of two families expect
+        // what that platform does: F_ZZASC2 which text kernels it refuses for
+        // their line endings, and F_DNEARP one case more. The Intel Mac's
+        // differ from Linux's in no family.
+        { "paths": [ "$(SpiceLinux)/src/tspice/*.f", "$(SpiceLinux)/src/tspice/*.pgm" ] },
+        { "paths": [ "$(SpiceWindows)/src/tspice/f_zzasc2.for", "$(SpiceWindows)/src/tspice/f_dnearp.for" ], "osPlatform": "windows" }
+      ]
+    }
+  ]
+}

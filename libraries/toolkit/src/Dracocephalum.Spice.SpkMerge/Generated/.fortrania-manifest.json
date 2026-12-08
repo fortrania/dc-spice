@@ -1,0 +1,12 @@
+{
+  "sources": {
+    "SpkMerge": [
+      "CPARSE.g.cs",
+      "RDCMD.g.cs",
+      "SPKMERGE.g.cs",
+      "SpkMergeMain.Text.g.cs",
+      "SpkMergeMain.g.cs",
+      "WRDNLN.g.cs"
+    ]
+  }
+}

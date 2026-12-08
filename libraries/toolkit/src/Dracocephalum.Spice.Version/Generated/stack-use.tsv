@@ -1,0 +1,2 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Dracocephalum.Spice.Version	Version	VERSION	1065	6459	False	False	VERSION > TOSTDO > STDIO > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR

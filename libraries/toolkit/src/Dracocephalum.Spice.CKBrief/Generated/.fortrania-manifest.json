@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "CKBrief": [
+      "CKBRIEF.g.cs",
+      "CKBriefMain.Text.g.cs",
+      "CKBriefMain.g.cs",
+      "DISPSM.g.cs",
+      "FIXUNI.g.cs",
+      "PRINST.g.cs",
+      "REPMCW.g.cs",
+      "TIMECN.g.cs"
+    ]
+  }
+}

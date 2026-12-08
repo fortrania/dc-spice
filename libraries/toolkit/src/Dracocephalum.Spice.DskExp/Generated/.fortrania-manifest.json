@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "DskExp": [
+      "DSKEXP.g.cs",
+      "DskExpMain.Text.g.cs",
+      "DskExpMain.g.cs",
+      "USAGE.g.cs"
+    ]
+  }
+}

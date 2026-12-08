@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "Kcobt3pnOdO0A+6CKiMHZdTEluJpsfxiV20axtZdmfBQnDmiWTKPJADlgAfdTuKNAnVarrkJa0UEGwuOo91muw=="
+      },
+      "StyleCop.Analyzers": {
+        "type": "Direct",
+        "requested": "[1.3.180, )",
+        "resolved": "1.3.180",
+        "contentHash": "/TDyrO3tUJOsnyTazvaX+qwwBt4aixQLNLtxmkyWQZE94IOZ9PnClHrwKUVn/NSXdXUUWrKMHTtlxUkZ1F8JWg=="
+      },
+      "dracocephalum.spice.toolkit": {
+        "type": "Project",
+        "dependencies": {
+          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.134, )"
+        }
+      },
+      "dracocephalum.spice.tspice": {
+        "type": "Project",
+        "dependencies": {
+          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.134, )",
+          "Dracocephalum.Spice.Toolkit": "[67.0.0-dev, )"
+        }
+      },
+      "Dracocephalum.Fortrania.Runtime": {
+        "type": "CentralTransitive",
+        "requested": "[0.1.0-ci.134, )",
+        "resolved": "0.1.0-ci.134",
+        "contentHash": "v2pC7kazH9Po4jBoOyKlfRsWbJoxPMgjYRJdJhuy3XV0VZuRAadSKs5muOm92Ai7x24UHb/mrfNkWAJQGQOPzQ=="
+      }
+    }
+  }
+}

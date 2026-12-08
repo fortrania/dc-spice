@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Translated code works on pointers, as the FORTRAN worked on addresses. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>An unofficial machine translation to C# of NASA's SPICE Toolkit N0067, made with Fortrania. Not a product of NASA, Caltech/JPL or NAIF, and not supported by them.</Description>
+    <PackageTags>spice;ephemerides;astrodynamics;unofficial;translation</PackageTags>
+    <!-- Two sets of terms, which the component's LICENSE.md sets out; the
+         repository's own licence, which Packaging.props names for every
+         package, covers only part of this one, so the file is named in its
+         place and the Apache License's text packed beside it, as LICENSE. -->
+    <PackageLicenseExpression></PackageLicenseExpression>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../LICENSE.md" Pack="true" PackagePath="" Visible="false" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dracocephalum.Fortrania.Build" PrivateAssets="all" />
+    <PackageReference Include="Dracocephalum.Fortrania.Runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- TEMPORARY: cross-component project reference. Components reference each
+         other as packages (agentics/rules/layout.md); this one is for the build
+         alone, and TODO.md has what is to become of it. -->
+    <ProjectReference Include="../../../../tools/translation/src/Dracocephalum.Spice.Translation/Dracocephalum.Spice.Translation.csproj"
+                      ReferenceOutputAssembly="false"
+                      OutputItemType="FortraniaPlugin" />
+  </ItemGroup>
+
+</Project>

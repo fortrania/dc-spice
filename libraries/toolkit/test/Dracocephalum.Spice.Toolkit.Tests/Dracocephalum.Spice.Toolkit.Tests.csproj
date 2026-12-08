@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Translated code takes addresses, so a test that calls it gives them. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Dracocephalum.Spice.Toolkit/Dracocephalum.Spice.Toolkit.csproj" />
+  </ItemGroup>
+
+</Project>
