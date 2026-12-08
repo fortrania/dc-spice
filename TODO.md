@@ -9,15 +9,6 @@ undecided adds it here rather than mentioning it once in a conversation.
 
 ## Decisions pending
 
-- [ ] **The default branch has no server-side protection.** The repository
-      is private, and the host refuses the shipped ruleset on a private
-      repository under its free plan. The merge settings are applied:
-      squash only, branch deleted on merge. Until this is closed, the only
-      thing keeping changes off `main` is the rule never to commit there.
-      The options: a paid plan, making the repository public, or accepting
-      no gate. Close by: one of the first two, then
-      `gh api repos/<owner>/<name>/rulesets --input .github/rulesets/protect-main.json`.
-
 - [ ] **The committed reference to Fortrania is a `-ci.` version.** It has
       no release to name yet. Such a version is read from the host's
       registry and not from nuget.org, so the repository builds only where
