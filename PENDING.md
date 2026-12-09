@@ -180,6 +180,24 @@ is `ISpiceCore`'s, and what makes a context worth pooling is the kernels
 loaded into it; what happens to one whose borrower loaded or unloaded
 kernels is the first of the open questions there.
 
+**Kernels shared between threads are not this translation's to give.**
+Each context loads its own kernels, so a program that queries from
+several threads holds as many copies. A rework of the toolkit can
+divide its state in two, the loaded kernels shared by every thread and
+the errors, caches and open files one to a thread. That is a change to
+the toolkit's design, and a faithful translation keeps the design it is
+given. It would come here one of two ways:
+
+- **As something Fortrania does for any program**: state that is only
+  read after it is set up, kept once and seen by every context. Not
+  planned, and it would be Fortrania's plan before it is this
+  repository's.
+- **By translating a library that has that design**, once Fortrania
+  takes the Fortran such a library is written in, which is that of 2003
+  or later.
+
+Until either, the answer for several threads is a context each.
+
 ## Errors stay in the toolkit's error state until the managed boundary
 
 The reference toolkit does not throw. A routine that detects a fault records
@@ -349,6 +367,11 @@ comparison of the two builds is run again. What is left:
 - **The comparison over more of the library.** The program calls some 25
   routines; the routines that read binary kernels by segment type, the
   geometry finder and the DSK routines are hardly among them.
+- **Two contexts on two threads give what one gives.** The comparison
+  program run in two contexts at once, each on a thread of its own, and
+  each output compared with the one a single run gives, value for
+  value. It holds the claim that contexts share nothing: a variable the
+  translator kept in the wrong place would show here and nowhere else.
 - **Native outputs for macOS.** Windows', Linux's and FreeBSD's are
   kept; macOS's are made by `--keep` on a machine of that system, or by
   a runner of it given to `parity.yml`, where the mathematical library
