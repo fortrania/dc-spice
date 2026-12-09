@@ -12,7 +12,9 @@ native binaries: the toolkit's FORTRAN 77 sources are translated to C# by
 and runtime library this repository takes as packages, and a managed
 library is written over the translation. It is not a product of NASA, of
 Caltech/JPL or of NAIF, the Navigation and Ancillary Information Facility
-that maintains the toolkit, and NAIF does not support it.
+that maintains the toolkit, and NAIF does not support it. The repository is
+part of the [Fortrania organization](https://github.com/fortrania), with
+the translator and the other libraries translated with it.
 
 **Status: the translation works and is committed, and nothing is
 released.**
