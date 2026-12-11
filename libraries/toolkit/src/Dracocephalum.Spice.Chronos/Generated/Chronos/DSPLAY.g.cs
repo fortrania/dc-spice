@@ -439,7 +439,7 @@ public unsafe partial class ChronosMain
         //
         if (IsEqual(action, action_len, _text + 80 /* "STOP" */, 4))
         {
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.DSPLAY.Value, 0);
         }
 
         _SpiceLib.CHKOUT(_text + 8808 /* "DSPLAY" */, 6);

@@ -530,7 +530,7 @@ public unsafe partial class SpkDiffMain
             *count = count_value;
             *i = i_value;
             *nargs = nargs_value;
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CHWCML.Value, 0);
         }
 
         //

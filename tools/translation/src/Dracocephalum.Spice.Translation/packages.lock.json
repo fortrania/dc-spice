@@ -4,9 +4,9 @@
     "net10.0": {
       "Dracocephalum.Fortrania": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.134, )",
-        "resolved": "0.1.0-ci.134",
-        "contentHash": "RCf3zZVK0ZreNdHOIFjMflUt+lhkeDU2ugt9uQoAISP3xs6PMjg4xGEIL44LKr3rXaHYli/34UrStcIhuBuHug=="
+        "requested": "[0.1.0-ci.166, )",
+        "resolved": "0.1.0-ci.166",
+        "contentHash": "KXzxu+E4jliPRZYAYaw3X7HINnAAV/nBCz3G5AUDKJNlrpWziOGZNfJaXAhScYoE1ju1SHA5/quUJ9GPA5BFyQ=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",

@@ -336,7 +336,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
             }
 
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CMLARG.Value, 0);
         }
 
         //
@@ -378,7 +378,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
             }
 
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CMLARG.Value, 0);
         }
 
         //
@@ -493,7 +493,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
 
-                throw new FortranStopException();
+                throw new FortranStopException(this, ProgramUnits.CMLARG.Value, 0);
             }
             else
             {
@@ -821,7 +821,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
             }
 
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CMLARG.Value, 0);
         }
 
         //

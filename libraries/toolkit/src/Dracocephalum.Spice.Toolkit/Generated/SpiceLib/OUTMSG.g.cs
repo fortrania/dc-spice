@@ -37,12 +37,16 @@ public unsafe partial class SpiceLib
         byte* _state = _stateMemory.Allocate(408);
         byte* defmsg = _state + 80;
         int* first = (int*)(_state + 400);
+        new Span<byte>(defmsg, 80).Fill((byte)' ');
         Assign(defmsg + 0, 40, _text + 86888 /* "Oh, by the way:  The SPICELIB error hand" */, 40);
         Assign(defmsg + 40, 40, _text + 86936 /* "ling actions are USER-TAILORABLE.  You" */, 38);
+        new Span<byte>(defmsg + 80, 80).Fill((byte)' ');
         Assign(defmsg + 80, 40, _text + 86976 /* "can choose whether the Toolkit aborts or" */, 40);
         Assign(defmsg + 120, 40, _text + 87024 /* " continues when errors occur, which   " */, 38);
+        new Span<byte>(defmsg + 160, 80).Fill((byte)' ');
         Assign(defmsg + 160, 40, _text + 87064 /* "error messages to output, and where to s" */, 40);
         Assign(defmsg + 200, 40, _text + 87112 /* "end the output.  Please read the ERROR" */, 38);
+        new Span<byte>(defmsg + 240, 80).Fill((byte)' ');
         Assign(defmsg + 240, 40, _text + 87152 /* "\"Required Reading\" file, or see the rout" */, 40);
         Assign(defmsg + 280, 40, _text + 87200 /* "ines ERRACT, ERRDEV, and ERRPRT.      " */, 38);
         first[0] = 1;

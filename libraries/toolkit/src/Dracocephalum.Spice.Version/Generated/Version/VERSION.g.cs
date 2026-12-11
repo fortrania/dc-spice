@@ -318,7 +318,7 @@ public unsafe partial class VersionMain
         //
         _SpiceLib.BYEBYE(_text + 824 /* "SUCCESS" */, 7);
 
-        throw new FortranStopException();
+        throw new FortranStopException(this, ProgramUnits.VERSION.Value, 0);
     }
 
     private void _VERSION_with_arena()

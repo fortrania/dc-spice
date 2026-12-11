@@ -2150,7 +2150,7 @@ public unsafe partial class TSpiceMain
                                     *trgidx = trgidx_value;
                                     *usecn = usecn_value;
                                     *uselt = uselt_value;
-                                    throw new FortranStopException();
+                                    throw new FortranStopException(this, ProgramUnits.F_ILUMIN.Value, 0);
                                 }
 
                                 //
@@ -2214,7 +2214,7 @@ public unsafe partial class TSpiceMain
                                     *trgidx = trgidx_value;
                                     *usecn = usecn_value;
                                     *uselt = uselt_value;
-                                    throw new FortranStopException();
+                                    throw new FortranStopException(this, ProgramUnits.F_ILUMIN.Value, 0);
                                 }
 
                                 //

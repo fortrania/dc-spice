@@ -2447,7 +2447,7 @@ public unsafe partial class TSpiceMain
                             *refidx = refidx_value;
                             *trgidx = trgidx_value;
                             *isdsk = isdsk_value;
-                            throw new FortranStopException();
+                            throw new FortranStopException(this, ProgramUnits.F_LATSRF.Value, 0);
                         }
                     }
 

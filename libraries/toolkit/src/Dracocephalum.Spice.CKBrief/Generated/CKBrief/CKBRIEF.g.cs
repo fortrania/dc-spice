@@ -622,7 +622,7 @@ public unsafe partial class CKBriefMain
             *mixdfr = mixdfr_value;
             *fulbuf = fulbuf_value;
             *findex = findex_value;
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CKBRIEF.Value, 0);
         }
 
         //
@@ -867,7 +867,7 @@ public unsafe partial class CKBriefMain
             *mixdfr = mixdfr_value;
             *fulbuf = fulbuf_value;
             *findex = findex_value;
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CKBRIEF.Value, 0);
         }
 
         //
@@ -909,7 +909,7 @@ public unsafe partial class CKBriefMain
             *mixdfr = mixdfr_value;
             *fulbuf = fulbuf_value;
             *findex = findex_value;
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CKBRIEF.Value, 0);
         }
 
         //
@@ -1146,7 +1146,7 @@ public unsafe partial class CKBriefMain
             *mixdfr = mixdfr_value;
             *fulbuf = fulbuf_value;
             *findex = findex_value;
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CKBRIEF.Value, 0);
         }
 
         //
@@ -2005,7 +2005,7 @@ public unsafe partial class CKBriefMain
         *mixdfr = mixdfr_value;
         *fulbuf = fulbuf_value;
         *findex = findex_value;
-        throw new FortranStopException();
+        throw new FortranStopException(this, ProgramUnits.CKBRIEF.Value, 0);
     }
 
     private void _CKBRIEF_with_arena()

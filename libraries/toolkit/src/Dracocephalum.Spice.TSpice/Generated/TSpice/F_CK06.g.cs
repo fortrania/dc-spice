@@ -25894,7 +25894,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    throw new FortranStopException();
+                    throw new FortranStopException(this, ProgramUnits.F_CK06.Value, 0);
                 }
 
                 *delta = delta_value;
@@ -26436,7 +26436,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    throw new FortranStopException();
+                    throw new FortranStopException(this, ProgramUnits.F_CK06.Value, 0);
                 }
 
                 j_value = j_value + 1;
@@ -26762,7 +26762,7 @@ public unsafe partial class TSpiceMain
                     *skip = skip_value;
                     *subtyp = subtyp_value;
                     *sellst = sellst_value;
-                    throw new FortranStopException();
+                    throw new FortranStopException(this, ProgramUnits.F_CK06.Value, 0);
                 }
 
                 *delta = delta_value;
@@ -28886,7 +28886,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        throw new FortranStopException();
+                        throw new FortranStopException(this, ProgramUnits.F_CK06.Value, 0);
                     }
 
                     *delta = delta_value;
@@ -30011,7 +30011,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        throw new FortranStopException();
+                        throw new FortranStopException(this, ProgramUnits.F_CK06.Value, 0);
                     }
 
                     *delta = delta_value;
@@ -31292,7 +31292,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        throw new FortranStopException();
+                        throw new FortranStopException(this, ProgramUnits.F_CK06.Value, 0);
                     }
 
                     *delta = delta_value;
@@ -32435,7 +32435,7 @@ public unsafe partial class TSpiceMain
                         *skip = skip_value;
                         *subtyp = subtyp_value;
                         *sellst = sellst_value;
-                        throw new FortranStopException();
+                        throw new FortranStopException(this, ProgramUnits.F_CK06.Value, 0);
                     }
 
                     *delta = delta_value;
