@@ -550,15 +550,15 @@
       "dracocephalum.spice.translation": {
         "type": "Project",
         "dependencies": {
-          "Dracocephalum.Fortrania": "[0.1.0-ci.166, )",
+          "Dracocephalum.Fortrania": "[0.1.0-ci.172, )",
           "Microsoft.CodeAnalysis.CSharp": "[5.12.0, )"
         }
       },
       "Dracocephalum.Fortrania": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.166, )",
-        "resolved": "0.1.0-ci.166",
-        "contentHash": "KXzxu+E4jliPRZYAYaw3X7HINnAAV/nBCz3G5AUDKJNlrpWziOGZNfJaXAhScYoE1ju1SHA5/quUJ9GPA5BFyQ=="
+        "requested": "[0.1.0-ci.172, )",
+        "resolved": "0.1.0-ci.172",
+        "contentHash": "MUVJlW5FrXh/RJ7Y9L3bWGFWe5yfs2ohv/02DnP+CQGtEEvgjZ6+h1jViGS/+m+P8s8q3BPqVpD2RVuANi+L0w=="
       },
       "Microsoft.CodeAnalysis.CSharp": {
         "type": "CentralTransitive",
