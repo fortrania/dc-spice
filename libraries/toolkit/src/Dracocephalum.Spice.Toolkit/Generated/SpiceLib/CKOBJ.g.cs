@@ -549,14 +549,14 @@ public unsafe partial class SpiceLib
     private void _CKOBJ_with_arena(byte* ckfnm, int ckfnm_len, int* ids)
     {
         // CKOBJ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKOBJ_core(ckfnm, ckfnm_len, ids);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

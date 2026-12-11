@@ -449,14 +449,14 @@ public unsafe partial class ChronosMain
     private void _DSPLAY_with_arena(byte* what, int what_len, byte* action, int action_len)
     {
         // DSPLAY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSPLAY_core(what, what_len, action, action_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

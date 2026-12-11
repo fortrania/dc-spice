@@ -382,14 +382,14 @@ public unsafe partial class SpiceLib
     private void _STCF01_with_arena(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
     {
         // STCF01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _STCF01_core(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -752,14 +752,14 @@ public unsafe partial class SpiceLib
     private void _CKMP06_with_arena(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
     {
         // CKMP06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKMP06_core(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

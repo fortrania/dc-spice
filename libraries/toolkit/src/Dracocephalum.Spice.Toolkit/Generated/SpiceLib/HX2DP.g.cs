@@ -1060,14 +1060,14 @@ public unsafe partial class SpiceLib
     private void _HX2DP_with_arena(byte* @string, int string_len, double* number, int* error, byte* errmsg, int errmsg_len)
     {
         // HX2DP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _HX2DP_core(@string, string_len, number, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

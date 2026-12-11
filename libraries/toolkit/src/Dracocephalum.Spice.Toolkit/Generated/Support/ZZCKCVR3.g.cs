@@ -392,14 +392,14 @@ public unsafe partial class Support
     private void _ZZCKCVR3_with_arena(int* handle, int* arrbeg, int* arrend, double* schedl)
     {
         // ZZCKCVR3 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZCKCVR3_core(handle, arrbeg, arrend, schedl);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

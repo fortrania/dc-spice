@@ -533,14 +533,14 @@ public unsafe partial class SpiceLib
     private void _EUL2M_with_arena(double* angle3, double* angle2, double* angle1, int* axis3, int* axis2, int* axis1, double* r)
     {
         // EUL2M called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EUL2M_core(angle3, angle2, angle1, axis3, axis2, axis1, r);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

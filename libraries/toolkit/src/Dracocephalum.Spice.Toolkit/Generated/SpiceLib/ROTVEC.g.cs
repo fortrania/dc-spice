@@ -370,14 +370,14 @@ public unsafe partial class SpiceLib
     private void _ROTVEC_with_arena(double* v1, double* angle, int* iaxis, double* vout)
     {
         // ROTVEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ROTVEC_core(v1, angle, iaxis, vout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

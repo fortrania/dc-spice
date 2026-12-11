@@ -348,12 +348,18 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5872];
+            byte* _onStack = stackalloc byte[3872];
             _locals = _onStack;
         }
-        byte* idword = _locals + 3800;
-        byte* ifname = _locals + 3808;
-        byte* name = _locals + 3868;
+        byte* _large = _region.Start + 3872;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[2008];
+            _large = _largeOnStack;
+        }
+        byte* idword = _locals + 2800;
+        byte* ifname = _locals + 2808;
+        byte* name = _locals + 2868;
         double* buffer = (double*)_locals;
         double* dc = (double*)(_locals + 800);
         double* sum = (double*)(_locals + 1800);
@@ -367,14 +373,14 @@ public unsafe partial class SpiceLib
         int fward = 0;
         int handle = 0;
         int i = 0;
-        int* ic = (int*)(_locals + 2800);
+        int* ic = (int*)_large;
         int iostat = 0;
         int isize = 0;
         int lsize = 0;
         int nd = 0;
         int ni = 0;
         int found = 0;
-        byte* _s1 = _locals + 4868;
+        byte* _s1 = _large + 1000;
         int _i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int text_value = *text;
@@ -766,14 +772,14 @@ public unsafe partial class SpiceLib
     private void _DAFB2T_with_arena(byte* binary, int binary_len, int* text)
     {
         // DAFB2T called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFB2T_core(binary, binary_len, text);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

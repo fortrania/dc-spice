@@ -1432,14 +1432,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHOPN_with_arena(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
         // ZZDDHOPN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDDHOPN_core(fname, fname_len, method, method_len, arch, arch_len, handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1904,14 +1904,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHCLS_with_arena(int* handle, byte* arch, int arch_len, int* kill)
     {
         // ZZDDHCLS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDDHCLS_core(handle, arch, arch_len, kill);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2361,14 +2361,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHHLU_with_arena(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
         // ZZDDHHLU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDDHHLU_core(handle, arch, arch_len, @lock, unit);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2698,14 +2698,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHUNL_with_arena(int* handle, byte* arch, int arch_len)
     {
         // ZZDDHUNL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDDHUNL_core(handle, arch, arch_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -3411,14 +3411,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHFNH_with_arena(byte* fname, int fname_len, int* handle, int* found)
     {
         // ZZDDHFNH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDDHFNH_core(fname, fname_len, handle, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

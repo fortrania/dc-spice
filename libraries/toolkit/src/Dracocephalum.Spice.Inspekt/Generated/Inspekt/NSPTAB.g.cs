@@ -31,42 +31,42 @@ public unsafe partial class InspektMain
     private static void _NSPTAB_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         global::Dracocephalum.Spice.Toolkit.Support library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _NSPTAB_passes_FETCHA(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.FETCHA(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _NSPTAB_passes_NSPTV(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPTV(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -163,8 +163,14 @@ public unsafe partial class InspektMain
         byte* _locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[6272];
+            byte* _onStack = stackalloc byte[2400];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 2400;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[3872];
+            _large = _largeOnStack;
         }
         byte* line = _locals + 1732;
         byte* myline = _locals + 1902;
@@ -172,9 +178,9 @@ public unsafe partial class InspektMain
         byte* style = _locals + 2166;
         byte* lr = _locals + 2298;
         byte* name = _locals + 2330;
-        byte* spcial = _locals + 2362;
-        byte* type = _locals + 4314;
-        byte* text = _locals + 4346;
+        byte* spcial = _large;
+        byte* type = _locals + 2362;
+        byte* text = _large + 1952;
         int adjval = 0;
         int count = 0;
         int freqf = 0;
@@ -698,14 +704,14 @@ public unsafe partial class InspektMain
     private void _NSPTAB_with_arena(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
         // NSPTAB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NSPTAB_core(idlist, n, from, to, every, format, format_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

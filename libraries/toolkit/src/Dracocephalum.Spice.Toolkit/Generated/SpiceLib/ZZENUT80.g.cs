@@ -256,14 +256,14 @@ public unsafe partial class SpiceLib
     private void _ZZENUT80_with_arena(double* et, double* nutxf)
     {
         // ZZENUT80 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZENUT80_core(et, nutxf);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

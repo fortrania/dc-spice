@@ -656,14 +656,14 @@ public unsafe partial class SpiceLib
     private void _ZZEDTERM_with_arena(byte* type, int type_len, double* a, double* b, double* c, double* srcrad, double* srcpos, int* npts, double* trmpts)
     {
         // ZZEDTERM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEDTERM_core(type, type_len, a, b, c, srcrad, srcpos, npts, trmpts);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

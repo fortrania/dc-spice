@@ -463,14 +463,14 @@ public unsafe partial class SpacitMain
     private void _SPKWSS_with_arena(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
     {
         // SPKWSS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKWSS_core(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -1084,14 +1084,14 @@ public unsafe partial class SpiceLib
     private void _CKCOV_with_arena(byte* ckfnm, int ckfnm_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
         // CKCOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKCOV_core(ckfnm, ckfnm_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

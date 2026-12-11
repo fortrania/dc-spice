@@ -893,14 +893,14 @@ public unsafe partial class SpiceLib
     private void _ZZRYTLAT_with_arena(double* vertex, double* raydir, double* bounds, double* margin, int* nxpts, double* xpt)
     {
         // ZZRYTLAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZRYTLAT_core(vertex, raydir, bounds, margin, nxpts, xpt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

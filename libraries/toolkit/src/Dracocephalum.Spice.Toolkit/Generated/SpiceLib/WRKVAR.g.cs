@@ -329,14 +329,14 @@ public unsafe partial class SpiceLib
     private void _WRKVAR_with_arena(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
         // WRKVAR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _WRKVAR_core(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

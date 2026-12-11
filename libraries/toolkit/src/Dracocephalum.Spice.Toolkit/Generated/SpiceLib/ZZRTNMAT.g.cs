@@ -321,14 +321,14 @@ public unsafe partial class SpiceLib
     private void _ZZRTNMAT_with_arena(double* v, double* m)
     {
         // ZZRTNMAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZRTNMAT_core(v, m);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

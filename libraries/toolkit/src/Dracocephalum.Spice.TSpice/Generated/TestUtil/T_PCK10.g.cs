@@ -3404,14 +3404,14 @@ public unsafe partial class TestUtil
     private void _T_PCK10_with_arena(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
     {
         // T_PCK10 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_PCK10_core(namepc, namepc_len, loadpc, keeppc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

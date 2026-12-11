@@ -1614,14 +1614,14 @@ public unsafe partial class SpiceLib
     private bool _ZZDSKUMC_with_arena(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKUMC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZDSKUMC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2192,14 +2192,14 @@ public unsafe partial class SpiceLib
     private bool _ZZDSKMMC_with_arena(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKMMC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZDSKMMC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2780,14 +2780,14 @@ public unsafe partial class SpiceLib
     private bool _ZZDSKMRC_with_arena(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKMRC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZDSKMRC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

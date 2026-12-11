@@ -1327,14 +1327,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFOCIN_with_arena(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
         // ZZGFOCIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFOCIN_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2062,14 +2062,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFOCST_with_arena(double* time, int* ocstat)
     {
         // ZZGFOCST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFOCST_core(time, ocstat);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

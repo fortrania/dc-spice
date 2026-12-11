@@ -273,14 +273,14 @@ public unsafe partial class SpiceLib
     private void _SPKUDS_with_arena(double* descr, int* body, int* center, int* frame, int* type, double* first, double* last, int* baddrs, int* eaddrs)
     {
         // SPKUDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKUDS_core(descr, body, center, frame, type, first, last, baddrs, eaddrs);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

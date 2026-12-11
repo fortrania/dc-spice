@@ -383,14 +383,14 @@ public unsafe partial class Support
     private void _GETOPT_1_with_arena(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, int* namlen, byte* opttxt, int opttxt_len, int* txtlen, byte* optval, int optval_len, byte* option, int option_len)
     {
         // GETOPT_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETOPT_1_core(title, title_len, nopt, optnam, optnam_len, namlen, opttxt, opttxt_len, txtlen, optval, optval_len, option, option_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

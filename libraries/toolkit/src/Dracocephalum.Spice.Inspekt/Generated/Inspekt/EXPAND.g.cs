@@ -295,14 +295,14 @@ public unsafe partial class InspektMain
     private void _EXPAND_with_arena(byte* buffer, int buffer_len)
     {
         // EXPAND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EXPAND_core(buffer, buffer_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

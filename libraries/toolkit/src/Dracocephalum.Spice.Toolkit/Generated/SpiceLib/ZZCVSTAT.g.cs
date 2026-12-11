@@ -441,14 +441,14 @@ public unsafe partial class SpiceLib
     private void _ZZCVXSTA_with_arena(double* et, byte* @ref, int ref_len, int* center, double* state)
     {
         // ZZCVXSTA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZCVXSTA_core(et, @ref, ref_len, center, state);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

@@ -1077,14 +1077,14 @@ public unsafe partial class SpiceLib
     private void _EDTERM_with_arena(byte* trmtyp, int trmtyp_len, byte* source, int source_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, int* npts, double* trgepc, double* obspos, double* trmpts)
     {
         // EDTERM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EDTERM_core(trmtyp, trmtyp_len, source, source_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, npts, trgepc, obspos, trmpts);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

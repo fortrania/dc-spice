@@ -1553,14 +1553,14 @@ public unsafe partial class SpiceLib
     private void _GETFOV_with_arena(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
     {
         // GETFOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETFOV_core(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

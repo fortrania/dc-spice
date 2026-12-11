@@ -52,98 +52,98 @@ public unsafe partial class SpiceLib
     private static void _ZZGFLONG_passes_ZZGFCOSD(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFCOSD(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFUDLT(object target, delegate*<object, double*, double*, void> a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFUDLT(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOSG(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFCOSG(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOCD(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFCOCD(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOCG(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFCOCG(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCODC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFCODC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOG(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFCOG(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2914,14 +2914,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFLONG_with_arena(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
     {
         // ZZGFLONG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFLONG_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

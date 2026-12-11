@@ -123,14 +123,14 @@ public unsafe partial class InspektMain
     private void _FMTDP_with_arena(double* dpval, byte* format, int format_len, byte* @string, int string_len)
     {
         // FMTDP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _FMTDP_core(dpval, format, format_len, @string, string_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

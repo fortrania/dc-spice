@@ -1693,14 +1693,14 @@ public unsafe partial class SpiceLib
     private void _ILLUMG_with_arena(byte* method, int method_len, byte* target, int target_len, byte* ilusrc, int ilusrc_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec, double* phase, double* incdnc, double* emissn)
     {
         // ILLUMG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ILLUMG_core(method, method_len, target, target_len, ilusrc, ilusrc_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

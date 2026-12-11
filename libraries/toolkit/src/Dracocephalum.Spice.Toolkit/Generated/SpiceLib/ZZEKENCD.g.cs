@@ -196,18 +196,24 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 114488;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[14800];
+            byte* _onStack = stackalloc byte[2800];
             _locals = _onStack;
         }
-        byte* chrbuf = _locals + 12800;
+        byte* _large = _region.Start + 117288;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[12000];
+            _large = _largeOnStack;
+        }
+        byte* chrbuf = _locals + 800;
         double* numvls = (double*)_locals;
-        int* chbegs = (int*)(_locals + 800);
-        int* chends = (int*)(_locals + 2800);
-        int* lxbegs = (int*)(_locals + 4800);
-        int* lxends = (int*)(_locals + 6800);
+        int* chbegs = (int*)_large;
+        int* chends = (int*)(_large + 2000);
+        int* lxbegs = (int*)(_large + 4000);
+        int* lxends = (int*)(_large + 6000);
         int ntoken = 0;
-        int* tokens = (int*)(_locals + 8800);
-        int* values = (int*)(_locals + 10800);
+        int* tokens = (int*)(_large + 8000);
+        int* values = (int*)(_large + 10000);
         int _i1 = 0;
         int _i2 = 0;
 
@@ -292,14 +298,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKENCD_with_arena(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKENCD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKENCD_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

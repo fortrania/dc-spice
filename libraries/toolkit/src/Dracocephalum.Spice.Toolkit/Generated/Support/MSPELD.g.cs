@@ -309,14 +309,14 @@ public unsafe partial class Support
     private void _MSPELD_with_arena(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
     {
         // MSPELD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _MSPELD_core(word, word_len, guess, guess_len, cause, cause_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

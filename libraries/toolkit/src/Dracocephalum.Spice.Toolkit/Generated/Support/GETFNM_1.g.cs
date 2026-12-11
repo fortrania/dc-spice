@@ -632,14 +632,14 @@ public unsafe partial class Support
     private void _GETFNM_1_with_arena(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid)
     {
         // GETFNM_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETFNM_1_core(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

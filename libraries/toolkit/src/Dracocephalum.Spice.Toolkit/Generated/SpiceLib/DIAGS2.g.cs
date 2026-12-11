@@ -651,14 +651,14 @@ public unsafe partial class SpiceLib
     private void _DIAGS2_with_arena(double* symmat, double* diag, double* rotate)
     {
         // DIAGS2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DIAGS2_core(symmat, diag, rotate);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

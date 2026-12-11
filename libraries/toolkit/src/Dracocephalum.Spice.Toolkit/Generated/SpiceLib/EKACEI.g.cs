@@ -863,14 +863,14 @@ public unsafe partial class SpiceLib
     private void _EKACEI_with_arena(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, int* ivals, int* isnull)
     {
         // EKACEI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKACEI_core(handle, segno, recno, column, column_len, nvals, ivals, isnull);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

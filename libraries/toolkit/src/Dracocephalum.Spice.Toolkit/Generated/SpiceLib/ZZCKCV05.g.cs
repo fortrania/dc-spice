@@ -550,14 +550,14 @@ public unsafe partial class SpiceLib
     private void _ZZCKCV05_with_arena(int* handle, int* arrbeg, int* arrend, int* sclkid, double* dc, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
         // ZZCKCV05 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZCKCV05_core(handle, arrbeg, arrend, sclkid, dc, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -341,14 +341,14 @@ public unsafe partial class TestUtil
     private void _TSTSPK_with_arena(byte* file, int file_len, int* load, int* handle)
     {
         // TSTSPK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TSTSPK_core(file, file_len, load, handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

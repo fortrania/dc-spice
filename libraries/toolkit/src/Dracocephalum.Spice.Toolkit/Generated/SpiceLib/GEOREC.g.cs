@@ -577,14 +577,14 @@ public unsafe partial class SpiceLib
     private void _GEOREC_with_arena(double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
     {
         // GEOREC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GEOREC_core(lon, lat, alt, re, f, rectan);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

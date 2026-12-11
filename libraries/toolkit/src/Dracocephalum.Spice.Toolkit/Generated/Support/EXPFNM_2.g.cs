@@ -458,14 +458,14 @@ public unsafe partial class Support
     private void _EXPFNM_2_with_arena(byte* instr, int instr_len, byte* outfil, int outfil_len)
     {
         // EXPFNM_2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EXPFNM_2_core(instr, instr_len, outfil, outfil_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -173,25 +173,31 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[30416];
+            byte* _onStack = stackalloc byte[2416];
             _locals = _onStack;
         }
-        byte* deftx2 = _locals + 360;
-        byte* errmsg = _locals + 4360;
-        byte* gsetxt = _locals + 6200;
-        byte* gsmtxt = _locals + 10200;
-        byte* keywrd = _locals + 14200;
-        byte* martxt = _locals + 14280;
-        byte* mcqtxt = _locals + 18280;
-        byte* mqqtxt = _locals + 22280;
-        byte* tqqtxt = _locals + 26280;
+        byte* _large = _region.Start + 3440;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[28000];
+            _large = _largeOnStack;
+        }
+        byte* deftx2 = _large;
+        byte* errmsg = _locals + 360;
+        byte* gsetxt = _large + 4000;
+        byte* gsmtxt = _large + 8000;
+        byte* keywrd = _locals + 2200;
+        byte* martxt = _large + 12000;
+        byte* mcqtxt = _large + 16000;
+        byte* mqqtxt = _large + 20000;
+        byte* tqqtxt = _large + 24000;
         double* r = (double*)_locals;
         double* xform = (double*)(_locals + 72);
         int dx = 0;
         int handle = 0;
         int i = 0;
         int j = 0;
-        byte* _s1 = _locals + 30280;
+        byte* _s1 = _locals + 2280;
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
@@ -1518,14 +1524,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN07_with_arena(int* ok)
     {
         // F_DYN07 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_DYN07_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -268,14 +268,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHNFC_with_arena(int* natbff)
     {
         // ZZDDHNFC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDDHNFC_core(natbff);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -1119,14 +1119,14 @@ public unsafe partial class SpiceLib
     private void _SPKCPT_with_arena(double* trgpos, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
     {
         // SPKCPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKCPT_core(trgpos, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -11,7 +11,7 @@
       "class": "DskExpMain",
       "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
       "procedures": [
-        {"name":"USAGE","line":597,"arguments":[],"deepest":{"bytes":6514,"chain":"USAGE TOSTDO STDIO SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+        {"name":"USAGE","line":597,"arguments":[],"deepest":{"bytes":4928,"chain":"USAGE TOSTDO WRITLN ERRFNM ERRCH ALLOWD","isRecursive":false}}
       ]
     }
   ]

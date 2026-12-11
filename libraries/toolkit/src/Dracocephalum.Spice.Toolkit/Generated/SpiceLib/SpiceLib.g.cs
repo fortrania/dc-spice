@@ -28,7 +28,7 @@ public unsafe partial class SpiceLib : FortranLibrary, IFortranLibrary<SpiceLib>
     private readonly FortranContext _context;
     private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
-    private readonly BufferRegion _region;
+    private readonly StaticLayoutRegion _region;
     private readonly int _variant_ZZPLATFM;
 
     /// <summary>Initializes a new instance of the <see cref="SpiceLib"/> class as part of a program.</summary>
@@ -45,7 +45,7 @@ public unsafe partial class SpiceLib : FortranLibrary, IFortranLibrary<SpiceLib>
         _context = context;
         _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.Arena.Register("Dracocephalum.Spice.Toolkit", 380184, 380184, [], LocalBufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register("Dracocephalum.Spice.Toolkit", 380184, 380184, [], BufferPlacement.Balanced, hasLargeBuffers: true);
         _variant_ZZPLATFM = context.IsOSPlatform("windows") ? 1 : context.IsOSPlatform("macos") ? 2 : 0;
     }
 

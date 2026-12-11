@@ -256,14 +256,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKCDSC_with_arena(int* handle, int* segdsc, byte* column, int column_len, int* coldsc)
     {
         // ZZEKCDSC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKCDSC_core(handle, segdsc, column, column_len, coldsc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

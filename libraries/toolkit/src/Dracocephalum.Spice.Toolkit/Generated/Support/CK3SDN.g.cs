@@ -760,14 +760,14 @@ public unsafe partial class Support
     private void _CK3SDN_with_arena(double* sdntol, int* avflag, int* nrec, double* sclkdp, double* quats, double* avvs, int* nints, double* starts, double* dparr, int* intarr)
     {
         // CK3SDN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CK3SDN_core(sdntol, avflag, nrec, sclkdp, quats, avvs, nints, starts, dparr, intarr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

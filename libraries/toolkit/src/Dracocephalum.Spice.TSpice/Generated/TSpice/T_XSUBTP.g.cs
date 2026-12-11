@@ -181,14 +181,14 @@ public unsafe partial class TSpiceMain
     private void _T_XSUBTP_with_arena(double* quat, double* avv, double* davv, int* subtyp, int* size, double* record)
     {
         // T_XSUBTP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_XSUBTP_core(quat, avv, davv, subtyp, size, record);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

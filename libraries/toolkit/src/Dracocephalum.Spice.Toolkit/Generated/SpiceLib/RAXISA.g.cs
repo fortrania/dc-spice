@@ -545,14 +545,14 @@ public unsafe partial class SpiceLib
     private void _RAXISA_with_arena(double* matrix, double* axis, double* angle)
     {
         // RAXISA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RAXISA_core(matrix, axis, angle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

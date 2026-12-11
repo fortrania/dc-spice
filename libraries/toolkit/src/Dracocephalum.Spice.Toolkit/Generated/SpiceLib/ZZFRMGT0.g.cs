@@ -426,14 +426,14 @@ public unsafe partial class SpiceLib
     private void _ZZFRMGT0_with_arena(int* infrm, double* et, double* xform, int* outfrm, int* found)
     {
         // ZZFRMGT0 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZFRMGT0_core(infrm, et, xform, outfrm, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -44,9 +44,9 @@
     read from the host's registry through two files git ignores.
   -->
   <ItemGroup>
-    <PackageVersion Include="Dracocephalum.Fortrania" Version="0.1.0-ci.166" />
-    <PackageVersion Include="Dracocephalum.Fortrania.Build" Version="0.1.0-ci.166" />
-    <PackageVersion Include="Dracocephalum.Fortrania.Runtime" Version="0.1.0-ci.166" />
+    <PackageVersion Include="Dracocephalum.Fortrania" Version="0.1.0-ci.172" />
+    <PackageVersion Include="Dracocephalum.Fortrania.Build" Version="0.1.0-ci.172" />
+    <PackageVersion Include="Dracocephalum.Fortrania.Runtime" Version="0.1.0-ci.172" />
   </ItemGroup>
 
   <ItemGroup>

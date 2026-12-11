@@ -31,14 +31,14 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZGFILU_passes_UDDC(object target, void* a1, object a1_target, double* a2, double* a3, int* a4)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.UDDC(a1, a1_target, a2, a3, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -930,14 +930,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFILU_with_arena(int* ok)
     {
         // F_ZZGFILU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZGFILU_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

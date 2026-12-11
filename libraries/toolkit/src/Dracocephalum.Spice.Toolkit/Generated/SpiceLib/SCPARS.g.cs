@@ -813,14 +813,14 @@ public unsafe partial class SpiceLib
     private void _SCPARS_with_arena(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
     {
         // SCPARS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SCPARS_core(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

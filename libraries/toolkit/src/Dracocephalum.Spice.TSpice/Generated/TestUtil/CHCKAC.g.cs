@@ -206,15 +206,21 @@ public unsafe partial class TestUtil
         byte* _locals = _region.Start + 66848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8568];
+            byte* _onStack = stackalloc byte[568];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 67416;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[8000];
+            _large = _largeOnStack;
         }
         byte* messge = _locals;
         byte* good = _locals + 320;
         byte* bad = _locals + 440;
         byte* mycmp = _locals + 560;
-        byte* myval = _locals + 562;
-        byte* myexp = _locals + 4562;
+        byte* myval = _large;
+        byte* myexp = _large + 4000;
         int fail = 0;
         int sn2cas = 0;
         int i = 0;
@@ -515,14 +521,14 @@ public unsafe partial class TestUtil
     private void _CHCKAC_with_arena(byte* name, int name_len, byte* array, int array_len, byte* comp, int comp_len, byte* exp, int exp_len, int* size, int* ok)
     {
         // CHCKAC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHCKAC_core(name, name_len, array, array_len, comp, comp_len, exp, exp_len, size, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

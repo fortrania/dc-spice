@@ -922,14 +922,14 @@ public unsafe partial class SpiceLib
     private void _ILLUM_with_arena(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
     {
         // ILLUM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ILLUM_core(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

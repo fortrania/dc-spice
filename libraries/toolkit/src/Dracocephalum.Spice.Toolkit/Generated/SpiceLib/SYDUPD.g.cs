@@ -399,14 +399,14 @@ public unsafe partial class SpiceLib
     private void _SYDUPD_with_arena(byte* name, int name_len, byte* copy, int copy_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
         // SYDUPD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SYDUPD_core(name, name_len, copy, copy_len, tabsym, tabsym_len, tabptr, tabval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

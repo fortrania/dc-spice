@@ -1511,14 +1511,14 @@ public unsafe partial class TestUtil
     private void _T_ILUMIN_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec, double* phase, double* solar, double* emissn)
     {
         // T_ILUMIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_ILUMIN_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, solar, emissn);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

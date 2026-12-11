@@ -1,3 +1,3 @@
 project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
-Dracocephalum.Spice.DskExp	DskExp	DSKEXP	288	8177	False	False	DSKEXP > DSKP02 > DSKGD > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.DskExp	DskExp	USAGE	1120	6514	False	False	USAGE > TOSTDO > STDIO > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.DskExp	DskExp	DSKEXP	288	6562	False	False	DSKEXP > DSKP02 > DSKGD > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > ERRINT > INTSTR
+Dracocephalum.Spice.DskExp	DskExp	USAGE	1120	4928	False	False	USAGE > TOSTDO > WRITLN > ERRFNM > ERRCH > ALLOWD

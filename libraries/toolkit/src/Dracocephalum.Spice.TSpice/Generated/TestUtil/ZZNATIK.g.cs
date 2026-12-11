@@ -830,14 +830,14 @@ public unsafe partial class TestUtil
     private void _ZZNATIK_with_arena(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
     {
         // ZZNATIK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZNATIK_core(nameik, nameik_len, spk, spk_len, pck, pck_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

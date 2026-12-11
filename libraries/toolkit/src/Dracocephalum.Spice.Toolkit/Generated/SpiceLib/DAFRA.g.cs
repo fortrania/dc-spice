@@ -452,14 +452,14 @@ public unsafe partial class SpiceLib
     private void _DAFRA_with_arena(int* handle, int* iorder, int* n)
     {
         // DAFRA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFRA_core(handle, iorder, n);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

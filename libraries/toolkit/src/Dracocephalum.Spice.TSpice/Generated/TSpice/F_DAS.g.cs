@@ -237,26 +237,26 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4384];
+            byte* _onStack = stackalloc byte[3584];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 5408;
+        byte* _large = _region.Start + 4608;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[61440];
+            byte* _largeOnStack = stackalloc byte[62240];
             _large = _largeOnStack;
         }
-        byte* access = _locals + 4276;
-        byte* cdata = _large;
-        byte* chrbuf = _locals + 4281;
-        byte* rcdata = _large + 20480;
-        byte* ucdata = _large + 40960;
-        byte* xchrbf = _locals + 4331;
+        byte* access = _locals + 3476;
+        byte* cdata = _large + 800;
+        byte* chrbuf = _locals + 3481;
+        byte* rcdata = _large + 21280;
+        byte* ucdata = _large + 41760;
+        byte* xchrbf = _locals + 3531;
         double* ddata = (double*)_locals;
         double* dpbuf = (double*)(_locals + 800);
         double* rddata = (double*)(_locals + 1040);
-        double* uddata = (double*)(_locals + 1840);
-        double* xdpbuf = (double*)(_locals + 2640);
+        double* uddata = (double*)_large;
+        double* xdpbuf = (double*)(_locals + 1840);
         int bpos = 0;
         int epos = 0;
         int first = 0;
@@ -267,24 +267,24 @@ public unsafe partial class TSpiceMain
         int handle = 0;
         int handl1 = 0;
         int i = 0;
-        int* idata = (int*)(_locals + 2880);
-        int* intbuf = (int*)(_locals + 3280);
+        int* idata = (int*)(_locals + 2080);
+        int* intbuf = (int*)(_locals + 2480);
         int j = 0;
         int last = 0;
         int lastc = 0;
         int lastd = 0;
         int lasti = 0;
-        int* lastla = (int*)(_locals + 3360);
-        int* lastrc = (int*)(_locals + 3372);
-        int* lastwd = (int*)(_locals + 3384);
+        int* lastla = (int*)(_locals + 2560);
+        int* lastrc = (int*)(_locals + 2572);
+        int* lastwd = (int*)(_locals + 2584);
         int n = 0;
         int ncomc = 0;
         int nresvc = 0;
         int nresvr = 0;
         int passno = 0;
-        int* ridata = (int*)(_locals + 3396);
-        int* uidata = (int*)(_locals + 3796);
-        int* xintbf = (int*)(_locals + 4196);
+        int* ridata = (int*)(_locals + 2596);
+        int* uidata = (int*)(_locals + 2996);
+        int* xintbf = (int*)(_locals + 3396);
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
@@ -2293,14 +2293,14 @@ public unsafe partial class TSpiceMain
     private void _F_DAS_with_arena(int* ok)
     {
         // F_DAS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_DAS_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

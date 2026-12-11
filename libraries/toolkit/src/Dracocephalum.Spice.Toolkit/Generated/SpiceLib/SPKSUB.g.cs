@@ -467,14 +467,14 @@ public unsafe partial class SpiceLib
     private void _SPKSUB_with_arena(int* handle, double* descr, byte* ident, int ident_len, double* begin, double* end, int* newh)
     {
         // SPKSUB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKSUB_core(handle, descr, ident, ident_len, begin, end, newh);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

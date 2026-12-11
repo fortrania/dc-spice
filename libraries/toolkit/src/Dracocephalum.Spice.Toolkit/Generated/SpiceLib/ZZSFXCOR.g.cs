@@ -1464,14 +1464,14 @@ public unsafe partial class SpiceLib
     private void _ZZSFXCOR_with_arena(delegate*<object, double*, double*, double*, double*, double*, void> udnear, object udnear_target, delegate*<object, double*, void> udmaxr, object udmaxr_target, delegate*<object, double*, double*, double*, double*, int*, void> udrayx, object udrayx_target, int* trgcde, double* et, byte* abcorr, int abcorr_len, int* uselt, int* usecn, int* usestl, int* xmit, byte* fixref, int fixref_len, int* obscde, int* dfrcde, int* dclass, int* dcentr, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
         // ZZSFXCOR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSFXCOR_core(udnear, udnear_target, udmaxr, udmaxr_target, udrayx, udrayx_target, trgcde, et, abcorr, abcorr_len, uselt, usecn, usestl, xmit, fixref, fixref_len, obscde, dfrcde, dclass, dcentr, dvec, spoint, trgepc, srfvec, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

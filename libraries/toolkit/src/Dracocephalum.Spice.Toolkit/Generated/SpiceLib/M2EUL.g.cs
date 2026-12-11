@@ -1157,14 +1157,14 @@ public unsafe partial class SpiceLib
     private void _M2EUL_with_arena(double* r, int* axis3, int* axis2, int* axis1, double* angle3, double* angle2, double* angle1)
     {
         // M2EUL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2EUL_core(r, axis3, axis2, axis1, angle3, angle2, angle1);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

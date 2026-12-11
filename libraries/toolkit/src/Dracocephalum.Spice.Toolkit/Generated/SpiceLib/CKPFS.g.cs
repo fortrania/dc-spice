@@ -583,14 +583,14 @@ public unsafe partial class SpiceLib
     private void _CKPFS_with_arena(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* cmat, double* av, double* clkout, int* found)
     {
         // CKPFS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKPFS_core(handle, descr, sclkdp, tol, needav, cmat, av, clkout, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

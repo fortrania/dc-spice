@@ -402,14 +402,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTCNV_with_arena(byte* timstr, int timstr_len, double* et, int* error, byte* errmsg, int errmsg_len)
     {
         // ZZEKTCNV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKTCNV_core(timstr, timstr_len, et, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

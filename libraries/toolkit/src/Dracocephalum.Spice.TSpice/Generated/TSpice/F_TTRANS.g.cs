@@ -166,16 +166,22 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[6720];
+            byte* _onStack = stackalloc byte[3040];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 4064;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[3680];
+            _large = _largeOnStack;
         }
         byte* insys = _locals + 1372;
         byte* outsys = _locals + 2044;
         byte* ntvec = _locals + 2716;
         byte* @string = _locals + 2940;
         byte* estrng = _locals + 2972;
-        byte* badker = _locals + 3004;
-        byte* goodkr = _locals + 4844;
+        byte* badker = _large;
+        byte* goodkr = _large + 1840;
         double* etvec = (double*)_locals;
         double* tvec = (double*)(_locals + 56);
         double* tvecs = (double*)(_locals + 112);
@@ -191,7 +197,7 @@ public unsafe partial class TSpiceMain
         int k = 0;
         int nlines = 0;
         int* size = (int*)(_locals + 1288);
-        byte* _s1 = _locals + 6684;
+        byte* _s1 = _locals + 3004;
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
@@ -745,14 +751,14 @@ public unsafe partial class TSpiceMain
     private void _F_TTRANS_with_arena(int* ok)
     {
         // F_TTRANS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_TTRANS_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

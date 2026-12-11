@@ -725,14 +725,14 @@ public unsafe partial class Support
     private void _ZZELLSEC_with_arena(double* a, double* b, double* c, double* minlon, double* maxlon, double* minlat, double* maxlat, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
         // ZZELLSEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZELLSEC_core(a, b, c, minlon, maxlon, minlat, maxlat, nlon, nlat, maxv, maxp, nv, verts, np, plates);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

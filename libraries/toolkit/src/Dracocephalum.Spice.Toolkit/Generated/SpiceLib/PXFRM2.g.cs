@@ -779,14 +779,14 @@ public unsafe partial class SpiceLib
     private void _PXFRM2_with_arena(byte* from, int from_len, byte* to, int to_len, double* etfrom, double* etto, double* rotate)
     {
         // PXFRM2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PXFRM2_core(from, from_len, to, to_len, etfrom, etto, rotate);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

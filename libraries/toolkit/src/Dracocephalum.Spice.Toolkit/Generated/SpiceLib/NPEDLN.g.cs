@@ -658,14 +658,14 @@ public unsafe partial class SpiceLib
     private void _NPEDLN_with_arena(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
     {
         // NPEDLN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NPEDLN_core(a, b, c, linept, linedr, pnear, dist);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

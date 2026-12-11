@@ -437,14 +437,14 @@ public unsafe partial class SpiceLib
     private void _ISO2UTC_with_arena(byte* tstrng, int tstrng_len, byte* utcstr, int utcstr_len, byte* error, int error_len)
     {
         // ISO2UTC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ISO2UTC_core(tstrng, tstrng_len, utcstr, utcstr_len, error, error_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

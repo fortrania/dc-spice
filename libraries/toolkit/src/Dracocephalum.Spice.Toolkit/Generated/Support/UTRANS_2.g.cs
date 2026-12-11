@@ -398,14 +398,14 @@ public unsafe partial class Support
     private void _UTRANS_2_with_arena(byte* @string, int string_len, double* places)
     {
         // UTRANS_2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _UTRANS_2_core(@string, string_len, places);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

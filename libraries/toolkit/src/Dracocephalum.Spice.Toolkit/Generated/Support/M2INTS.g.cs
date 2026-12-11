@@ -311,14 +311,14 @@ public unsafe partial class Support
     private void _M2INTS_with_arena(int* nsyn, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len)
     {
         // M2INTS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2INTS_core(nsyn, synkey, synkey_len, synptr, synval, synval_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -310,14 +310,14 @@ public unsafe partial class Support
     private void _LBINS_1_with_arena(int* pos, byte* line, int line_len, int* ptrs, byte* buffer, int buffer_len)
     {
         // LBINS_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LBINS_1_core(pos, line, line_len, ptrs, buffer, buffer_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -482,14 +482,14 @@ public unsafe partial class Support
     private void _CONVBT_with_arena(byte* binfil, int binfil_len, byte* txtfil, int txtfil_len)
     {
         // CONVBT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CONVBT_core(binfil, binfil_len, txtfil, txtfil_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

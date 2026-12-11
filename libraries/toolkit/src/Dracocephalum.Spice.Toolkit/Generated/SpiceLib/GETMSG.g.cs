@@ -331,14 +331,14 @@ public unsafe partial class SpiceLib
     private void _GETMSG_with_arena(byte* option, int option_len, byte* msg, int msg_len)
     {
         // GETMSG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETMSG_core(option, option_len, msg, msg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

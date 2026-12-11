@@ -28,7 +28,7 @@ public unsafe partial class MkDskMain : FortranLibrary, IFortranLibrary<MkDskMai
     private readonly FortranContext _context;
     private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
-    private readonly BufferRegion _region;
+    private readonly StaticLayoutRegion _region;
     private readonly int _variant_MKGRID;
     private readonly int _variant_RDFFPL;
     private readonly int _variant_ZZPSXTNT;
@@ -55,7 +55,7 @@ public unsafe partial class MkDskMain : FortranLibrary, IFortranLibrary<MkDskMai
         _context = context;
         _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.Arena.Register("Dracocephalum.Spice.MkDsk", 4776, 384960, ["Dracocephalum.Spice.Toolkit"], LocalBufferPlacement.Balanced, hasLargeBuffers: false);
+        _region = context.StaticLayoutArena.Register("Dracocephalum.Spice.MkDsk", 4776, 384960, ["Dracocephalum.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: false);
         _variant_MKGRID = context.IsOSPlatform("windows") ? 1 : 0;
         _variant_RDFFPL = context.IsOSPlatform("windows") ? 1 : 0;
         _variant_ZZPSXTNT = context.IsOSPlatform("windows") ? 1 : 0;

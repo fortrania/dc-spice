@@ -476,14 +476,14 @@ public unsafe partial class SpiceLib
     private void _SRFSCC_with_arena(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
     {
         // SRFSCC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SRFSCC_core(srfstr, srfstr_len, bodyid, code, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

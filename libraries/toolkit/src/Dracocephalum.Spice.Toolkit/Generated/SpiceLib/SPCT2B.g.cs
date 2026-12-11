@@ -454,14 +454,14 @@ public unsafe partial class SpiceLib
     private void _SPCT2B_with_arena(int* unit, byte* binary, int binary_len)
     {
         // SPCT2B called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPCT2B_core(unit, binary, binary_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

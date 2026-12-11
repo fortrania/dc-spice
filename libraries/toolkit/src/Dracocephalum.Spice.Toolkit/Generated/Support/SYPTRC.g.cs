@@ -257,14 +257,14 @@ public unsafe partial class Support
     private void _SYPTRC_with_arena(byte* name, int name_len, byte* symnam, int symnam_len, int* symptr, byte* symval, int symval_len, int* ptr, int* n, int* found)
     {
         // SYPTRC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SYPTRC_core(name, name_len, symnam, symnam_len, symptr, symval, symval_len, ptr, n, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

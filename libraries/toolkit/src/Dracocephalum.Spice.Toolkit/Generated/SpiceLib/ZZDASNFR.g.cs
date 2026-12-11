@@ -386,14 +386,14 @@ public unsafe partial class SpiceLib
     private void _ZZDASNFR_with_arena(int* lun, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc, byte* format, int format_len)
     {
         // ZZDASNFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDASNFR_core(lun, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc, format, format_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

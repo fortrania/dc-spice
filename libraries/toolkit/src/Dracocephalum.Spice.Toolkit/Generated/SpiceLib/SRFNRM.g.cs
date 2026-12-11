@@ -1294,14 +1294,14 @@ public unsafe partial class SpiceLib
     private void _SRFNRM_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
     {
         // SRFNRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SRFNRM_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

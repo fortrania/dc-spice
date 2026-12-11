@@ -106,14 +106,14 @@ public unsafe partial class InspektMain
     private void _NSPTV_with_arena(int* id, int* compnt, byte* @string, int string_len, int* width)
     {
         // NSPTV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NSPTV_core(id, compnt, @string, string_len, width);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

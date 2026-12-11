@@ -510,14 +510,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKVMCH_with_arena(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
     {
         // ZZEKVMCH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZEKVMCH_core(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

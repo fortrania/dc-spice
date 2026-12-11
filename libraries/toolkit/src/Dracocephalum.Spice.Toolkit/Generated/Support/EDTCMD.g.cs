@@ -440,14 +440,14 @@ public unsafe partial class Support
     private void _EDTCMD_with_arena(byte* cmd, int cmd_len, byte* file, int file_len)
     {
         // EDTCMD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EDTCMD_core(cmd, cmd_len, file, file_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

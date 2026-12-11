@@ -431,14 +431,14 @@ public unsafe partial class SpiceLib
     private void _FRMGET_with_arena(int* infrm, double* et, double* xform, int* outfrm, int* found)
     {
         // FRMGET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _FRMGET_core(infrm, et, xform, outfrm, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

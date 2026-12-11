@@ -244,14 +244,14 @@ public unsafe partial class BriefMain
     private void _GETNAM_with_arena(int* idcode, byte* pattrn, int pattrn_len, byte* kertyp, int kertyp_len, byte* idtype, int idtype_len, byte* name, int name_len)
     {
         // GETNAM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETNAM_core(idcode, pattrn, pattrn_len, kertyp, kertyp_len, idtype, idtype_len, name, name_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

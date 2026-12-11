@@ -242,14 +242,14 @@ public unsafe partial class Support
     private byte* _CRTPTR_with_arena(byte* crtptr, int crtptr_len, byte* @base, int base_len, int* index, byte* pnter, int pnter_len)
     {
         // CRTPTR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _CRTPTR_core(crtptr, crtptr_len, @base, base_len, index, pnter, pnter_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

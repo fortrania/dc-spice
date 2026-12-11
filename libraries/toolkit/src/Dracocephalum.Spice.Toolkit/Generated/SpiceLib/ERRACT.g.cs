@@ -550,14 +550,14 @@ public unsafe partial class SpiceLib
     private void _ERRACT_with_arena(byte* op, int op_len, byte* action, int action_len)
     {
         // ERRACT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ERRACT_core(op, op_len, action, action_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

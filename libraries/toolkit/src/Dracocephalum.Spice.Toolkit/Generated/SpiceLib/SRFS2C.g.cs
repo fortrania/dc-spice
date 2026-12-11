@@ -519,14 +519,14 @@ public unsafe partial class SpiceLib
     private void _SRFS2C_with_arena(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
     {
         // SRFS2C called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SRFS2C_core(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

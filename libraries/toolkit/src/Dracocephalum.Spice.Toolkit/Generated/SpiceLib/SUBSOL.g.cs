@@ -759,14 +759,14 @@ public unsafe partial class SpiceLib
     private void _SUBSOL_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
         // SUBSOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SUBSOL_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

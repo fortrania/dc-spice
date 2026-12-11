@@ -3434,14 +3434,14 @@ public unsafe partial class TSpiceMain
     private void _T_SSFS_with_arena(int* body, double* et, int* handle, double* descr, byte* ident, int ident_len, int* found)
     {
         // T_SSFS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_SSFS_core(body, et, handle, descr, ident, ident_len, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

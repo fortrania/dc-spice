@@ -426,14 +426,14 @@ public unsafe partial class SpiceLib
     private void _ERRCH_with_arena(byte* marker, int marker_len, byte* @string, int string_len)
     {
         // ERRCH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ERRCH_core(marker, marker_len, @string, string_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

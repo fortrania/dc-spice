@@ -462,14 +462,14 @@ public unsafe partial class SpiceLib
     private void _VPRJPI_with_arena(double* vin, double* projpl, double* invpl, double* vout, int* found)
     {
         // VPRJPI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _VPRJPI_core(vin, projpl, invpl, vout, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

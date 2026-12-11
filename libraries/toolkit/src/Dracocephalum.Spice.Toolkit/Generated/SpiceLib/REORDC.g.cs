@@ -401,14 +401,14 @@ public unsafe partial class SpiceLib
     private void _REORDC_with_arena(int* iorder, int* ndim, byte* array, int array_len)
     {
         // REORDC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _REORDC_core(iorder, ndim, array, array_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

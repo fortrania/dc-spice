@@ -238,14 +238,14 @@ public unsafe partial class Support
     private bool _HAVE_with_arena(byte* error, int error_len)
     {
         // HAVE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _HAVE_core(error, error_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

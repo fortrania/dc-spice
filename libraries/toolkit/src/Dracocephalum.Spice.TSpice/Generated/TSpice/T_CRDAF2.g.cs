@@ -215,14 +215,14 @@ public unsafe partial class TSpiceMain
     private void _T_CRDAF2_with_arena(byte* type, int type_len, byte* name, int name_len, byte* ifname, int ifname_len, int* nseg, int* ids, double* tbegs, double* tends, byte* segids, int segids_len)
     {
         // T_CRDAF2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_CRDAF2_core(type, type_len, name, name_len, ifname, ifname_len, nseg, ids, tbegs, tends, segids, segids_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

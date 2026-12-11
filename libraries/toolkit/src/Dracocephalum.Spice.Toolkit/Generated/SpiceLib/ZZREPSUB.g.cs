@@ -357,14 +357,14 @@ public unsafe partial class SpiceLib
     private void _ZZREPSUB_with_arena(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
     {
         // ZZREPSUB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZREPSUB_core(@in, in_len, left, right, @string, string_len, @out, out_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

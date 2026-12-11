@@ -458,14 +458,14 @@ public unsafe partial class SpiceLib
     private void _REPMF_with_arena(byte* @in, int in_len, byte* marker, int marker_len, double* value, int* sigdig, byte* format, int format_len, byte* @out, int out_len)
     {
         // REPMF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _REPMF_core(@in, in_len, marker, marker_len, value, sigdig, format, format_len, @out, out_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

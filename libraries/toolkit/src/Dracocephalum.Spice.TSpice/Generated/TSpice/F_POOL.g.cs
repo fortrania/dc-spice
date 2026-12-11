@@ -177,25 +177,25 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[7968];
+            byte* _onStack = stackalloc byte[2368];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 8992;
+        byte* _large = _region.Start + 3392;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[14000];
+            byte* _largeOnStack = stackalloc byte[19600];
             _large = _largeOnStack;
         }
         byte* type = _locals + 848;
         byte* name = _locals + 849;
         byte* error = _locals + 913;
         byte* text = _large;
-        byte* cvals = _locals + 1053;
-        byte* cvalue = _locals + 3853;
-        byte* item = _locals + 6653;
-        byte* names = _locals + 6749;
-        byte* varnam = _locals + 7069;
-        byte* mystrs = _locals + 7101;
+        byte* cvals = _large + 14000;
+        byte* cvalue = _large + 16800;
+        byte* item = _locals + 1053;
+        byte* names = _locals + 1149;
+        byte* varnam = _locals + 1469;
+        byte* mystrs = _locals + 1501;
         double* dvals = (double*)_locals;
         double* evals = (double*)(_locals + 8);
         double* values = (double*)(_locals + 168);
@@ -210,9 +210,9 @@ public unsafe partial class TSpiceMain
         int unit = 0;
         int found = 0;
         int update = 0;
-        byte* bnames = _locals + 7741;
-        byte* nnames = _locals + 7805;
-        byte* inames = _locals + 7869;
+        byte* bnames = _locals + 2141;
+        byte* nnames = _locals + 2205;
+        byte* inames = _locals + 2269;
         int nbill = 0;
         int nnat = 0;
         int nian = 0;
@@ -224,7 +224,7 @@ public unsafe partial class TSpiceMain
         int* usrct2 = (int*)(_locals + 824);
         int* usrct3 = (int*)(_locals + 832);
         int* usrct4 = (int*)(_locals + 840);
-        byte* _s1 = _locals + 7933;
+        byte* _s1 = _locals + 2333;
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
@@ -2868,14 +2868,14 @@ public unsafe partial class TSpiceMain
     private void _F_POOL_with_arena(int* ok)
     {
         // F_POOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_POOL_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -351,14 +351,14 @@ public unsafe partial class TestUtil
     private void _TSTFIL_with_arena(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
         // TSTFIL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TSTFIL_core(pattrn, pattrn_len, port, port_len, file, file_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

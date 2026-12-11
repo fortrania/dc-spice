@@ -737,14 +737,14 @@ public unsafe partial class SpiceLib
     private void _EKPSEL_with_arena(byte* query, int query_len, int* n, int* xbegs, int* xends, byte* xtypes, int xtypes_len, byte* xclass, int xclass_len, byte* tabs, int tabs_len, byte* cols, int cols_len, int* error, byte* errmsg, int errmsg_len)
     {
         // EKPSEL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKPSEL_core(query, query_len, n, xbegs, xends, xtypes, xtypes_len, xclass, xclass_len, tabs, tabs_len, cols, cols_len, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -480,14 +480,14 @@ public unsafe partial class SpiceLib
     private void _ZZPLATFM_windows_with_arena(byte* key, int key_len, byte* value, int value_len)
     {
         // _ZZPLATFM_windows called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPLATFM_windows_core(key, key_len, value, value_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

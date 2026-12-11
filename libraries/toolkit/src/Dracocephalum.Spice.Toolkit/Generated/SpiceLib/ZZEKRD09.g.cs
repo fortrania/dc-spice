@@ -378,14 +378,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKRD09_with_arena(int* handle, int* segdsc, int* coldsc, int* recno, int* cvlen, byte* cval, int cval_len, int* isnull)
     {
         // ZZEKRD09 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKRD09_core(handle, segdsc, coldsc, recno, cvlen, cval, cval_len, isnull);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

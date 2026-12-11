@@ -367,15 +367,21 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8024];
+            byte* _onStack = stackalloc byte[4000];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 135152;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4024];
+            _large = _largeOnStack;
         }
         int* conmap = (int*)_locals;
         int dtype = 0;
         int e = 0;
         int eltidx = 0;
         int i = 0;
-        int* idxset = (int*)(_locals + 4000);
+        int* idxset = (int*)_large;
         int j = 0;
         int lastle = 0;
         int lastlt = 0;
@@ -763,14 +769,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKKEY_with_arena(int* handle, int* segdsc, int* nrows, int* ncnstr, int* clidxs, int* dsclst, int* ops, int* dtypes, byte* chrbuf, int chrbuf_len, int* cbegs, int* cends, double* dvals, int* ivals, int* active, int* key, int* keydsc, int* begidx, int* endidx, int* found)
     {
         // ZZEKKEY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKKEY_core(handle, segdsc, nrows, ncnstr, clidxs, dsclst, ops, dtypes, chrbuf, chrbuf_len, cbegs, cends, dvals, ivals, active, key, keydsc, begidx, endidx, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

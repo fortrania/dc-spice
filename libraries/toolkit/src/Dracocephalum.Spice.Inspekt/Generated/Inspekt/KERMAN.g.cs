@@ -52,42 +52,42 @@ public unsafe partial class InspektMain
     private static void _KERMAN_passes_PAGPUT(object target, byte* a1, int a1_len)
     {
         global::Dracocephalum.Spice.Toolkit.Support library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.PAGPUT(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _KERMAN_passes_GCOLMN(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         global::Dracocephalum.Spice.Toolkit.Support library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GCOLMN(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _KERMAN_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         global::Dracocephalum.Spice.Toolkit.Support library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 

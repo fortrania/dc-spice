@@ -410,14 +410,14 @@ public unsafe partial class SpiceLib
     private void _NPELPT_with_arena(double* point, double* ellips, double* pnear, double* dist)
     {
         // NPELPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NPELPT_core(point, ellips, pnear, dist);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

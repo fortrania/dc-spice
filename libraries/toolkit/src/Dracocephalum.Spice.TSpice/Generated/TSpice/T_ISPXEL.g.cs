@@ -225,14 +225,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISPXEL_with_arena(double* ellips, double* plane, int* n, double* xpts, int* ok)
     {
         // T_ISPXEL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_ISPXEL_core(ellips, plane, n, xpts, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

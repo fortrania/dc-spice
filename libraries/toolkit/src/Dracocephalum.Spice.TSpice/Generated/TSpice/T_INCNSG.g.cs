@@ -760,14 +760,14 @@ public unsafe partial class TSpiceMain
     private void _T_INCNSG_with_arena(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
         // T_INCNSG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_INCNSG_core(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

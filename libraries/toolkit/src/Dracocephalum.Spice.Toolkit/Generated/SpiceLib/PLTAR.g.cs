@@ -435,14 +435,14 @@ public unsafe partial class SpiceLib
     private double _PLTAR_with_arena(int* nv, double* vrtces, int* np, int* plates)
     {
         // PLTAR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _PLTAR_core(nv, vrtces, np, plates);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -773,14 +773,14 @@ public unsafe partial class SpiceLib
     private void _ET2LST_with_arena(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
     {
         // ET2LST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ET2LST_core(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

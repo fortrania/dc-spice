@@ -121,14 +121,14 @@ public unsafe partial class TSpiceMain
     private void _T_CHDS_with_arena(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
         // T_CHDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_CHDS_core(name, name_len, array, comp, comp_len, exp, size, tol, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

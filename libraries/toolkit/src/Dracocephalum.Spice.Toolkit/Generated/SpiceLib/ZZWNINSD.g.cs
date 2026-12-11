@@ -412,14 +412,14 @@ public unsafe partial class SpiceLib
     private void _ZZWNINSD_with_arena(double* left, double* right, byte* context, int context_len, double* window)
     {
         // ZZWNINSD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZWNINSD_core(left, right, context, context_len, window);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

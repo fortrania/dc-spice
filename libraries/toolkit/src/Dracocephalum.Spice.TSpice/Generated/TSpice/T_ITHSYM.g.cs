@@ -125,14 +125,14 @@ public unsafe partial class TSpiceMain
     private void _T_ITHSYM_with_arena(int* n, int* nmax, byte* name, int name_len)
     {
         // T_ITHSYM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_ITHSYM_core(n, nmax, name, name_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

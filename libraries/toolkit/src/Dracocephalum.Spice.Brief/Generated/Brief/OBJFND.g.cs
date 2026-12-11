@@ -134,14 +134,14 @@ public unsafe partial class BriefMain
     private void _OBJFND_with_arena(int* @object, int* start, int* objlis, int* obj, int* found)
     {
         // OBJFND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _OBJFND_core(@object, start, objlis, obj, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

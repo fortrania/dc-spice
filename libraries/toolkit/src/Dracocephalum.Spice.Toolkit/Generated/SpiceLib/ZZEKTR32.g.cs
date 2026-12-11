@@ -805,14 +805,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTR32_with_arena(int* handle, int* tree, int* left, int* middle, int* right, int* parent, int* lpkidx, int* undrfl)
     {
         // ZZEKTR32 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKTR32_core(handle, tree, left, middle, right, parent, lpkidx, undrfl);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

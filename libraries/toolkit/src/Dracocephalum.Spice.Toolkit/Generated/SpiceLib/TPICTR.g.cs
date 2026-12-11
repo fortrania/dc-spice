@@ -340,14 +340,14 @@ public unsafe partial class SpiceLib
     private void _TPICTR_with_arena(byte* sample, int sample_len, byte* pictur, int pictur_len, int* ok, byte* errmsg, int errmsg_len)
     {
         // TPICTR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TPICTR_core(sample, sample_len, pictur, pictur_len, ok, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

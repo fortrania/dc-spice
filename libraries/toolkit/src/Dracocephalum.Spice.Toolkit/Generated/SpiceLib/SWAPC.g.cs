@@ -228,14 +228,14 @@ public unsafe partial class SpiceLib
     private void _SWAPC_with_arena(byte* a, int a_len, byte* b, int b_len)
     {
         // SWAPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SWAPC_core(a, a_len, b, b_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

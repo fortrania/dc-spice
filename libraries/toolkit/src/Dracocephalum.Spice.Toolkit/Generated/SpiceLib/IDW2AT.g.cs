@@ -479,14 +479,14 @@ public unsafe partial class SpiceLib
     private void _IDW2AT_with_arena(byte* idword, int idword_len, byte* arch, int arch_len, byte* type, int type_len)
     {
         // IDW2AT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _IDW2AT_core(idword, idword_len, arch, arch_len, type, type_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

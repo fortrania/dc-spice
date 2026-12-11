@@ -297,14 +297,14 @@ public unsafe partial class MkSpkMain
     private void _PARSDO_with_arena(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
     {
         // PARSDO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PARSDO_core(line, line_len, doval, doval_len, nval, param, nparam);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -340,14 +340,14 @@ public unsafe partial class SpiceLib
     private void _BYEBYE_with_arena(byte* status, int status_len)
     {
         // BYEBYE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _BYEBYE_core(status, status_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

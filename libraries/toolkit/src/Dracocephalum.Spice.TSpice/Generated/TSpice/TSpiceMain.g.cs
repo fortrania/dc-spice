@@ -28,7 +28,7 @@ public unsafe partial class TSpiceMain : FortranLibrary, IFortranLibrary<TSpiceM
     private readonly FortranContext _context;
     private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
-    private readonly BufferRegion _region;
+    private readonly StaticLayoutRegion _region;
     private readonly int _variant_F_DNEARP;
     private readonly int _variant_F_ZZASC2;
     private readonly global::Dracocephalum.Spice.TSpice.TestUtil _TestUtil;
@@ -53,7 +53,7 @@ public unsafe partial class TSpiceMain : FortranLibrary, IFortranLibrary<TSpiceM
         _context = context;
         _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.Arena.Register("Dracocephalum.Spice.TSpice", 1547344, 1927528, ["Dracocephalum.Spice.Toolkit"], LocalBufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register("Dracocephalum.Spice.TSpice", 1547344, 1927528, ["Dracocephalum.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
         _variant_F_DNEARP = context.IsOSPlatform("windows") ? 1 : 0;
         _variant_F_ZZASC2 = context.IsOSPlatform("windows") ? 1 : 0;
     }

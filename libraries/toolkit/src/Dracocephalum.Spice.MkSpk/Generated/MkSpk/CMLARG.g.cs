@@ -258,22 +258,28 @@ public unsafe partial class MkSpkMain
         byte* _locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5672];
+            byte* _onStack = stackalloc byte[1672];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 2368;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4000];
+            _large = _largeOnStack;
         }
         byte* line = _locals;
         byte* rest = _locals + 512;
         byte* error = _locals + 1024;
-        byte* messge = _locals + 1536;
-        byte* begdat = _locals + 5536;
-        byte* begtxt = _locals + 5547;
-        byte* inptyp = _locals + 5558;
-        byte* outtyp = _locals + 5569;
-        byte* cmltmg = _locals + 5580;
+        byte* messge = _large;
+        byte* begdat = _locals + 1536;
+        byte* begtxt = _locals + 1547;
+        byte* inptyp = _locals + 1558;
+        byte* outtyp = _locals + 1569;
+        byte* cmltmg = _locals + 1580;
         int ptr = 0;
         int ioutyp = 0;
         int i = 0;
-        byte* _s1 = _locals + 5591;
+        byte* _s1 = _locals + 1591;
         int _i1 = 0;
         int _i2 = 0;
         byte _c1 = 0;
@@ -886,14 +892,14 @@ public unsafe partial class MkSpkMain
     private void _CMLARG_with_arena(byte* cmdfil, int cmdfil_len, byte* inpfn, int inpfn_len, byte* outfn, int outfn_len, int* appflg)
     {
         // CMLARG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CMLARG_core(cmdfil, cmdfil_len, inpfn, inpfn_len, outfn, outfn_len, appflg);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

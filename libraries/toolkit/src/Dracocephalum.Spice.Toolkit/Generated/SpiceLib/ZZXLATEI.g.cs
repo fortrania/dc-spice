@@ -896,14 +896,14 @@ public unsafe partial class SpiceLib
     private void _ZZXLATEI_with_arena(int* inbff, byte* input, int input_len, int* space, int* output)
     {
         // ZZXLATEI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZXLATEI_core(inbff, input, input_len, space, output);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

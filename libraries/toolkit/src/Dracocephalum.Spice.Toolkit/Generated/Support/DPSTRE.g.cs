@@ -357,14 +357,14 @@ public unsafe partial class Support
     private void _DPSTRE_with_arena(double* x, int* sigdig, byte* @string, int string_len)
     {
         // DPSTRE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DPSTRE_core(x, sigdig, @string, string_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

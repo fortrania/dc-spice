@@ -1348,14 +1348,14 @@ public unsafe partial class SpiceLib
     private void _XXSGP4I_with_arena(double* geophs, double* elems, int* opmode)
     {
         // XXSGP4I called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _XXSGP4I_core(geophs, elems, opmode);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

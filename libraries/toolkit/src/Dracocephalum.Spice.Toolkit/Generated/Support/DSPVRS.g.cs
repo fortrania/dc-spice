@@ -189,14 +189,14 @@ public unsafe partial class Support
     private void _DSPVRS_with_arena(byte* pname, int pname_len, byte* vrsn, int vrsn_len)
     {
         // DSPVRS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSPVRS_core(pname, pname_len, vrsn, vrsn_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

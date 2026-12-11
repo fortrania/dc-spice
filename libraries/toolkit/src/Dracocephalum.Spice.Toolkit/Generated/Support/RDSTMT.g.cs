@@ -277,14 +277,14 @@ public unsafe partial class Support
     private void _RDSTMT_with_arena(byte* prmpt, int prmpt_len, byte* delim, int delim_len, byte* stmt, int stmt_len)
     {
         // RDSTMT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RDSTMT_core(prmpt, prmpt_len, delim, delim_len, stmt, stmt_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

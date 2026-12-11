@@ -517,25 +517,31 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[7872];
+            byte* _onStack = stackalloc byte[3872];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 4896;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4000];
+            _large = _largeOnStack;
         }
         byte* angcof = _locals + 2152;
         byte* axestr = _locals + 2392;
         byte* bframe = _locals + 2472;
         byte* casmsg = _locals + 2504;
         byte* ctrnam = _locals + 2744;
-        byte* deftxt = _locals + 2776;
-        byte* epoch = _locals + 6776;
-        byte* frzepc = _locals + 6856;
-        byte* frname = _locals + 6906;
-        byte* inunit = _locals + 6938;
-        byte* keywrd = _locals + 7018;
-        byte* rststr = _locals + 7098;
-        byte* timstr = _locals + 7130;
-        byte* tokens = _locals + 7210;
-        byte* untstr = _locals + 7770;
-        byte* frstem = _locals + 7850;
+        byte* deftxt = _large;
+        byte* epoch = _locals + 2776;
+        byte* frzepc = _locals + 2856;
+        byte* frname = _locals + 2906;
+        byte* inunit = _locals + 2938;
+        byte* keywrd = _locals + 3018;
+        byte* rststr = _locals + 3098;
+        byte* timstr = _locals + 3130;
+        byte* tokens = _locals + 3210;
+        byte* untstr = _locals + 3770;
+        byte* frstem = _locals + 3850;
         double* coeffs = (double*)_locals;
         double delta = 0;
         double deterr = 0;
@@ -1245,14 +1251,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN04_with_arena(int* ok)
     {
         // F_DYN04 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_DYN04_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

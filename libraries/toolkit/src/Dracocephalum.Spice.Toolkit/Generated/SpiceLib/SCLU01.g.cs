@@ -856,14 +856,14 @@ public unsafe partial class SpiceLib
     private void _SCLI01_with_arena(byte* name, int name_len, int* sc, int* maxnv, int* n, int* ival)
     {
         // SCLI01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SCLI01_core(name, name_len, sc, maxnv, n, ival);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1454,14 +1454,14 @@ public unsafe partial class SpiceLib
     private void _SCLD01_with_arena(byte* name, int name_len, int* sc, int* maxnv, int* n, double* dval)
     {
         // SCLD01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SCLD01_core(name, name_len, sc, maxnv, n, dval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

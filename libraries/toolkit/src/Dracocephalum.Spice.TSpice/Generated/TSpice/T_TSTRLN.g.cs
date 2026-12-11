@@ -418,14 +418,14 @@ public unsafe partial class TSpiceMain
     private void _T_TSTRLN_with_arena(int* lun, int* resrvd)
     {
         // T_TSTRLN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_TSTRLN_core(lun, resrvd);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

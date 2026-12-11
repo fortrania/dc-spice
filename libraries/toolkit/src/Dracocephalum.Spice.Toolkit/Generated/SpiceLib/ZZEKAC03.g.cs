@@ -233,12 +233,18 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5112];
+            byte* _onStack = stackalloc byte[1056];
             _locals = _onStack;
         }
-        byte* column = _locals + 4056;
-        byte* page = _locals + 4088;
-        int* adrbuf = (int*)_locals;
+        byte* _large = _region.Start + 1200;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4056];
+            _large = _largeOnStack;
+        }
+        byte* column = _locals;
+        byte* page = _locals + 32;
+        int* adrbuf = (int*)_large;
         int bufptr = 0;
         int @class = 0;
         int colidx = 0;
@@ -610,14 +616,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKAC03_with_arena(int* handle, int* segdsc, int* coldsc, byte* cvals, int cvals_len, int* nlflgs, int* rcptrs, int* wkindx)
     {
         // ZZEKAC03 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKAC03_core(handle, segdsc, coldsc, cvals, cvals_len, nlflgs, rcptrs, wkindx);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

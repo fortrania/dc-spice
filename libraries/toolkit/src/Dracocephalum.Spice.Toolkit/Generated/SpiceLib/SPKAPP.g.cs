@@ -1052,14 +1052,14 @@ public unsafe partial class SpiceLib
     private void _SPKAPP_with_arena(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
         // SPKAPP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKAPP_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

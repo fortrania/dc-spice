@@ -311,14 +311,14 @@ public unsafe partial class SpiceLib
     private void _DASLLA_with_arena(int* handle, int* lastc, int* lastd, int* lasti)
     {
         // DASLLA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASLLA_core(handle, lastc, lastd, lasti);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -1027,14 +1027,14 @@ public unsafe partial class SpiceLib
     private void _XF2EUL_with_arena(double* xform, int* axisa, int* axisb, int* axisc, double* eulang, int* unique)
     {
         // XF2EUL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _XF2EUL_core(xform, axisa, axisb, axisc, eulang, unique);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1667,14 +1667,14 @@ public unsafe partial class SpiceLib
     private void _EUL2XF_with_arena(double* eulang, int* axisa, int* axisb, int* axisc, double* xform)
     {
         // EUL2XF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EUL2XF_core(eulang, axisa, axisb, axisc, xform);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

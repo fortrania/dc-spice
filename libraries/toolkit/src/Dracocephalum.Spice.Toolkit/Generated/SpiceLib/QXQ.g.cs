@@ -650,14 +650,14 @@ public unsafe partial class SpiceLib
     private void _QXQ_with_arena(double* q1, double* q2, double* qout)
     {
         // QXQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _QXQ_core(q1, q2, qout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

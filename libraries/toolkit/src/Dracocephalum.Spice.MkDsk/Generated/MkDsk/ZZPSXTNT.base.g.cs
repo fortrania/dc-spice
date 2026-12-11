@@ -305,14 +305,14 @@ public unsafe partial class MkDskMain
     private void _ZZPSXTNT_base_with_arena(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
     {
         // _ZZPSXTNT_base called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPSXTNT_base_core(nv, verts, np, plates, extent, avplex);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

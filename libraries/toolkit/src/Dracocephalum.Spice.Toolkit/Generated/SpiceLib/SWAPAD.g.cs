@@ -532,14 +532,14 @@ public unsafe partial class SpiceLib
     private void _SWAPAD_with_arena(int* n, int* locn, int* m, int* locm, double* array)
     {
         // SWAPAD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SWAPAD_core(n, locn, m, locm, array);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

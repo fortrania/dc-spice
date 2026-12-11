@@ -490,14 +490,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKVCMP_with_arena(int* op, int* ncols, int* tabs, int* cols, int* elts, int* senses, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* sgvec1, int* rwvec1, int* sgvec2, int* rwvec2)
     {
         // ZZEKVCMP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZEKVCMP_core(op, ncols, tabs, cols, elts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, sgvec1, rwvec1, sgvec2, rwvec2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

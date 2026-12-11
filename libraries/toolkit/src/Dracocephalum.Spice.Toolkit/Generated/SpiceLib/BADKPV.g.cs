@@ -602,14 +602,14 @@ public unsafe partial class SpiceLib
     private bool _BADKPV_with_arena(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
     {
         // BADKPV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _BADKPV_core(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

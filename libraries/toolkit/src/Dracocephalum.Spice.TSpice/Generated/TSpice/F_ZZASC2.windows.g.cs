@@ -546,14 +546,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZASC2_windows_with_arena(int* ok)
     {
         // _F_ZZASC2_windows called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZASC2_windows_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

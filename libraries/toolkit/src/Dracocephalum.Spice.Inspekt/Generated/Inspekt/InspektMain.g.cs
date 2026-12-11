@@ -28,7 +28,7 @@ public unsafe partial class InspektMain : FortranLibrary, IFortranLibrary<Inspek
     private readonly FortranContext _context;
     private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
-    private readonly BufferRegion _region;
+    private readonly StaticLayoutRegion _region;
     private readonly int _variant_INSPEKT;
     private readonly global::Dracocephalum.Spice.Toolkit.SpiceLib _SpiceLib;
     private readonly global::Dracocephalum.Spice.Toolkit.Support _Support;
@@ -50,7 +50,7 @@ public unsafe partial class InspektMain : FortranLibrary, IFortranLibrary<Inspek
         _context = context;
         _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.Arena.Register("Dracocephalum.Spice.Inspekt", 64480, 444664, ["Dracocephalum.Spice.Toolkit"], LocalBufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register("Dracocephalum.Spice.Inspekt", 64480, 444664, ["Dracocephalum.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
         _variant_INSPEKT = context.IsOSPlatform("windows") ? 1 : 0;
     }
 

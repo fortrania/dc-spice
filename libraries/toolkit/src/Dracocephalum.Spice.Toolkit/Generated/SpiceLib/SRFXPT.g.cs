@@ -2038,14 +2038,14 @@ public unsafe partial class SpiceLib
     private void _SRFXPT_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
     {
         // SRFXPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SRFXPT_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

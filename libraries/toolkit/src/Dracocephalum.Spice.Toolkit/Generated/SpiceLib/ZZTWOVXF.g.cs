@@ -520,14 +520,14 @@ public unsafe partial class SpiceLib
     private void _ZZTWOVXF_with_arena(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
     {
         // ZZTWOVXF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZTWOVXF_core(axdef, indexa, plndef, indexp, xform);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -28,7 +28,7 @@ public unsafe partial class MkSpkMain : FortranLibrary, IFortranLibrary<MkSpkMai
     private readonly FortranContext _context;
     private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
-    private readonly BufferRegion _region;
+    private readonly StaticLayoutRegion _region;
     private readonly global::Dracocephalum.Spice.Toolkit.SpiceLib _SpiceLib;
     private readonly global::Dracocephalum.Spice.Toolkit.Support _Support;
 
@@ -49,7 +49,7 @@ public unsafe partial class MkSpkMain : FortranLibrary, IFortranLibrary<MkSpkMai
         _context = context;
         _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.Arena.Register("Dracocephalum.Spice.MkSpk", 6368, 386552, ["Dracocephalum.Spice.Toolkit"], LocalBufferPlacement.Balanced, hasLargeBuffers: false);
+        _region = context.StaticLayoutArena.Register("Dracocephalum.Spice.MkSpk", 6368, 386552, ["Dracocephalum.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
     }
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>

@@ -488,14 +488,14 @@ public unsafe partial class SpiceLib
     private void _ZZDYNVAC_with_arena(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
     {
         // ZZDYNVAC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDYNVAC_core(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

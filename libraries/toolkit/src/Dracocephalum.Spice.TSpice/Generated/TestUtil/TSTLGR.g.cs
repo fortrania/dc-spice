@@ -52,14 +52,14 @@ public unsafe partial class TestUtil
     private static void _TSTLGR_passes_TSTWLN(object target, byte* a1, int a1_len)
     {
         TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.TSTWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -373,14 +373,14 @@ public unsafe partial class TestUtil
     private void _TSTLOG_with_arena(byte* messge, int messge_len, int* errlog)
     {
         // TSTLOG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TSTLOG_core(messge, messge_len, errlog);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -610,14 +610,14 @@ public unsafe partial class TestUtil
     private void _VRBLOG_with_arena(byte* messge, int messge_len, int* errlog)
     {
         // VRBLOG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _VRBLOG_core(messge, messge_len, errlog);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

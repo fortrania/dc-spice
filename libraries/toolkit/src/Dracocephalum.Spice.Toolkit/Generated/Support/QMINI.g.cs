@@ -383,14 +383,14 @@ public unsafe partial class Support
     private void _QMINI_with_arena(double* init, double* final, double* frac, double* qintrp)
     {
         // QMINI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _QMINI_core(init, final, frac, qintrp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

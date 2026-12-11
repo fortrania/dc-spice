@@ -436,14 +436,14 @@ public unsafe partial class MkSpkMain
     private void _REDBUF_with_arena(int* inpunt, byte* endlin, int endlin_len, int* nlnrec, int* epocfl, byte* buffer, int buffer_len, int* lstbuf, byte* bufaux, int bufaux_len, int* eof)
     {
         // REDBUF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _REDBUF_core(inpunt, endlin, endlin_len, nlnrec, epocfl, buffer, buffer_len, lstbuf, bufaux, bufaux_len, eof);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

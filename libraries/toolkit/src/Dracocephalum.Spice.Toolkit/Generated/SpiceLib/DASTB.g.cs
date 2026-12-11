@@ -324,25 +324,25 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[10392];
+            byte* _onStack = stackalloc byte[2200];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 10656;
+        byte* _large = _region.Start + 2464;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8192];
+            byte* _largeOnStack = stackalloc byte[16384];
             _large = _largeOnStack;
         }
-        byte* cbuffr = _locals + 4096;
-        byte* crecrd = _locals + 8192;
-        byte* errmsg = _locals + 9216;
-        byte* idword = _locals + 9536;
-        byte* ifname = _locals + 9544;
-        byte* line = _locals + 9604;
-        byte* rest = _locals + 9859;
-        byte* tarch = _locals + 10114;
-        byte* ttype = _locals + 10122;
-        byte* word = _locals + 10130;
+        byte* cbuffr = _large + 12288;
+        byte* crecrd = _locals;
+        byte* errmsg = _locals + 1024;
+        byte* idword = _locals + 1344;
+        byte* ifname = _locals + 1352;
+        byte* line = _locals + 1412;
+        byte* rest = _locals + 1667;
+        byte* tarch = _locals + 1922;
+        byte* ttype = _locals + 1930;
+        byte* word = _locals + 1938;
         double* dbuffr = (double*)_large;
         int bcount = 0;
         int bindex = 0;
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
         int eindex = 0;
         int errptr = 0;
         int handle = 0;
-        int* ibuffr = (int*)_locals;
+        int* ibuffr = (int*)(_large + 8192);
         int iostat = 0;
         int ncdata = 0;
         int ncomc = 0;
@@ -2439,14 +2439,14 @@ public unsafe partial class SpiceLib
     private void _DASTB_with_arena(int* xfrlun, byte* binfil, int binfil_len)
     {
         // DASTB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASTB_core(xfrlun, binfil, binfil_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

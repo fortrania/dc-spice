@@ -4,15 +4,15 @@
     "net10.0": {
       "Dracocephalum.Fortrania.Build": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.166, )",
-        "resolved": "0.1.0-ci.166",
-        "contentHash": "JG012CEe2BxuKkZVDynUsFpFXNYeOxybdihuNCTmYqT5b3yGojIsWdTX6A27ibR1ueOadLC4DQYwCvIUMCyoBg=="
+        "requested": "[0.1.0-ci.172, )",
+        "resolved": "0.1.0-ci.172",
+        "contentHash": "JkPmJslNgOyD1Y+IW6MGM3t0NqAyZ49agD1H6zIv1R9ZsX5EfzWrbgZ7YsKNmDclbgteOBFcVYphZCVFY9xCyw=="
       },
       "Dracocephalum.Fortrania.Runtime": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.166, )",
-        "resolved": "0.1.0-ci.166",
-        "contentHash": "en8y6Ag5wS32KahkaNkrq49r82t2WRKTbQS1amRZGtaKepkT4qR7dewywsQWjMmxbya64jLWhEfoLJHc33kXFg=="
+        "requested": "[0.1.0-ci.172, )",
+        "resolved": "0.1.0-ci.172",
+        "contentHash": "vGjTLA9CyAUR1LBRpRV4I84Py9epPFJj3/DSCKMUGW5BQ2/5YxKrUXemr+0BoTc6CY+TixG8PnOa7/kt7ztGdg=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",

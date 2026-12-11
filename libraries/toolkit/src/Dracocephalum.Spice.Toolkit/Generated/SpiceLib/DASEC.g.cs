@@ -893,14 +893,14 @@ public unsafe partial class SpiceLib
     private void _DASEC_with_arena(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
         // DASEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASEC_core(handle, bufsiz, n, buffer, buffer_len, done);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

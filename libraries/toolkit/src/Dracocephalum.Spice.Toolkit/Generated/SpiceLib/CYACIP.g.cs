@@ -361,14 +361,14 @@ public unsafe partial class SpiceLib
     private void _CYACIP_with_arena(int* nelt, byte* dir, int dir_len, int* ncycle, byte* array, int array_len)
     {
         // CYACIP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CYACIP_core(nelt, dir, dir_len, ncycle, array, array_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

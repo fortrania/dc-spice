@@ -788,14 +788,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCPRX_with_arena(double* state, byte* corsys, int corsys_len, double* re, double* f, int* sense, int* cdsign)
     {
         // ZZGFCPRX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCPRX_core(state, corsys, corsys_len, re, f, sense, cdsign);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

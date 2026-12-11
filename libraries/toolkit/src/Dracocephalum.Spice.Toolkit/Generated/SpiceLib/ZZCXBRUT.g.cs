@@ -383,14 +383,14 @@ public unsafe partial class SpiceLib
     private void _ZZCXBRUT_with_arena(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
     {
         // ZZCXBRUT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZCXBRUT_core(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

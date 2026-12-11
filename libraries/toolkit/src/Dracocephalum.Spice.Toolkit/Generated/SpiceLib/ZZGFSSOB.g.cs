@@ -936,14 +936,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFSSOB_with_arena(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, double* radii, double* state)
     {
         // ZZGFSSOB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFSSOB_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, radii, state);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

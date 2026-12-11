@@ -380,14 +380,14 @@ public unsafe partial class SpiceLib
     private void _BODS2C_with_arena(byte* name, int name_len, int* code, int* found)
     {
         // BODS2C called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _BODS2C_core(name, name_len, code, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

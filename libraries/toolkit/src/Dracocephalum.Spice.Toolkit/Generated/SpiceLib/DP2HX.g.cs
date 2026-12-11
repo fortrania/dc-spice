@@ -748,14 +748,14 @@ public unsafe partial class SpiceLib
     private void _DP2HX_with_arena(double* number, byte* hxstr, int hxstr_len, int* hxssiz)
     {
         // DP2HX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DP2HX_core(number, hxstr, hxstr_len, hxssiz);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

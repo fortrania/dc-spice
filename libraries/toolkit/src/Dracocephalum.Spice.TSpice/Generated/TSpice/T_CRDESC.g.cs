@@ -154,14 +154,14 @@ public unsafe partial class TSpiceMain
     private void _T_CRDESC_with_arena(byte* type, int type_len, int* segno, int* body, double* start, double* stop, double* descr)
     {
         // T_CRDESC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_CRDESC_core(type, type_len, segno, body, start, stop, descr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

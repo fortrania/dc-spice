@@ -404,14 +404,14 @@ public unsafe partial class SpiceLib
     private void _CYCLEC_with_arena(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
     {
         // CYCLEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CYCLEC_core(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

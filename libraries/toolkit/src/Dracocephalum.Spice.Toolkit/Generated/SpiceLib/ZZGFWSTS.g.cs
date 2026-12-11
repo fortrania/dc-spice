@@ -410,14 +410,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFWSTS_with_arena(double* wndw1, double* wndw2, byte* inclsn, int inclsn_len, double* wndw3)
     {
         // ZZGFWSTS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFWSTS_core(wndw1, wndw2, inclsn, inclsn_len, wndw3);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

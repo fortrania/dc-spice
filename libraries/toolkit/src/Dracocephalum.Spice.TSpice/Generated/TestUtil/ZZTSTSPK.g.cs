@@ -313,14 +313,14 @@ public unsafe partial class TestUtil
     private void _ZZTSTSPK_with_arena(byte* file, int file_len)
     {
         // ZZTSTSPK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZTSTSPK_core(file, file_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

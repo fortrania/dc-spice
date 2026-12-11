@@ -165,23 +165,29 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5184];
+            byte* _onStack = stackalloc byte[3584];
             _locals = _onStack;
         }
-        byte* carray = _locals + 2700;
-        byte* c2arry = _locals + 3500;
-        byte* label = _locals + 4300;
-        byte* xcarry = _locals + 4380;
+        byte* _large = _region.Start + 4608;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[1600];
+            _large = _largeOnStack;
+        }
+        byte* carray = _locals + 1100;
+        byte* c2arry = _locals + 1900;
+        byte* label = _locals + 2700;
+        byte* xcarry = _locals + 2780;
         double* darray = (double*)_locals;
-        double* d2arry = (double*)(_locals + 800);
-        double* xdarry = (double*)(_locals + 1600);
+        double* d2arry = (double*)_large;
+        double* xdarry = (double*)(_large + 800);
         int i = 0;
-        int* iarray = (int*)(_locals + 2400);
-        int* i2arry = (int*)(_locals + 2500);
+        int* iarray = (int*)(_locals + 800);
+        int* i2arry = (int*)(_locals + 900);
         int j = 0;
         int q = 0;
         int r = 0;
-        int* xiarry = (int*)(_locals + 2600);
+        int* xiarry = (int*)(_locals + 1000);
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
@@ -763,14 +769,14 @@ public unsafe partial class TSpiceMain
     private void _F_CYIP_with_arena(int* ok)
     {
         // F_CYIP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_CYIP_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

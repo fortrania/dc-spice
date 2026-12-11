@@ -444,14 +444,14 @@ public unsafe partial class SpiceLib
     private void _DXTRCT_with_arena(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
     {
         // DXTRCT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DXTRCT_core(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

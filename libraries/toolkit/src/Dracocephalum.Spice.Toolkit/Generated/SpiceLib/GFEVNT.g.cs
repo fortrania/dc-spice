@@ -139,154 +139,154 @@ public unsafe partial class SpiceLib
     private static void _GFEVNT_passes_ZZGFSPDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFSPDC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFUDLT(object target, delegate*<object, double*, double*, void> a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFUDLT(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFSPGQ(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFSPGQ(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFDIDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFDIDC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFDIGQ(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFDIGQ(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFRRDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFRRDC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFRRGQ(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFRRGQ(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFPADC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFPADC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFPAGQ(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFPAGQ(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFILDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFILDC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFEVNT_passes_ZZGFILGQ(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFILGQ(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2505,14 +2505,14 @@ public unsafe partial class SpiceLib
     private void _GFEVNT_with_arena(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
     {
         // GFEVNT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GFEVNT_core(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

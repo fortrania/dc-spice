@@ -518,14 +518,14 @@ public unsafe partial class SpiceLib
     private void _DSKP02_with_arena(int* handle, int* dladsc, int* start, int* room, int* n, int* plates)
     {
         // DSKP02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKP02_core(handle, dladsc, start, room, n, plates);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

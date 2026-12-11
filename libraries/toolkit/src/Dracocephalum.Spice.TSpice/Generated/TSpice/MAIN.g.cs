@@ -567,14 +567,14 @@ public unsafe partial class TSpiceMain
     private void _MAIN_with_arena()
     {
         // MAIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _MAIN_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

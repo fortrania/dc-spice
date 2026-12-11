@@ -50,42 +50,42 @@ public unsafe partial class TSpiceMain
     private static void _F_GFUDS_passes_GFQ(object target, double* a1, double* a2)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFQ(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFUDS_passes_GFDECR(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFDECR(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFUDS_passes_GFRRDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFRRDC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 

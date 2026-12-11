@@ -17,21 +17,21 @@
       "dracocephalum.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.166, )"
+          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.172, )"
         }
       },
       "dracocephalum.spice.tspice": {
         "type": "Project",
         "dependencies": {
-          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.166, )",
+          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.172, )",
           "Dracocephalum.Spice.Toolkit": "[67.0.0-dev, )"
         }
       },
       "Dracocephalum.Fortrania.Runtime": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.166, )",
-        "resolved": "0.1.0-ci.166",
-        "contentHash": "en8y6Ag5wS32KahkaNkrq49r82t2WRKTbQS1amRZGtaKepkT4qR7dewywsQWjMmxbya64jLWhEfoLJHc33kXFg=="
+        "requested": "[0.1.0-ci.172, )",
+        "resolved": "0.1.0-ci.172",
+        "contentHash": "vGjTLA9CyAUR1LBRpRV4I84Py9epPFJj3/DSCKMUGW5BQ2/5YxKrUXemr+0BoTc6CY+TixG8PnOa7/kt7ztGdg=="
       }
     }
   }

@@ -826,14 +826,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFILIN_with_arena(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illum, int illum_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
         // ZZGFILIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFILIN_core(method, method_len, angtyp, angtyp_len, target, target_len, illum, illum_len, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1078,14 +1078,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFILDC_with_arena(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFILDC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFILDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1282,14 +1282,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFILGQ_with_arena(double* et, double* angle)
     {
         // ZZGFILGQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFILGQ_core(et, angle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

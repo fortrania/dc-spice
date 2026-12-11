@@ -286,14 +286,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKRBCK_with_arena(byte* action, int action_len, int* handle, int* segdsc, int* coldsc, int* recno)
     {
         // ZZEKRBCK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKRBCK_core(action, action_len, handle, segdsc, coldsc, recno);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

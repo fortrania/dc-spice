@@ -102,18 +102,18 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4648];
+            byte* _onStack = stackalloc byte[3448];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 5672;
+        byte* _large = _region.Start + 4472;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[6640];
+            byte* _largeOnStack = stackalloc byte[7840];
             _large = _largeOnStack;
         }
-        byte* deftxt = _locals + 3348;
-        byte* error = _locals + 4548;
-        byte* lines = _large;
+        byte* deftxt = _large;
+        byte* error = _locals + 3348;
+        byte* lines = _large + 1200;
         double* av = (double*)_locals;
         double et = 0;
         double* rot = (double*)(_locals + 24);
@@ -146,7 +146,7 @@ public unsafe partial class TSpiceMain
         int xclass = 0;
         int xclsid = 0;
         int found = 0;
-        byte* _s1 = _locals + 4628;
+        byte* _s1 = _locals + 3428;
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
@@ -533,14 +533,14 @@ public unsafe partial class TSpiceMain
     private void _F_FRMCHG_with_arena(int* ok)
     {
         // F_FRMCHG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_FRMCHG_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

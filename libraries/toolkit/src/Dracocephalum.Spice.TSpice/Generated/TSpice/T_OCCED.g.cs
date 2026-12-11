@@ -1090,14 +1090,14 @@ public unsafe partial class TSpiceMain
     private int _T_OCCED_with_arena(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
         // T_OCCED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_OCCED_core(viewpt, centr1, semax1, centr2, semax2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

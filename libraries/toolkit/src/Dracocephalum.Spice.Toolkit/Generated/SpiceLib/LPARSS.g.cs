@@ -595,14 +595,14 @@ public unsafe partial class SpiceLib
     private void _LPARSS_with_arena(byte* list, int list_len, byte* delims, int delims_len, byte* set, int set_len)
     {
         // LPARSS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LPARSS_core(list, list_len, delims, delims_len, set, set_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

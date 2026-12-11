@@ -274,14 +274,14 @@ public unsafe partial class SpiceLib
     private void _ZZRYXSPH_with_arena(double* vertex, double* udir, double* r, double* xpt, int* found)
     {
         // ZZRYXSPH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZRYXSPH_core(vertex, udir, r, xpt, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -266,14 +266,14 @@ public unsafe partial class InspektMain
     private void _CHUNK_with_arena(byte* buffer, int buffer_len, int* first, int* last)
     {
         // CHUNK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHUNK_core(buffer, buffer_len, first, last);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

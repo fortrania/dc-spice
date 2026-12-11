@@ -31,14 +31,14 @@ public unsafe partial class SpiceLib
     private static void _GFOCCE_passes_ZZGFOCST(object target, double* a1, int* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFOCST(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1419,14 +1419,14 @@ public unsafe partial class SpiceLib
     private void _GFOCCE_with_arena(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* tol, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, double* cnfine, double* result)
     {
         // GFOCCE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GFOCCE_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, tol, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, cnfine, result);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

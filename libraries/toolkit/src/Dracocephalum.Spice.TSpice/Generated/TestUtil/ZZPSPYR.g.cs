@@ -336,14 +336,14 @@ public unsafe partial class TestUtil
     private void _ZZPSPYR_with_arena(int* n, double* vrtces, double* h, double* vout, int* pout)
     {
         // ZZPSPYR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPSPYR_core(n, vrtces, h, vout, pout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

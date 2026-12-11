@@ -465,14 +465,14 @@ public unsafe partial class SpiceLib
     private void _BODMAT_with_arena(int* body, double* et, double* tipm)
     {
         // BODMAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _BODMAT_core(body, et, tipm);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

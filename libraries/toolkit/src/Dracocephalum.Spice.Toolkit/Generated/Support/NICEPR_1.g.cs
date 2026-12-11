@@ -1277,14 +1277,14 @@ public unsafe partial class Support
     private void _NICEPR_1_with_arena(byte* @string, int string_len, byte* style, int style_len, delegate*<object, byte*, int, void> myio, object myio_target)
     {
         // NICEPR_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NICEPR_1_core(@string, string_len, style, style_len, myio, myio_target);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

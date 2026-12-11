@@ -646,14 +646,14 @@ public unsafe partial class SpiceLib
     private void _ZZNOFCON_with_arena(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
     {
         // ZZNOFCON called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZNOFCON_core(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

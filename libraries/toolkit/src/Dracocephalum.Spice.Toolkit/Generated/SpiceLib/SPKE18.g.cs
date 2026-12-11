@@ -419,14 +419,14 @@ public unsafe partial class SpiceLib
     private void _SPKE18_with_arena(double* et, double* record, double* state)
     {
         // SPKE18 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKE18_core(et, record, state);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -927,14 +927,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKPDEC_with_arena(byte* decl, int decl_len, int* pardsc)
     {
         // ZZEKPDEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKPDEC_core(decl, decl_len, pardsc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

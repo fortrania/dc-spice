@@ -347,14 +347,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFDSPS_with_arena(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
     {
         // ZZGFDSPS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFDSPS_core(nlead, @string, string_len, fmt, fmt_len, ntrail);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

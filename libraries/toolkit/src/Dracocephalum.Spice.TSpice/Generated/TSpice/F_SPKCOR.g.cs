@@ -63,98 +63,98 @@ public unsafe partial class TSpiceMain
     private static double _F_SPKCOR_passes_T_GETX(object target, double* a1)
     {
         global::Dracocephalum.Spice.TSpice.TestUtil library = Unsafe.As<global::Dracocephalum.Spice.TSpice.TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.T_GETX(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETY(object target, double* a1)
     {
         global::Dracocephalum.Spice.TSpice.TestUtil library = Unsafe.As<global::Dracocephalum.Spice.TSpice.TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.T_GETY(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETZ(object target, double* a1)
     {
         global::Dracocephalum.Spice.TSpice.TestUtil library = Unsafe.As<global::Dracocephalum.Spice.TSpice.TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.T_GETZ(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETLT(object target, double* a1)
     {
         global::Dracocephalum.Spice.TSpice.TestUtil library = Unsafe.As<global::Dracocephalum.Spice.TSpice.TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.T_GETLT(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETSX(object target, double* a1)
     {
         global::Dracocephalum.Spice.TSpice.TestUtil library = Unsafe.As<global::Dracocephalum.Spice.TSpice.TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.T_GETSX(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETSY(object target, double* a1)
     {
         global::Dracocephalum.Spice.TSpice.TestUtil library = Unsafe.As<global::Dracocephalum.Spice.TSpice.TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.T_GETSY(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETSZ(object target, double* a1)
     {
         global::Dracocephalum.Spice.TSpice.TestUtil library = Unsafe.As<global::Dracocephalum.Spice.TSpice.TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.T_GETSZ(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1571,14 +1571,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKCOR_with_arena(int* ok)
     {
         // F_SPKCOR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_SPKCOR_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -453,14 +453,14 @@ public unsafe partial class SpiceLib
     private void _ZZLDKER_with_arena(byte* file, int file_len, byte* nofile, int nofile_len, byte* filtyp, int filtyp_len, int* handle)
     {
         // ZZLDKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZLDKER_core(file, file_len, nofile, nofile_len, filtyp, filtyp_len, handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

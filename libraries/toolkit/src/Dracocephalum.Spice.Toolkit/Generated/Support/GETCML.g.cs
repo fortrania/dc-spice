@@ -383,14 +383,14 @@ public unsafe partial class Support
     private void _GETCML_with_arena(byte* line, int line_len)
     {
         // GETCML called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETCML_core(line, line_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

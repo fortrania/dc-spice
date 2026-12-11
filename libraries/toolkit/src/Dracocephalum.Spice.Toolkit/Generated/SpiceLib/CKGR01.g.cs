@@ -471,14 +471,14 @@ public unsafe partial class SpiceLib
     private void _CKGR01_with_arena(int* handle, double* descr, int* recno, double* record)
     {
         // CKGR01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKGR01_core(handle, descr, recno, record);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

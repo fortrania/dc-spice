@@ -158,12 +158,18 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[16240];
+            byte* _onStack = stackalloc byte[240];
             _locals = _onStack;
         }
-        byte* title = _locals + 16000;
-        int* array0 = (int*)_locals;
-        int* array1 = (int*)(_locals + 4000);
+        byte* _large = _region.Start + 1264;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[16000];
+            _large = _largeOnStack;
+        }
+        byte* title = _locals;
+        int* array0 = (int*)_large;
+        int* array1 = (int*)(_large + 4000);
         int i = 0;
         int locm = 0;
         int locn = 0;
@@ -171,8 +177,8 @@ public unsafe partial class TSpiceMain
         int n = 0;
         int size = 0;
         int start = 0;
-        int* work = (int*)(_locals + 8000);
-        int* xarray = (int*)(_locals + 12000);
+        int* work = (int*)(_large + 8000);
+        int* xarray = (int*)(_large + 12000);
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
@@ -343,14 +349,14 @@ public unsafe partial class TSpiceMain
     private void _F_SWAPAI_with_arena(int* ok)
     {
         // F_SWAPAI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_SWAPAI_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

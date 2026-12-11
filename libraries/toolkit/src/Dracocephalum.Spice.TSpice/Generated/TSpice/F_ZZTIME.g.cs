@@ -195,13 +195,13 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5352];
+            byte* _onStack = stackalloc byte[4072];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 6376;
+        byte* _large = _region.Start + 5096;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[5568];
+            byte* _largeOnStack = stackalloc byte[6848];
             _large = _largeOnStack;
         }
         byte* pieces = _large;
@@ -217,13 +217,13 @@ public unsafe partial class TSpiceMain
         byte* pic = _locals + 2212;
         byte* error = _locals + 2532;
         byte* experr = _locals + 3172;
-        byte* tknerr = _locals + 3812;
-        byte* picerr = _locals + 4452;
-        byte* rep = _locals + 5092;
-        byte* erep = _locals + 5156;
-        byte* transl = _locals + 5220;
-        byte* etrans = _locals + 5284;
-        byte* onechr = _locals + 5348;
+        byte* tknerr = _large + 5568;
+        byte* picerr = _large + 6208;
+        byte* rep = _locals + 3812;
+        byte* erep = _locals + 3876;
+        byte* transl = _locals + 3940;
+        byte* etrans = _locals + 4004;
+        byte* onechr = _locals + 4068;
         double* tvec = (double*)_locals;
         double* etvec = (double*)(_locals + 80);
         int expn = 0;
@@ -1489,14 +1489,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZTIME_with_arena(int* ok)
     {
         // F_ZZTIME called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZTIME_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

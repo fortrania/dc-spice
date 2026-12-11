@@ -746,14 +746,14 @@ public unsafe partial class SpiceLib
     private void _ZZSCAD01_with_arena(int* sc, int* hdsclk, int* scpool, int* clklst, int* dpfree, double* dpbuff, int* ifree, int* intbuf, int* scbase, int* sclkat)
     {
         // ZZSCAD01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSCAD01_core(sc, hdsclk, scpool, clklst, dpfree, dpbuff, ifree, intbuf, scbase, sclkat);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -308,16 +308,22 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 17632;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4424];
+            byte* _onStack = stackalloc byte[328];
             _locals = _onStack;
         }
-        byte* work = _locals + 256;
+        byte* _large = _region.Start + 17960;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4096];
+            _large = _largeOnStack;
+        }
+        byte* work = _large;
         int i = 0;
         int iostat = 0;
         int itmbeg = 0;
         int nitms = 0;
         int* length = (int*)_locals;
-        byte* _s1 = _locals + 4352;
+        byte* _s1 = _locals + 256;
         int _i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
@@ -422,14 +428,14 @@ public unsafe partial class SpiceLib
     private void _WRENCD_with_arena(int* unit, int* n, double* data)
     {
         // WRENCD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _WRENCD_core(unit, n, data);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

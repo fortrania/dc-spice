@@ -1203,14 +1203,14 @@ public unsafe partial class SpiceLib
     private void _ZZSWFFET_with_arena(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
     {
         // ZZSWFFET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSWFFET_core(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

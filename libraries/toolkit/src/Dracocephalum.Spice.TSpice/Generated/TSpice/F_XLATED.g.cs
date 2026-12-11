@@ -269,8 +269,14 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[6144];
+            byte* _onStack = stackalloc byte[4096];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 5120;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[2048];
+            _large = _largeOnStack;
         }
         byte* _e1 = _locals;
         double* output = (double*)(_e1 + 0);
@@ -278,7 +284,7 @@ public unsafe partial class TSpiceMain
         byte* _e2 = _locals + 2048;
         double* compar = (double*)(_e2 + 0);
         int* icomp = (int*)(_e2 + 0);
-        byte* input = _locals + 4096;
+        byte* input = _large;
         int i = 0;
         int inbff = 0;
         int j = 0;
@@ -684,14 +690,14 @@ public unsafe partial class TSpiceMain
     private void _F_XLATED_with_arena(int* ok)
     {
         // F_XLATED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_XLATED_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -1,8 +1,8 @@
 project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
-Dracocephalum.Spice.SpkMerge	SpkMerge	CPARSE	0	5386	False	False	CPARSE > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.SpkMerge	SpkMerge	CPARSE	0	3546	False	False	CPARSE > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
 Dracocephalum.Spice.SpkMerge	SpkMerge	CPERR	0	0	False	False	CPERR
-Dracocephalum.Spice.SpkMerge	SpkMerge	EVALCP	100	6520	False	False	EVALCP > CRTPTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.SpkMerge	SpkMerge	INITCP	0	5386	False	False	INITCP > CARDC > DECHAR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.SpkMerge	SpkMerge	RDCMD	0	6520	False	False	RDCMD > EVALCP > CRTPTR > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.SpkMerge	SpkMerge	SPKMERGE	100	16977	False	False	SPKMERGE > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.SpkMerge	SpkMerge	WRDNLN	0	5386	False	False	WRDNLN > WRITLN > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.SpkMerge	SpkMerge	EVALCP	100	4905	False	False	EVALCP > CRTPTR > ERRINT > INTSTR
+Dracocephalum.Spice.SpkMerge	SpkMerge	INITCP	0	3771	False	False	INITCP > CARDC > ERRINT > INTSTR
+Dracocephalum.Spice.SpkMerge	SpkMerge	RDCMD	0	4905	False	False	RDCMD > EVALCP > CRTPTR > ERRINT > INTSTR
+Dracocephalum.Spice.SpkMerge	SpkMerge	SPKMERGE	100	14338	False	False	SPKMERGE > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > ERRINT > INTSTR
+Dracocephalum.Spice.SpkMerge	SpkMerge	WRDNLN	0	3808	False	False	WRDNLN > WRITLN > ERRFNM > ERRCH > ALLOWD

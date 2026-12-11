@@ -503,14 +503,14 @@ public unsafe partial class SpiceLib
     private void _PCK03B_with_arena(int* handle, byte* segid, int segid_len, int* body, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
     {
         // PCK03B called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PCK03B_core(handle, segid, segid_len, body, frame, frame_len, first, last, chbdeg);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

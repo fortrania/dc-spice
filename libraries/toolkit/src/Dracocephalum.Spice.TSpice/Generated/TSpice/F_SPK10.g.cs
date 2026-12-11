@@ -183,20 +183,20 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8496];
+            byte* _onStack = stackalloc byte[4576];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 9520;
+        byte* _large = _region.Start + 5600;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[4640];
+            byte* _largeOnStack = stackalloc byte[8560];
             _large = _largeOnStack;
         }
-        byte* msg = _locals + 5996;
-        byte* ident = _locals + 6692;
-        byte* ele = _large;
-        byte* hi2ln = _locals + 6732;
-        byte* low2ln = _locals + 6892;
+        byte* msg = _locals + 3676;
+        byte* ident = _locals + 4372;
+        byte* ele = _large + 2320;
+        byte* hi2ln = _locals + 4412;
+        byte* low2ln = _large + 6960;
         double arg = 0;
         double begin = 0;
         double* geophs = (double*)_locals;
@@ -204,29 +204,29 @@ public unsafe partial class TSpiceMain
         double denom = 0;
         double* descr = (double*)(_locals + 64);
         double dwdt = 0;
-        double* elems = (double*)(_locals + 112);
+        double* elems = (double*)_large;
         double end = 0;
-        double* epoch = (double*)(_locals + 2432);
+        double* epoch = (double*)(_locals + 112);
         double et = 0;
-        double* expst = (double*)(_locals + 2664);
-        double* expsta = (double*)(_locals + 2712);
+        double* expst = (double*)(_locals + 344);
+        double* expsta = (double*)(_locals + 392);
         double first = 0;
-        double* j2tm = (double*)(_locals + 4104);
+        double* j2tm = (double*)(_locals + 1784);
         double last = 0;
         double lt = 0;
         double numer = 0;
-        double* offset = (double*)(_locals + 4392);
-        double* part1 = (double*)(_locals + 4624);
-        double* part1x = (double*)(_locals + 4672);
-        double* part2 = (double*)(_locals + 4720);
-        double* part2x = (double*)(_locals + 4768);
-        double* record = (double*)(_locals + 4816);
-        double* state = (double*)(_locals + 5216);
-        double* tempv = (double*)(_locals + 5264);
-        double* tm2j = (double*)(_locals + 5288);
-        double* tmpsta = (double*)(_locals + 5576);
-        double* tol = (double*)(_locals + 5624);
-        double* vel = (double*)(_locals + 5856);
+        double* offset = (double*)(_locals + 2072);
+        double* part1 = (double*)(_locals + 2304);
+        double* part1x = (double*)(_locals + 2352);
+        double* part2 = (double*)(_locals + 2400);
+        double* part2x = (double*)(_locals + 2448);
+        double* record = (double*)(_locals + 2496);
+        double* state = (double*)(_locals + 2896);
+        double* tempv = (double*)(_locals + 2944);
+        double* tm2j = (double*)(_locals + 2968);
+        double* tmpsta = (double*)(_locals + 3256);
+        double* tol = (double*)(_locals + 3304);
+        double* vel = (double*)(_locals + 3536);
         double w = 0;
         int body = 0;
         int center = 0;
@@ -239,7 +239,7 @@ public unsafe partial class TSpiceMain
         int spk3 = 0;
         int type = 0;
         int n = 0;
-        int* err = (int*)(_locals + 5880);
+        int* err = (int*)(_locals + 3560);
         int found = 0;
         int _i1 = 0;
         int _i2 = 0;
@@ -1211,14 +1211,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPK10_with_arena(int* ok)
     {
         // F_SPK10 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_SPK10_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

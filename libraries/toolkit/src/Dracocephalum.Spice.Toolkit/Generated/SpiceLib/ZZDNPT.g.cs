@@ -512,14 +512,14 @@ public unsafe partial class SpiceLib
     private void _ZZDNPT_with_arena(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
     {
         // ZZDNPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDNPT_core(state, nearp, a, b, c, dnear, dalt, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -580,14 +580,14 @@ public unsafe partial class SpiceLib
     private void _ZZDYNFID_with_arena(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* idcode)
     {
         // ZZDYNFID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDYNFID_core(frname, frname_len, frcode, item, item_len, idcode);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

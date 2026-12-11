@@ -582,14 +582,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFTSWK_with_arena(double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
     {
         // ZZGFTSWK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFTSWK_core(total, wait, tcheck, begin, begin_len, end, end_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -830,14 +830,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFWKIN_with_arena(double* incr)
     {
         // ZZGFWKIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFWKIN_core(incr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

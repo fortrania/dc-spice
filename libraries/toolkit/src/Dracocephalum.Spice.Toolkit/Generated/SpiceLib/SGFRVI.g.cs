@@ -1073,14 +1073,14 @@ public unsafe partial class SpiceLib
     private void _SGFRVI_with_arena(int* handle, double* descr, double* x, double* value, int* indx, int* found)
     {
         // SGFRVI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SGFRVI_core(handle, descr, x, value, indx, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -334,14 +334,14 @@ public unsafe partial class TestUtil
     private void _CHCKOC_with_arena(byte* name, int name_len, byte* array, int array_len, byte* order, int order_len, int* size, int* ok)
     {
         // CHCKOC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHCKOC_core(name, name_len, array, array_len, order, order_len, size, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

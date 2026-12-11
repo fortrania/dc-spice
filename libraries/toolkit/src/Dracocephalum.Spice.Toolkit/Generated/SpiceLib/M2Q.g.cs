@@ -709,14 +709,14 @@ public unsafe partial class SpiceLib
     private void _M2Q_with_arena(double* r, double* q)
     {
         // M2Q called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2Q_core(r, q);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

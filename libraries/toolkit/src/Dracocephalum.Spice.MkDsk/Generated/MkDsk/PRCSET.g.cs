@@ -566,14 +566,14 @@ public unsafe partial class MkDskMain
     private void _GETSET_with_arena(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len)
     {
         // GETSET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETSET_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1229,14 +1229,14 @@ public unsafe partial class MkDskMain
     private void _GETGEN_with_arena(int* surfid, int* centid, byte* frame, int frame_len, double* first, double* last, int* dclass, int* dtype, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, int* makvpm)
     {
         // GETGEN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETGEN_core(surfid, centid, frame, frame_len, first, last, dclass, dtype, aunits, aunits_len, dunits, dunits_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, makvpm);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1765,14 +1765,14 @@ public unsafe partial class MkDskMain
     private void _GETG05_with_arena(int* corsys, int* wrap, int* mkncap, int* mkscap, int* rowmaj, int* topdwn, int* leftrt, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp)
     {
         // GETG05 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETG05_core(corsys, wrap, mkncap, mkscap, rowmaj, topdwn, leftrt, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

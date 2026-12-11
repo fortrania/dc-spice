@@ -177,21 +177,21 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5360];
+            byte* _onStack = stackalloc byte[2160];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 6384;
+        byte* _large = _region.Start + 3184;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[20000];
+            byte* _largeOnStack = stackalloc byte[23200];
             _large = _largeOnStack;
         }
         byte* cdecls = _large;
-        byte* cnames = _locals + 240;
-        byte* cvals = _locals + 3440;
-        byte* xcvals = _locals + 4240;
-        byte* label = _locals + 5040;
-        byte* msg = _locals + 5120;
+        byte* cnames = _large + 20000;
+        byte* cvals = _locals + 240;
+        byte* xcvals = _locals + 1040;
+        byte* label = _locals + 1840;
+        byte* msg = _locals + 1920;
         double* dvals = (double*)_locals;
         double* xdvals = (double*)(_locals + 80);
         int handle = 0;
@@ -684,14 +684,14 @@ public unsafe partial class TSpiceMain
     private void _F_EK02_with_arena(int* ok)
     {
         // F_EK02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_EK02_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

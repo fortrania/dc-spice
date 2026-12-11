@@ -413,14 +413,14 @@ public unsafe partial class SpiceLib
     private double _ZZSEPQ_with_arena(double* et, int* bod1, int* bod2, double* r1, double* r2, int* obs, byte* abcorr, int abcorr_len, byte* @ref, int ref_len)
     {
         // ZZSEPQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZSEPQ_core(et, bod1, bod2, r1, r2, obs, abcorr, abcorr_len, @ref, ref_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

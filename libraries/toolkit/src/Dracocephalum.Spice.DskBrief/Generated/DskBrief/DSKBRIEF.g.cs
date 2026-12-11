@@ -53,14 +53,14 @@ public unsafe partial class DskBriefMain
     private static void _DSKBRIEF_passes_ATTCMP(object target, int* a1, int* a2, int* a3, int* a4, double* a5, int* a6, int* a7)
     {
         DskBriefMain library = Unsafe.As<DskBriefMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ATTCMP(a1, a2, a3, a4, a5, a6, a7);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1391,14 +1391,14 @@ public unsafe partial class DskBriefMain
     private void _DSKBRIEF_with_arena()
     {
         // DSKBRIEF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKBRIEF_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

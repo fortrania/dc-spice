@@ -168,22 +168,22 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[7216];
+            byte* _onStack = stackalloc byte[3664];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 8240;
+        byte* _large = _region.Start + 4688;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[115072];
+            byte* _largeOnStack = stackalloc byte[118624];
             _large = _largeOnStack;
         }
-        byte* badtxt = _large;
-        byte* frname = _locals + 7036;
-        byte* xname = _locals + 7068;
-        byte* kvname = _locals + 7100;
-        byte* name = _large + 8000;
-        byte* frtext = _large + 12640;
-        byte* title = _locals + 7132;
+        byte* badtxt = _large + 3552;
+        byte* frname = _locals + 3484;
+        byte* xname = _locals + 3516;
+        byte* kvname = _locals + 3548;
+        byte* name = _large + 11552;
+        byte* frtext = _large + 16192;
+        byte* title = _locals + 3580;
         int cent = 0;
         int* center = (int*)_locals;
         int* centrd = (int*)(_locals + 580);
@@ -200,13 +200,13 @@ public unsafe partial class TSpiceMain
         int xcode = 0;
         int found = 0;
         int* bnmlst = (int*)(_locals + 2900);
-        int* bnmpol = (int*)(_locals + 3484);
-        byte* bnmnms = _large + 110400;
-        int* bnmidx = (int*)(_locals + 4092);
-        int* bidlst = (int*)(_locals + 4676);
-        int* bidpol = (int*)(_locals + 5260);
-        int* bidids = (int*)(_locals + 5868);
-        int* bididx = (int*)(_locals + 6452);
+        int* bnmpol = (int*)_large;
+        byte* bnmnms = _large + 113952;
+        int* bnmidx = (int*)(_large + 608);
+        int* bidlst = (int*)(_large + 1192);
+        int* bidpol = (int*)(_large + 1776);
+        int* bidids = (int*)(_large + 2384);
+        int* bididx = (int*)(_large + 2968);
         int _i1 = 0;
         int _i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -1762,14 +1762,14 @@ public unsafe partial class TSpiceMain
     private void _F_CCIFRM_with_arena(int* ok)
     {
         // F_CCIFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_CCIFRM_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

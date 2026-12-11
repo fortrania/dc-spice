@@ -597,14 +597,14 @@ public unsafe partial class SpacitMain
     private void _ZZCONVTB_with_arena(byte* txtfil, int txtfil_len, byte* arch, int arch_len, byte* type, int type_len, byte* binfil, int binfil_len, int* number)
     {
         // ZZCONVTB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZCONVTB_core(txtfil, txtfil_len, arch, arch_len, type, type_len, binfil, binfil_len, number);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

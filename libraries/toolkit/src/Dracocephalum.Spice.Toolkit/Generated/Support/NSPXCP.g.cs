@@ -46,14 +46,14 @@ public unsafe partial class Support
     private static void _NSPXCP_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         Support library = Unsafe.As<Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 

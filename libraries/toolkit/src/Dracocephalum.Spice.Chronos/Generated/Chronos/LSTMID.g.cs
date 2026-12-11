@@ -407,14 +407,14 @@ public unsafe partial class ChronosMain
     private void _LSTMID_with_arena(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
     {
         // LSTMID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LSTMID_core(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

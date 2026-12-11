@@ -958,14 +958,14 @@ public unsafe partial class SpiceLib
     private void _DASCUD_with_arena(int* handle, int* type, int* nwords)
     {
         // DASCUD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASCUD_core(handle, type, nwords);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

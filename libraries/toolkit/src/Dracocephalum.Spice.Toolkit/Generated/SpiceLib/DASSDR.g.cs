@@ -337,11 +337,17 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 18864;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[6200];
+            byte* _onStack = stackalloc byte[4152];
             _locals = _onStack;
         }
-        byte* crec = _locals + 4148;
-        byte* savec = _locals + 5172;
+        byte* _large = _region.Start + 23016;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[2048];
+            _large = _largeOnStack;
+        }
+        byte* crec = _locals + 2100;
+        byte* savec = _locals + 3124;
         double* drec = (double*)_locals;
         double* saved = (double*)(_locals + 1024);
         int @base = 0;
@@ -350,11 +356,11 @@ public unsafe partial class SpiceLib
         int drbase = 0;
         int free = 0;
         int i = 0;
-        int* irec = (int*)(_locals + 2064);
+        int* irec = (int*)_large;
         int j = 0;
-        int* lastla = (int*)(_locals + 3088);
-        int* lastrc = (int*)(_locals + 3100);
-        int* lastwd = (int*)(_locals + 3112);
+        int* lastla = (int*)(_locals + 2064);
+        int* lastrc = (int*)(_locals + 2076);
+        int* lastwd = (int*)(_locals + 2088);
         int loc = 0;
         int lrec = 0;
         int ltype = 0;
@@ -370,7 +376,7 @@ public unsafe partial class SpiceLib
         int pos = 0;
         int prvtyp = 0;
         int recno = 0;
-        int* savei = (int*)(_locals + 3124);
+        int* savei = (int*)(_large + 1024);
         int savtyp = 0;
         int scrhan = 0;
         int start = 0;
@@ -1097,14 +1103,14 @@ public unsafe partial class SpiceLib
     private void _DASSDR_with_arena(int* handle)
     {
         // DASSDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASSDR_core(handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

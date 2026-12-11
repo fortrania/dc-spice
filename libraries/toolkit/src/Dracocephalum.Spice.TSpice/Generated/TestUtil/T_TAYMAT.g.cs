@@ -324,14 +324,14 @@ public unsafe partial class TestUtil
     private void _T_TAYMAT_with_arena(int* n, double* xvals, double* x, double* mbuff)
     {
         // T_TAYMAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_TAYMAT_core(n, xvals, x, mbuff);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

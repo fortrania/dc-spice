@@ -1113,14 +1113,14 @@ public unsafe partial class SpiceLib
     private void _CKGP_with_arena(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
         // CKGP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKGP_core(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

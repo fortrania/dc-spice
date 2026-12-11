@@ -237,14 +237,14 @@ public unsafe partial class SpiceLib
     private void _PLTNRM_with_arena(double* v1, double* v2, double* v3, double* normal)
     {
         // PLTNRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PLTNRM_core(v1, v2, v3, normal);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

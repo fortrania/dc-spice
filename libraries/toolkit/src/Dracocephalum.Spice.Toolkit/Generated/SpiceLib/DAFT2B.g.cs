@@ -369,20 +369,20 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 1000;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5144];
+            byte* _onStack = stackalloc byte[3144];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 6144;
+        byte* _large = _region.Start + 4144;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8192];
+            byte* _largeOnStack = stackalloc byte[10192];
             _large = _largeOnStack;
         }
-        byte* name = _locals + 3000;
-        byte* idword = _locals + 5000;
-        byte* ifname = _locals + 5008;
-        byte* tarch = _locals + 5128;
-        byte* ttype = _locals + 5136;
+        byte* name = _large + 8192;
+        byte* idword = _locals + 3000;
+        byte* ifname = _locals + 3008;
+        byte* tarch = _locals + 3128;
+        byte* ttype = _locals + 3136;
         double* buffer = (double*)_large;
         double* dc = (double*)_locals;
         double* sum = (double*)(_locals + 1000);
@@ -750,14 +750,14 @@ public unsafe partial class SpiceLib
     private void _DAFT2B_with_arena(int* text, byte* binary, int binary_len, int* resv)
     {
         // DAFT2B called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFT2B_core(text, binary, binary_len, resv);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

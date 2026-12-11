@@ -962,14 +962,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPC_with_arena(byte* flag, int flag_len, byte* chval, int chval_len, int* found)
     {
         // SETUPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SETUPC_core(flag, flag_len, chval, chval_len, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1453,14 +1453,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPI_with_arena(byte* flag, int flag_len, int* intval, int* found)
     {
         // SETUPI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SETUPI_core(flag, flag_len, intval, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1927,14 +1927,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPD_with_arena(byte* flag, int flag_len, double* dpval, int* found)
     {
         // SETUPD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SETUPD_core(flag, flag_len, dpval, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2188,14 +2188,14 @@ public unsafe partial class MkSpkMain
     private void _SETUPA_with_arena(byte* flag, int flag_len, int* found)
     {
         // SETUPA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SETUPA_core(flag, flag_len, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

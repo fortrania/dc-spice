@@ -998,14 +998,14 @@ public unsafe partial class SpiceLib
     private void _ZZELVUPY_with_arena(double* ellips, double* vertex, double* axis, int* n, double* bounds, int* found)
     {
         // ZZELVUPY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZELVUPY_core(ellips, vertex, axis, n, bounds, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -747,14 +747,14 @@ public unsafe partial class SpiceLib
     private void _WRLINE_with_arena(byte* device, int device_len, byte* line, int line_len)
     {
         // WRLINE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _WRLINE_core(device, device_len, line, line_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

@@ -244,14 +244,14 @@ public unsafe partial class TSpiceMain
     private void _SGCTDF_with_arena(byte* file, int file_len, int* nd, int* ni, double* value, int* cases, int* ncase, int* handle)
     {
         // SGCTDF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SGCTDF_core(file, file_len, nd, ni, value, cases, ncase, handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -295,14 +295,14 @@ public unsafe partial class SpiceLib
     private void _ROTMAT_with_arena(double* m1, double* angle, int* iaxis, double* mout)
     {
         // ROTMAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ROTMAT_core(m1, angle, iaxis, mout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

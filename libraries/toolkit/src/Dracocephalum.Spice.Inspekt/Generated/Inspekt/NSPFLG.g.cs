@@ -31,14 +31,14 @@ public unsafe partial class InspektMain
     private static void _NSPFLG_passes_NSPFRP(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPFRP(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -331,14 +331,14 @@ public unsafe partial class InspektMain
     private void _NSPFLG_with_arena(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
         // NSPFLG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NSPFLG_core(idlist, n, from, to, every, format, format_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

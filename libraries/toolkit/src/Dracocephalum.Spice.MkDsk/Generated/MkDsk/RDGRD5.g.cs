@@ -537,14 +537,14 @@ public unsafe partial class MkDskMain
     private void _RDGRD5_with_arena(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
     {
         // RDGRD5 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RDGRD5_core(infile, infile_len, nmax, n, values, done);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

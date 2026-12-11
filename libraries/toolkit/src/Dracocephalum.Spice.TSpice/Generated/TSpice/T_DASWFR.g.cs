@@ -487,14 +487,14 @@ public unsafe partial class TSpiceMain
     private void _T_DASWFR_with_arena(int* unit, int* outbff, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* addftp)
     {
         // T_DASWFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_DASWFR_core(unit, outbff, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc, addftp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

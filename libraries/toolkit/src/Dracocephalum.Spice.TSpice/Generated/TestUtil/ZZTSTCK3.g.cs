@@ -410,14 +410,14 @@ public unsafe partial class TestUtil
     private void _ZZTSTCK3_with_arena(byte* ck, int ck_len)
     {
         // ZZTSTCK3 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZTSTCK3_core(ck, ck_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -404,14 +404,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRES_with_arena(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKTRES called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKTRES_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

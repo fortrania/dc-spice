@@ -468,86 +468,92 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 134232;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5232];
+            byte* _onStack = stackalloc byte[4752];
             _locals = _onStack;
         }
-        byte* abcorr = _locals + 3404;
-        byte* axname = _locals + 3409;
-        byte* basnam = _locals + 3489;
-        byte* cfrmnm = _locals + 3521;
-        byte* ctrnam = _locals + 3553;
-        byte* cvcorr = _locals + 3589;
-        byte* dynstl = _locals + 3594;
-        byte* dynfam = _locals + 3674;
-        byte* fframs = _locals + 3754;
-        byte* inname = _locals + 4074;
-        byte* nutmod = _locals + 4106;
-        byte* oblmod = _locals + 4186;
-        byte* prcmod = _locals + 4266;
-        byte* rotsta = _locals + 4346;
-        byte* spec = _locals + 4426;
-        byte* tframs = _locals + 4506;
-        byte* timstr = _locals + 4826;
-        byte* tmpfam = _locals + 4876;
-        byte* units = _locals + 4956;
-        byte* vecdef = _locals + 5036;
-        byte* velfrm = _locals + 5196;
+        byte* _large = _region.Start + 138984;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[480];
+            _large = _largeOnStack;
+        }
+        byte* abcorr = _locals + 2924;
+        byte* axname = _locals + 2929;
+        byte* basnam = _locals + 3009;
+        byte* cfrmnm = _locals + 3041;
+        byte* ctrnam = _locals + 3073;
+        byte* cvcorr = _locals + 3109;
+        byte* dynstl = _locals + 3114;
+        byte* dynfam = _locals + 3194;
+        byte* fframs = _locals + 3274;
+        byte* inname = _locals + 3594;
+        byte* nutmod = _locals + 3626;
+        byte* oblmod = _locals + 3706;
+        byte* prcmod = _locals + 3786;
+        byte* rotsta = _locals + 3866;
+        byte* spec = _locals + 3946;
+        byte* tframs = _locals + 4026;
+        byte* timstr = _locals + 4346;
+        byte* tmpfam = _locals + 4396;
+        byte* units = _locals + 4476;
+        byte* vecdef = _locals + 4556;
+        byte* velfrm = _locals + 4716;
         double* acc = (double*)_locals;
         double* angles = (double*)(_locals + 24);
-        double* coeffs = (double*)(_locals + 40);
-        double* ctrpos = (double*)(_locals + 520);
+        double* coeffs = (double*)_large;
+        double* ctrpos = (double*)(_locals + 40);
         double dec = 0;
         double delta = 0;
-        double* dirvec = (double*)(_locals + 544);
+        double* dirvec = (double*)(_locals + 64);
         double dmob = 0;
         double epoch = 0;
-        double* eulang = (double*)(_locals + 568);
+        double* eulang = (double*)(_locals + 88);
         double fet = 0;
         double lat = 0;
         double lon = 0;
         double lt = 0;
         double minsep = 0;
         double mob = 0;
-        double* nutxf = (double*)(_locals + 616);
-        double* oblxf = (double*)(_locals + 904);
-        double* poly = (double*)(_locals + 1192);
-        double* precxf = (double*)(_locals + 1208);
+        double* nutxf = (double*)(_locals + 136);
+        double* oblxf = (double*)(_locals + 424);
+        double* poly = (double*)(_locals + 712);
+        double* precxf = (double*)(_locals + 728);
         double ra = 0;
-        double* radii = (double*)(_locals + 1496);
-        double* s2 = (double*)(_locals + 1520);
+        double* radii = (double*)(_locals + 1016);
+        double* s2 = (double*)(_locals + 1040);
         double sep = 0;
-        double* stalt = (double*)(_locals + 1616);
-        double* stemp = (double*)(_locals + 1632);
-        double* stnear = (double*)(_locals + 1680);
-        double* stobs = (double*)(_locals + 1728);
-        double* tarray = (double*)(_locals + 1776);
+        double* stalt = (double*)(_locals + 1136);
+        double* stemp = (double*)(_locals + 1152);
+        double* stnear = (double*)(_locals + 1200);
+        double* stobs = (double*)(_locals + 1248);
+        double* tarray = (double*)(_locals + 1296);
         double t0 = 0;
-        double* varray = (double*)(_locals + 1800);
+        double* varray = (double*)(_locals + 1320);
         double vet = 0;
         double vflt = 0;
-        double* xf2000 = (double*)(_locals + 1872);
-        double* xfinv = (double*)(_locals + 2160);
-        double* xftemp = (double*)(_locals + 2448);
-        double* xipm = (double*)(_locals + 2736);
-        double* xout = (double*)(_locals + 3024);
-        int* axis = (int*)(_locals + 3312);
+        double* xf2000 = (double*)(_locals + 1392);
+        double* xfinv = (double*)(_locals + 1680);
+        double* xftemp = (double*)(_locals + 1968);
+        double* xipm = (double*)(_locals + 2256);
+        double* xout = (double*)(_locals + 2544);
+        int* axis = (int*)(_locals + 2832);
         int cfrmid = 0;
         int cvobs = 0;
-        int* degs = (int*)(_locals + 3320);
+        int* degs = (int*)(_locals + 2840);
         int frcid = 0;
         int frcls = 0;
         int frctr = 0;
         int frid = 0;
         int fromid = 0;
         int i = 0;
-        int* iaxes = (int*)(_locals + 3332);
+        int* iaxes = (int*)(_locals + 2852);
         int j = 0;
         int m = 0;
         int n = 0;
         int obs = 0;
         int targ = 0;
         int toid = 0;
-        int* corblk = (int*)(_locals + 3344);
+        int* corblk = (int*)(_locals + 2864);
         int fnd = 0;
         int frozen = 0;
         int inert = 0;
@@ -2251,14 +2257,14 @@ public unsafe partial class SpiceLib
     private void _ZZDYNFR0_with_arena(int* infram, int* center, double* et, double* xform, int* basfrm)
     {
         // ZZDYNFR0 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDYNFR0_core(infram, center, et, xform, basfrm);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

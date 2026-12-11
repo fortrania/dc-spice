@@ -665,14 +665,14 @@ public unsafe partial class DskBriefMain
     private void _DSPDSC_with_arena(double* dskdsc, int* n, int* items, int* nsig)
     {
         // DSPDSC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSPDSC_core(dskdsc, n, items, nsig);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

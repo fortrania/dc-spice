@@ -595,14 +595,14 @@ public unsafe partial class SpiceLib
     private void _ZZCNQUAD_with_arena(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
     {
         // ZZCNQUAD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZCNQUAD_core(a, b, c, ub, n, r1, r2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

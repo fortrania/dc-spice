@@ -147,14 +147,14 @@ public unsafe partial class InspektMain
     private void _NSPHI_with_arena(byte* versn, int versn_len)
     {
         // NSPHI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NSPHI_core(versn, versn_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

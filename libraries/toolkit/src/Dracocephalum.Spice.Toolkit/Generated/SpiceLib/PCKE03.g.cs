@@ -432,14 +432,14 @@ public unsafe partial class SpiceLib
     private void _PCKE03_with_arena(double* et, double* record, double* rotmat)
     {
         // PCKE03 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PCKE03_core(et, record, rotmat);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

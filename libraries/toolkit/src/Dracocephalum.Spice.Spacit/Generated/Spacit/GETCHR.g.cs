@@ -253,14 +253,14 @@ public unsafe partial class SpacitMain
     private void _GETCHR_with_arena(byte* prmpt, int prmpt_len, byte* value, int value_len, int* gotval, int* error, byte* errmsg, int errmsg_len)
     {
         // GETCHR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETCHR_core(prmpt, prmpt_len, value, value_len, gotval, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

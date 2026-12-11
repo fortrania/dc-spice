@@ -555,14 +555,14 @@ public unsafe partial class SpiceLib
     private void _RECGEO_with_arena(double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
         // RECGEO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RECGEO_core(rectan, re, f, lon, lat, alt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

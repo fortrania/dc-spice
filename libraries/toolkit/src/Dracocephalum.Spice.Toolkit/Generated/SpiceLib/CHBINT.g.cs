@@ -414,14 +414,14 @@ public unsafe partial class SpiceLib
     private void _CHBINT_with_arena(double* cp, int* degp, double* x2s, double* x, double* p, double* dpdx)
     {
         // CHBINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHBINT_core(cp, degp, x2s, x, p, dpdx);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

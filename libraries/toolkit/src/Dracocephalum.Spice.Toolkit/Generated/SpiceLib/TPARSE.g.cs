@@ -784,14 +784,14 @@ public unsafe partial class SpiceLib
     private void _TPARSE_with_arena(byte* @string, int string_len, double* sp2000, byte* errmsg, int errmsg_len)
     {
         // TPARSE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TPARSE_core(@string, string_len, sp2000, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

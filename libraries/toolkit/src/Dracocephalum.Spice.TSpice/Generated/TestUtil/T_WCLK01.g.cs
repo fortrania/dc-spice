@@ -1474,14 +1474,14 @@ public unsafe partial class TestUtil
     private void _T_WCLK01_with_arena(byte* fname, int fname_len, byte* coms, int coms_len, int* clkid, byte* kerid, int kerid_len, byte* timsys, int timsys_len, int* nfield, double* moduli, double* offset, byte* delim, int delim_len, int* nparts, double* pstart, double* pstop, int* ncoeff, double* coeffs)
     {
         // T_WCLK01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_WCLK01_core(fname, fname_len, coms, coms_len, clkid, kerid, kerid_len, timsys, timsys_len, nfield, moduli, offset, delim, delim_len, nparts, pstart, pstop, ncoeff, coeffs);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

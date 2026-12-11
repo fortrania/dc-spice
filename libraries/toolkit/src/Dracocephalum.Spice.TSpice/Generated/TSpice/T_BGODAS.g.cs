@@ -621,14 +621,14 @@ public unsafe partial class TSpiceMain
     private void _T_BGODAS_with_arena(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
         // T_BGODAS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_BGODAS_core(iname, iname_len, oname, oname_len, obff);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

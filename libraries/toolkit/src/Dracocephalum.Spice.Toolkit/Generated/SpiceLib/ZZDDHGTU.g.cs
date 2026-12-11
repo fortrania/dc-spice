@@ -372,14 +372,14 @@ public unsafe partial class SpiceLib
     private void _ZZDDHGTU_with_arena(int* utcst, int* uthan, int* utlck, int* utlun, int* nut, int* uindex)
     {
         // ZZDDHGTU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDDHGTU_core(utcst, uthan, utlck, utlun, nut, uindex);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

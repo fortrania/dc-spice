@@ -521,14 +521,14 @@ public unsafe partial class Support
     private void _PARCML_with_arena(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
     {
         // PARCML called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PARCML_core(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

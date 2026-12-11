@@ -528,14 +528,14 @@ public unsafe partial class Support
     private void _SPCACC_with_arena(int* dafhdl, byte* buffer, int buffer_len)
     {
         // SPCACC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPCACC_core(dafhdl, buffer, buffer_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -488,14 +488,14 @@ public unsafe partial class CKBriefMain
     private void _PRINST_with_arena(int* id, double* tbegin, double* tend, int* avflag, int* frame, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
         // PRINST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PRINST_core(id, tbegin, tend, avflag, frame, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

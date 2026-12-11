@@ -470,14 +470,14 @@ public unsafe partial class SpiceLib
     private void _DLATDR_with_arena(double* x, double* y, double* z, double* jacobi)
     {
         // DLATDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DLATDR_core(x, y, z, jacobi);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

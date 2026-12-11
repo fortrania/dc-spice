@@ -505,14 +505,14 @@ public unsafe partial class Support
     private void _ZZELLPLT_with_arena(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
         // ZZELLPLT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZELLPLT_core(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

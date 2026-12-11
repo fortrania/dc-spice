@@ -825,14 +825,14 @@ public unsafe partial class SpiceLib
     private void _GETELM_with_arena(int* frstyr, byte* lines, int lines_len, double* epoch, double* elems)
     {
         // GETELM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETELM_core(frstyr, lines, lines_len, epoch, elems);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

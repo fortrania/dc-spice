@@ -678,14 +678,14 @@ public unsafe partial class TestUtil
     private void _ZZNATPCK_with_arena(byte* namepc, int namepc_len)
     {
         // ZZNATPCK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZNATPCK_core(namepc, namepc_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

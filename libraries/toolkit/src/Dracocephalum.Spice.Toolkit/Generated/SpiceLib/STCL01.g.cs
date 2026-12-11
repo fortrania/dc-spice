@@ -287,14 +287,14 @@ public unsafe partial class SpiceLib
     private void _STCL01_with_arena(byte* catfnm, int catfnm_len, byte* tabnam, int tabnam_len, int* handle)
     {
         // STCL01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _STCL01_core(catfnm, catfnm_len, tabnam, tabnam_len, handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

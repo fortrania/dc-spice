@@ -378,14 +378,14 @@ public unsafe partial class SpiceLib
     private void _SURFNM_with_arena(double* a, double* b, double* c, double* point, double* normal)
     {
         // SURFNM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SURFNM_core(a, b, c, point, normal);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

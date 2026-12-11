@@ -248,14 +248,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFDIQ_with_arena(int* targid, double* et, byte* abcorr, int abcorr_len, int* obsid, double* dist)
     {
         // ZZGFDIQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFDIQ_core(targid, et, abcorr, abcorr_len, obsid, dist);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

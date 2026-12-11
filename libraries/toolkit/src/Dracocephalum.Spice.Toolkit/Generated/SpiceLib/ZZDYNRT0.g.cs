@@ -2075,14 +2075,14 @@ public unsafe partial class SpiceLib
     private void _ZZDYNRT0_with_arena(int* infram, int* center, double* et, double* rotate, int* basfrm)
     {
         // ZZDYNRT0 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDYNRT0_core(infram, center, et, rotate, basfrm);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

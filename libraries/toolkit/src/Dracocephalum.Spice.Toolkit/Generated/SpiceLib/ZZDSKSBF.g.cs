@@ -595,14 +595,14 @@ public unsafe partial class SpiceLib
     private void _ZZSBFXR_with_arena(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
         // ZZSBFXR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSBFXR_core(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

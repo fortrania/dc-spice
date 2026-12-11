@@ -1732,14 +1732,14 @@ public unsafe partial class SpiceLib
     private void _DSKW02_with_arena(int* handle, int* center, int* surfid, int* dclass, byte* frame, int frame_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, double* mncor3, double* mxcor3, double* first, double* last, int* nv, double* vrtces, int* np, int* plates, double* spaixd, int* spaixi)
     {
         // DSKW02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKW02_core(handle, center, surfid, dclass, frame, frame_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

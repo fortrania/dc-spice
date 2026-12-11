@@ -1294,14 +1294,14 @@ public unsafe partial class Support
     private void _NICEIO_3_with_arena(byte* @string, int string_len, int* unit, byte* style, int style_len)
     {
         // NICEIO_3 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NICEIO_3_core(@string, string_len, unit, style, style_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

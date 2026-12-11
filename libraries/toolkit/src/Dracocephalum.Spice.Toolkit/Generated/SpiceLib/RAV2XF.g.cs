@@ -484,14 +484,14 @@ public unsafe partial class SpiceLib
     private void _RAV2XF_with_arena(double* rot, double* av, double* xform)
     {
         // RAV2XF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RAV2XF_core(rot, av, xform);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

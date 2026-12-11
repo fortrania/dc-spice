@@ -526,14 +526,14 @@ public unsafe partial class SpiceLib
     private void _PCKMAT_with_arena(int* body, double* et, int* @ref, double* tsipm, int* found)
     {
         // PCKMAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PCKMAT_core(body, et, @ref, tsipm, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

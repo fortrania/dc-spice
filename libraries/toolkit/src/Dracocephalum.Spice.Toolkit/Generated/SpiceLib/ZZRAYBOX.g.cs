@@ -538,14 +538,14 @@ public unsafe partial class SpiceLib
     private void _ZZRAYBOX_with_arena(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
     {
         // ZZRAYBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZRAYBOX_core(vertex, raydir, boxori, extent, xpt, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

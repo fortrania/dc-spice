@@ -614,14 +614,14 @@ public unsafe partial class SpiceLib
     private void _EKACLC_with_arena(int* handle, int* segno, byte* column, int column_len, byte* cvals, int cvals_len, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
     {
         // EKACLC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKACLC_core(handle, segno, column, column_len, cvals, cvals_len, entszs, nlflgs, rcptrs, wkindx);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

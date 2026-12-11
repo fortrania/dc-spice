@@ -324,14 +324,14 @@ public unsafe partial class Support
     private void _M2CHCK_with_arena(byte* statmn, int statmn_len, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len, byte* error, int error_len)
     {
         // M2CHCK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2CHCK_core(statmn, statmn_len, synkey, synkey_len, synptr, synval, synval_len, error, error_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

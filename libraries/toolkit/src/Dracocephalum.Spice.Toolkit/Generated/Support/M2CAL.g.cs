@@ -308,14 +308,14 @@ public unsafe partial class Support
     private void _M2CAL_with_arena(byte* utcstr, int utcstr_len, byte* mssg, int mssg_len, int* tcode)
     {
         // M2CAL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2CAL_core(utcstr, utcstr_len, mssg, mssg_len, tcode);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

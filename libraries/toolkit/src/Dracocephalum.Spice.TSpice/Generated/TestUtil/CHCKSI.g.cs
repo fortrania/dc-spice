@@ -335,14 +335,14 @@ public unsafe partial class TestUtil
     private void _CHCKSI_with_arena(byte* name, int name_len, int* val, byte* comp, int comp_len, int* exp, int* tol, int* ok)
     {
         // CHCKSI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHCKSI_core(name, name_len, val, comp, comp_len, exp, tol, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

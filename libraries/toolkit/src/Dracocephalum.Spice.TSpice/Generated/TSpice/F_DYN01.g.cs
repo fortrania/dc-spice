@@ -529,39 +529,45 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[11864];
+            byte* _onStack = stackalloc byte[3864];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 4888;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[8000];
+            _large = _largeOnStack;
         }
         byte* axname = _locals + 2196;
         byte* bframe = _locals + 2276;
         byte* casmsg = _locals + 2308;
         byte* center = _locals + 2388;
         byte* cor = _locals + 2420;
-        byte* deftxt = _locals + 2435;
-        byte* deftx2 = _locals + 6435;
-        byte* frname = _locals + 10435;
-        byte* obs = _locals + 10467;
-        byte* ord = _locals + 10499;
-        byte* pricor = _locals + 10503;
-        byte* prifrm = _locals + 10518;
-        byte* priobs = _locals + 10550;
-        byte* pritrg = _locals + 10582;
-        byte* privdf = _locals + 10614;
-        byte* privf = _locals + 10694;
-        byte* seccor = _locals + 10726;
-        byte* secfrm = _locals + 10741;
-        byte* secobs = _locals + 10773;
-        byte* sectrg = _locals + 10805;
-        byte* secvdf = _locals + 10837;
-        byte* secvf = _locals + 10917;
-        byte* targ = _locals + 10949;
-        byte* tmpstr = _locals + 10981;
-        byte* tokens = _locals + 11061;
-        byte* trgfrm = _locals + 11621;
-        byte* vdf = _locals + 11653;
-        byte* vfr = _locals + 11733;
-        byte* vframe = _locals + 11813;
-        byte* frstem = _locals + 11845;
+        byte* deftxt = _large;
+        byte* deftx2 = _large + 4000;
+        byte* frname = _locals + 2435;
+        byte* obs = _locals + 2467;
+        byte* ord = _locals + 2499;
+        byte* pricor = _locals + 2503;
+        byte* prifrm = _locals + 2518;
+        byte* priobs = _locals + 2550;
+        byte* pritrg = _locals + 2582;
+        byte* privdf = _locals + 2614;
+        byte* privf = _locals + 2694;
+        byte* seccor = _locals + 2726;
+        byte* secfrm = _locals + 2741;
+        byte* secobs = _locals + 2773;
+        byte* sectrg = _locals + 2805;
+        byte* secvdf = _locals + 2837;
+        byte* secvf = _locals + 2917;
+        byte* targ = _locals + 2949;
+        byte* tmpstr = _locals + 2981;
+        byte* tokens = _locals + 3061;
+        byte* trgfrm = _locals + 3621;
+        byte* vdf = _locals + 3653;
+        byte* vfr = _locals + 3733;
+        byte* vframe = _locals + 3813;
+        byte* frstem = _locals + 3845;
         double alt = 0;
         double axsign = 0;
         double clt = 0;
@@ -3180,14 +3186,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN01_with_arena(int* ok)
     {
         // F_DYN01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_DYN01_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

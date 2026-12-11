@@ -444,14 +444,14 @@ public unsafe partial class SpiceLib
     private void _ZZILUSTA_with_arena(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
     {
         // ZZILUSTA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZILUSTA_core(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

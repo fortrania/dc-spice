@@ -981,14 +981,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKJSRT_with_arena(int* njrs, int* ubases, int* norder, int* otabs, int* ocols, int* oelts, int* senses, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* ordbas)
     {
         // ZZEKJSRT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKJSRT_core(njrs, ubases, norder, otabs, ocols, oelts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, ordbas);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

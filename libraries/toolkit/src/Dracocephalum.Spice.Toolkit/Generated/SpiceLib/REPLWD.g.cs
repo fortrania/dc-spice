@@ -353,14 +353,14 @@ public unsafe partial class SpiceLib
     private void _REPLWD_with_arena(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
     {
         // REPLWD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _REPLWD_core(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

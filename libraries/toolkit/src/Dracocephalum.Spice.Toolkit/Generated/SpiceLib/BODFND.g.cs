@@ -269,14 +269,14 @@ public unsafe partial class SpiceLib
     private bool _BODFND_with_arena(int* body, byte* item, int item_len)
     {
         // BODFND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _BODFND_core(body, item, item_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

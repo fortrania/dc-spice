@@ -255,14 +255,14 @@ public unsafe partial class DskBriefMain
     private void _ATTCMP_with_arena(int* han1, int* dlads1, int* han2, int* dlads2, double* timtol, int* match, int* tmatch)
     {
         // ATTCMP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ATTCMP_core(han1, dlads1, han2, dlads2, timtol, match, tmatch);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

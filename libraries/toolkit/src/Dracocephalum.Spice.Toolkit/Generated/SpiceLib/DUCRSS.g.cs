@@ -429,14 +429,14 @@ public unsafe partial class SpiceLib
     private void _DUCRSS_with_arena(double* s1, double* s2, double* sout)
     {
         // DUCRSS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DUCRSS_core(s1, s2, sout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

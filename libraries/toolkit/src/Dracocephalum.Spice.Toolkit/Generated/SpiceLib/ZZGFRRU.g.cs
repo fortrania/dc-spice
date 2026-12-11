@@ -627,14 +627,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFRRIN_with_arena(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* dt)
     {
         // ZZGFRRIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFRRIN_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -879,14 +879,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFRRDC_with_arena(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFRRDC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFRRDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

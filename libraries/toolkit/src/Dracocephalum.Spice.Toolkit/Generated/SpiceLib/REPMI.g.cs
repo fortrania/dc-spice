@@ -360,14 +360,14 @@ public unsafe partial class SpiceLib
     private void _REPMI_with_arena(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* @out, int out_len)
     {
         // REPMI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _REPMI_core(@in, in_len, marker, marker_len, value, @out, out_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }
