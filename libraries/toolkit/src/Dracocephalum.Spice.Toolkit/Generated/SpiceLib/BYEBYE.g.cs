@@ -323,11 +323,11 @@ public unsafe partial class SpiceLib
 
         if (mystat != 0)
         {
-            _context.Exit(Arg(&_i1, succes));
+            _context.Exit(this, ProgramUnits.BYEBYE.Value, Arg(&_i1, succes));
         }
         else
         {
-            _context.Exit(Arg(&_i1, failur));
+            _context.Exit(this, ProgramUnits.BYEBYE.Value, Arg(&_i1, failur));
         }
 
         //

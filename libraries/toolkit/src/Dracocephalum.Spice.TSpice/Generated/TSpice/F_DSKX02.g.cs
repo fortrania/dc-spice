@@ -2300,7 +2300,7 @@ public unsafe partial class TSpiceMain
                     *to = to_value;
                     *vi = vi_value;
                     *voxnpl = voxnpl_value;
-                    throw new FortranStopException();
+                    throw new FortranStopException(this, ProgramUnits.F_DSKX02.Value, 0);
                 }
 
                 *voxsiz = voxsiz_value;

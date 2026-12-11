@@ -1076,7 +1076,7 @@ public unsafe partial class TSpiceMain
                                 *nlat = nlat_value;
                                 *nrad = nrad_value;
                                 *nscale = nscale_value;
-                                throw new FortranStopException();
+                                throw new FortranStopException(this, ProgramUnits.F_INSANG.Value, 0);
                             }
 
                             *tol = tight;
@@ -1402,7 +1402,7 @@ public unsafe partial class TSpiceMain
                                 *nlat = nlat_value;
                                 *nrad = nrad_value;
                                 *nscale = nscale_value;
-                                throw new FortranStopException();
+                                throw new FortranStopException(this, ProgramUnits.F_INSANG.Value, 0);
                             }
 
                             *tol = tight;
@@ -1728,7 +1728,7 @@ public unsafe partial class TSpiceMain
                                 *nlat = nlat_value;
                                 *nrad = nrad_value;
                                 *nscale = nscale_value;
-                                throw new FortranStopException();
+                                throw new FortranStopException(this, ProgramUnits.F_INSANG.Value, 0);
                             }
 
                             *tol = tight;

@@ -3003,7 +3003,7 @@ public unsafe partial class TSpiceMain
                     *vr = vr_value;
                     *xc = xc_value;
                     *xr = xr_value;
-                    throw new FortranStopException();
+                    throw new FortranStopException(this, ProgramUnits.F_XDDA.Value, 0);
                 }
 
                 lon_value = lon_value + dlon_value;

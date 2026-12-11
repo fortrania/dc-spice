@@ -601,7 +601,7 @@ public unsafe partial class FrmDiffMain
             *nargs = nargs_value;
             *count = count_value;
             *found = found_value;
-            throw new FortranStopException();
+            throw new FortranStopException(this, ProgramUnits.CHWCML.Value, 0);
         }
 
         //
