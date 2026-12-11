@@ -13,7 +13,7 @@ internal sealed record RunnerOptions
     public bool UseDisk { get; init; }
 
     /// <summary>Gets where procedures keep their local buffers: the stack, the context's arena, or the large ones in the arena and the rest on the stack.</summary>
-    public LocalBufferPlacement LocalBuffers { get; init; }
+    public BufferPlacement LocalBuffers { get; init; }
 
     /// <summary>Gets the size of the stack each family's thread is given, in kilobytes, or null for the runner's own.</summary>
     public int? StackKilobytes { get; init; }
@@ -84,11 +84,11 @@ internal sealed record RunnerOptions
         return options with { Names = names };
     }
 
-    private static LocalBufferPlacement? ParsePlacement(string value) => value switch
+    private static BufferPlacement? ParsePlacement(string value) => value switch
     {
-        "balanced" => LocalBufferPlacement.Balanced,
-        "stack" => LocalBufferPlacement.Stack,
-        "arena" => LocalBufferPlacement.Arena,
+        "balanced" => BufferPlacement.Balanced,
+        "stack" => BufferPlacement.Stack,
+        "arena" => BufferPlacement.Arena,
         _ => null,
     };
 }
