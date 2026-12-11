@@ -2719,14 +2719,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKSNS_with_arena(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
         // ZZDSKSNS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDSKSNS_core(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

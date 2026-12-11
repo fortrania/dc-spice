@@ -31,28 +31,28 @@ public unsafe partial class Support
     private static void _SHOSYM_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         Support library = Unsafe.As<Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _SHOSYM_passes_RETSYM(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         Support library = Unsafe.As<Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.RETSYM(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -99,8 +99,14 @@ public unsafe partial class Support
         byte* _locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4704];
+            byte* _onStack = stackalloc byte[2704];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 2704;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[2000];
+            _large = _largeOnStack;
         }
         byte* myline = _locals + 72;
         byte* line = _locals + 204;
@@ -109,11 +115,11 @@ public unsafe partial class Support
         byte* name = _locals + 600;
         byte* frstwd = _locals + 632;
         byte* def = _locals + 664;
-        byte* value = _locals + 2664;
+        byte* value = _large;
         int* presrv = (int*)_locals;
         int lmarge = 0;
         int* space = (int*)(_locals + 12);
-        byte* spcial = _locals + 4664;
+        byte* spcial = _locals + 2664;
         int* justr = (int*)(_locals + 24);
         int* width = (int*)(_locals + 36);
         int* size = (int*)(_locals + 48);
@@ -123,7 +129,7 @@ public unsafe partial class Support
         int n = 0;
         int r = 0;
         int pagewd = 0;
-        byte* margin = _locals + 4667;
+        byte* margin = _locals + 2667;
         int tran = 0;
         r = _SpiceLib.RTRIM(templt, templt_len);
 
@@ -255,14 +261,14 @@ public unsafe partial class Support
     private void _SHOSYM_with_arena(byte* templt, int templt_len)
     {
         // SHOSYM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SHOSYM_core(templt, templt_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

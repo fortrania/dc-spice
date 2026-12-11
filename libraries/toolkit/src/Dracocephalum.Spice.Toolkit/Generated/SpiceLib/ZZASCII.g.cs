@@ -578,14 +578,14 @@ public unsafe partial class SpiceLib
     private void _ZZASCII_with_arena(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
     {
         // ZZASCII called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZASCII_core(file, file_len, line, line_len, check, termin, termin_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

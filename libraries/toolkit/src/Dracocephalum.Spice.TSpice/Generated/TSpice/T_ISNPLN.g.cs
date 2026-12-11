@@ -120,14 +120,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISNPLN_with_arena(double* a, double* b, double* c, double* linept, double* linedr, double* x, double* d, int* ok)
     {
         // T_ISNPLN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_ISNPLN_core(a, b, c, linept, linedr, x, d, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

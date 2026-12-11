@@ -298,13 +298,13 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 352;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4208];
+            byte* _onStack = stackalloc byte[208];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 4560;
+        byte* _large = _region.Start + 560;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[72000];
+            byte* _largeOnStack = stackalloc byte[76000];
             _large = _largeOnStack;
         }
         double* segpt = (double*)_locals;
@@ -322,7 +322,7 @@ public unsafe partial class SpiceLib
         int plid = 0;
         int prvfrm = 0;
         int segfid = 0;
-        int* sghit = (int*)(_locals + 204);
+        int* sghit = (int*)(_large + 72000);
         int surfce = 0;
         int winner = 0;
         int bodyok = 0;
@@ -774,14 +774,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKBUN_with_arena(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* point, double* normal)
     {
         // ZZDSKBUN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDSKBUN_core(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, point, normal);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

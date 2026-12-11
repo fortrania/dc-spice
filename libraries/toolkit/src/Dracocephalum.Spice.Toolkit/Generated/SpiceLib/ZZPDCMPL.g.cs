@@ -497,14 +497,14 @@ public unsafe partial class SpiceLib
     private void _ZZPDCMPL_with_arena(double* re, double* f, double* p, double* lat, int* rel)
     {
         // ZZPDCMPL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPDCMPL_core(re, f, p, lat, rel);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

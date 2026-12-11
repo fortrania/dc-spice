@@ -796,14 +796,14 @@ public unsafe partial class SpiceLib
     private void _QDQ2AV_with_arena(double* q, double* dq, double* av)
     {
         // QDQ2AV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _QDQ2AV_core(q, dq, av);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

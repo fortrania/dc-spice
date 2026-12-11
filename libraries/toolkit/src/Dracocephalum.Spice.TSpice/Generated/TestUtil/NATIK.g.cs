@@ -955,14 +955,14 @@ public unsafe partial class TestUtil
     private void _NATIK_with_arena(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
     {
         // NATIK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NATIK_core(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

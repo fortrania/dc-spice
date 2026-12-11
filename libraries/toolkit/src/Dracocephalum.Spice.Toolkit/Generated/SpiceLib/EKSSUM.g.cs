@@ -439,14 +439,14 @@ public unsafe partial class SpiceLib
     private void _EKSSUM_with_arena(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
     {
         // EKSSUM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKSSUM_core(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -359,14 +359,14 @@ public unsafe partial class SpiceLib
     private bool _ZZSCLK_with_arena(int* ckid, int* sclkid)
     {
         // ZZSCLK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZSCLK_core(ckid, sclkid);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

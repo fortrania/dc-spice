@@ -66,14 +66,14 @@ public unsafe partial class InspektMain
     private static void _NSPSHO_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         global::Dracocephalum.Spice.Toolkit.Support library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 

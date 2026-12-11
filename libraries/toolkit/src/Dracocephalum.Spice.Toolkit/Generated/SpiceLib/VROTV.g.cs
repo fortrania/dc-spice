@@ -289,14 +289,14 @@ public unsafe partial class SpiceLib
     private void _VROTV_with_arena(double* v, double* axis, double* theta, double* r)
     {
         // VROTV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _VROTV_core(v, axis, theta, r);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

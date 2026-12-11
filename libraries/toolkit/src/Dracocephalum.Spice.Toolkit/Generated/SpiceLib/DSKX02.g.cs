@@ -1945,14 +1945,14 @@ public unsafe partial class SpiceLib
     private void _DSKX02_with_arena(int* handle, int* dladsc, double* vertex, double* raydir, int* plid, double* xpt, int* found)
     {
         // DSKX02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKX02_core(handle, dladsc, vertex, raydir, plid, xpt, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

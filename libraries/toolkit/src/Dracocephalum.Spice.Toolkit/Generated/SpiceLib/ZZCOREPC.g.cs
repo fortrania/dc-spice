@@ -280,14 +280,14 @@ public unsafe partial class SpiceLib
     private void _ZZCOREPC_with_arena(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
     {
         // ZZCOREPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZCOREPC_core(abcorr, abcorr_len, et, lt, etcorr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -409,14 +409,14 @@ public unsafe partial class SpiceLib
     private double _ZZDSKSGR_with_arena(double* dskdsc)
     {
         // ZZDSKSGR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZDSKSGR_core(dskdsc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

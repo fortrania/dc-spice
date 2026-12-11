@@ -4020,14 +4020,14 @@ public unsafe partial class SpiceLib
     private void _LIMBPT_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, double* refvec, double* rolstp, int* ncuts, double* schstp, double* soltol, int* maxn, int* npts, double* points, double* epochs, double* tangts)
     {
         // LIMBPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LIMBPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, tangts);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -379,14 +379,14 @@ public unsafe partial class SpiceLib
     private void _ERRINT_with_arena(byte* marker, int marker_len, int* intnum)
     {
         // ERRINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ERRINT_core(marker, marker_len, intnum);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

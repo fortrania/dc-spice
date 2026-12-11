@@ -1144,14 +1144,14 @@ public unsafe partial class SpiceLib
     private void _SPKGPS_with_arena(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* pos, double* lt)
     {
         // SPKGPS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKGPS_core(targ, et, @ref, ref_len, obs, pos, lt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

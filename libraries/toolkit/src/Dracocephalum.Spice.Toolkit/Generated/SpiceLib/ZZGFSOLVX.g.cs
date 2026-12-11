@@ -945,14 +945,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFSOLVX_with_arena(void* udfuns, object udfuns_target, delegate*<object, void*, object, double*, int*, void> udfunb, object udfunb_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
     {
         // ZZGFSOLVX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFSOLVX_core(udfuns, udfuns_target, udfunb, udfunb_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

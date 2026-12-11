@@ -58,14 +58,14 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZSPKFUN_passes_F_ZZSPKGET(object target, double* a1, byte* a2, int a2_len, int* a3, double* a4)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.F_ZZSPKGET(a1, a2, a2_len, a3, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2086,14 +2086,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZSPKFUN_with_arena(int* ok)
     {
         // F_ZZSPKFUN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZSPKFUN_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

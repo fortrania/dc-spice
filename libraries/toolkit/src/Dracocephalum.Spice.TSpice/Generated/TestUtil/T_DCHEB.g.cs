@@ -339,14 +339,14 @@ public unsafe partial class TestUtil
     private void _T_DCHEB_with_arena(void* func, object func_target, double* x, double* delta, int* nterms, int* nrtain, double* f, double* df)
     {
         // T_DCHEB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_DCHEB_core(func, func_target, x, delta, nterms, nrtain, f, df);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

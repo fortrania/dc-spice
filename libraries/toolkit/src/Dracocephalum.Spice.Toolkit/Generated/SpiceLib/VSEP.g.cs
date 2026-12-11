@@ -366,14 +366,14 @@ public unsafe partial class SpiceLib
     private double _VSEP_with_arena(double* v1, double* v2)
     {
         // VSEP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _VSEP_core(v1, v2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

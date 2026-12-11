@@ -41,28 +41,28 @@ public unsafe partial class TSpiceMain
     private static bool _F_ZZDSKBSR_passes_ZZDSKBDC(object target, int* a1, int* a2, double* a3)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.ZZDSKBDC(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _F_ZZDSKBSR_passes_ZZDSKNOT(object target, int* a1, int* a2, double* a3)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.ZZDSKNOT(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 

@@ -454,14 +454,14 @@ public unsafe partial class SpiceLib
     private void _DSKB02_with_arena(int* handle, int* dladsc, int* nv, int* np, int* nvxtot, double* vtxbds, double* voxsiz, double* voxori, int* vgrext, int* cgscal, int* vtxnpl, int* voxnpt, int* voxnpl)
     {
         // DSKB02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKB02_core(handle, dladsc, nv, np, nvxtot, vtxbds, voxsiz, voxori, vgrext, cgscal, vtxnpl, voxnpt, voxnpl);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

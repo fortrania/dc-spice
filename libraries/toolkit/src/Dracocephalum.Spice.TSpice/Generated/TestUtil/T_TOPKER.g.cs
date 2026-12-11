@@ -721,14 +721,14 @@ public unsafe partial class TestUtil
     private void _T_TOPKER_with_arena(byte* fk, int fk_len, byte* spk, int spk_len, byte* target, int target_len, byte* trgref, int trgref_len, int* nsites, int* sitids, byte* sitnms, int sitnms_len, double* sitpos, byte* sitfnm, int sitfnm_len, int* sitfid, double* first, double* last, int* axes, double* angles)
     {
         // T_TOPKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_TOPKER_core(fk, fk_len, spk, spk_len, target, target_len, trgref, trgref_len, nsites, sitids, sitnms, sitnms_len, sitpos, sitfnm, sitfnm_len, sitfid, first, last, axes, angles);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

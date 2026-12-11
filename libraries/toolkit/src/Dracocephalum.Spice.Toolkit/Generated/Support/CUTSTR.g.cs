@@ -624,14 +624,14 @@ public unsafe partial class Support
     private void _CUTSTR_with_arena(byte* @string, int string_len, int* start, int* width, byte* breaks, int breaks_len, int* beg, int* end)
     {
         // CUTSTR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CUTSTR_core(@string, string_len, start, width, breaks, breaks_len, beg, end);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -403,14 +403,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKAC08_with_arena(int* handle, int* segdsc, int* coldsc, double* dvals, int* nlflgs, int* wkindx)
     {
         // ZZEKAC08 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKAC08_core(handle, segdsc, coldsc, dvals, nlflgs, wkindx);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

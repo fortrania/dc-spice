@@ -175,21 +175,27 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5272];
+            byte* _onStack = stackalloc byte[1192];
             _locals = _onStack;
         }
-        byte* tblfnm = _locals + 264;
+        byte* _large = _region.Start + 2216;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4080];
+            _large = _largeOnStack;
+        }
+        byte* tblfnm = _large;
         int* tblamh = (int*)_locals;
         int* tblarc = (int*)(_locals + 64);
         int* tblbff = (int*)(_locals + 128);
         int* tblhan = (int*)(_locals + 192);
-        byte* fname = _locals + 4344;
-        byte* fnmpat = _locals + 4599;
-        byte* stramh = _locals + 4854;
-        byte* strarc = _locals + 4886;
-        byte* strbff = _locals + 4902;
-        byte* tcstr = _locals + 4934;
-        byte* tststr = _locals + 5014;
+        byte* fname = _locals + 264;
+        byte* fnmpat = _locals + 519;
+        byte* stramh = _locals + 774;
+        byte* strarc = _locals + 806;
+        byte* strbff = _locals + 822;
+        byte* tcstr = _locals + 854;
+        byte* tststr = _locals + 934;
         int filcnt = 0;
         int i = 0;
         int intamh = 0;
@@ -477,14 +483,14 @@ public unsafe partial class TSpiceMain
     private void _F_DDHNFO_with_arena(int* ok)
     {
         // F_DDHNFO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_DDHNFO_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

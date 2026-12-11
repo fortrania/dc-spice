@@ -2473,14 +2473,14 @@ public unsafe partial class TSpiceMain
     private void _T_SINCPT_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
         // T_SINCPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_SINCPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, trgepc, srfvec, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

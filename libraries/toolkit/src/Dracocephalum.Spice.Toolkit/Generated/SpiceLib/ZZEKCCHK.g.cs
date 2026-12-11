@@ -464,14 +464,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKCCHK_with_arena(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* ntab, byte* tablst, int tablst_len, byte* alslst, int alslst_len, int* @base, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKCCHK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKCCHK_core(query, query_len, eqryi, eqryc, eqryc_len, ntab, tablst, tablst_len, alslst, alslst_len, @base, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

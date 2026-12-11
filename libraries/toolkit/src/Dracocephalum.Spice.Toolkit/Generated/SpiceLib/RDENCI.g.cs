@@ -226,11 +226,17 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 18848;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4176];
+            byte* _onStack = stackalloc byte[80];
             _locals = _onStack;
         }
+        byte* _large = _region.Start + 18928;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4096];
+            _large = _largeOnStack;
+        }
         byte* errmsg = _locals;
-        byte* work = _locals + 80;
+        byte* work = _large;
         int i = 0;
         int iostat = 0;
         int itmbeg = 0;
@@ -359,14 +365,14 @@ public unsafe partial class SpiceLib
     private void _RDENCI_with_arena(int* unit, int* n, int* data)
     {
         // RDENCI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RDENCI_core(unit, n, data);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

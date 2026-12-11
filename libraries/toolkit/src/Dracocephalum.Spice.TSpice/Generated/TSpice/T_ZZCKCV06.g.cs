@@ -421,14 +421,14 @@ public unsafe partial class TSpiceMain
     private void _T_ZZCKCV06_with_arena(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
         // T_ZZCKCV06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_ZZCKCV06_core(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

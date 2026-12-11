@@ -532,14 +532,14 @@ public unsafe partial class SpiceLib
     private void _TIPBOD_with_arena(byte* @ref, int ref_len, int* body, double* et, double* tipm)
     {
         // TIPBOD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TIPBOD_core(@ref, ref_len, body, et, tipm);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

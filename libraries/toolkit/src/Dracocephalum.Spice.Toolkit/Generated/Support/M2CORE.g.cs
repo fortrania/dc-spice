@@ -2246,14 +2246,14 @@ public unsafe partial class Support
     private void _M2MTCH_with_arena(byte* temp, int temp_len, int* tbeg, byte* keywds, int keywds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* m2code, int* score, byte* cause, int cause_len)
     {
         // M2MTCH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2MTCH_core(temp, temp_len, tbeg, keywds, keywds_len, @string, string_len, sbeg, reason, cutoff, m2code, score, cause, cause_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

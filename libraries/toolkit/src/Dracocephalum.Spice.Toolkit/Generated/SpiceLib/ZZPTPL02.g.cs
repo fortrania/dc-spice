@@ -346,8 +346,14 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 76560;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4328];
+            byte* _onStack = stackalloc byte[328];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 76888;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4000];
+            _large = _largeOnStack;
         }
         double* boxctr = (double*)_locals;
         double dist = 0;
@@ -372,14 +378,14 @@ public unsafe partial class SpiceLib
         int nplate = 0;
         int nread = 0;
         int pidtmp = 0;
-        int* pltbuf = (int*)(_locals + 300);
+        int* pltbuf = (int*)_large;
         int pltptr = 0;
-        int* plttmp = (int*)(_locals + 4300);
+        int* plttmp = (int*)(_locals + 300);
         int ptrloc = 0;
         int ptroff = 0;
         int remain = 0;
         int start = 0;
-        int* vgrcor = (int*)(_locals + 4312);
+        int* vgrcor = (int*)(_locals + 312);
         int vid = 0;
         int inside = 0;
         int _i1 = 0;
@@ -749,14 +755,14 @@ public unsafe partial class SpiceLib
     private void _ZZPTPL02_with_arena(int* handle, int* dladsc, double* dskdsc, double* point, int* plid, int* plate, double* verts, int* found)
     {
         // ZZPTPL02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPTPL02_core(handle, dladsc, dskdsc, point, plid, plate, verts, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

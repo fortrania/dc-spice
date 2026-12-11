@@ -265,14 +265,14 @@ public unsafe partial class SpiceLib
     private void _NPLNPT_with_arena(double* linpt, double* lindir, double* point, double* pnear, double* dist)
     {
         // NPLNPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NPLNPT_core(linpt, lindir, point, pnear, dist);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

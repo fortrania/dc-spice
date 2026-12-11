@@ -671,14 +671,14 @@ public unsafe partial class TestUtil
     private void _T_SURFPV_with_arena(double* stvrtx, double* stdir, double* a, double* b, double* c, double* stx, int* found)
     {
         // T_SURFPV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_SURFPV_core(stvrtx, stdir, a, b, c, stx, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -3305,14 +3305,14 @@ public unsafe partial class SpiceLib
     private void _PCKSFS_with_arena(int* body, double* et, int* handle, double* descr, byte* ident, int ident_len, int* found)
     {
         // PCKSFS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PCKSFS_core(body, et, handle, descr, ident, ident_len, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

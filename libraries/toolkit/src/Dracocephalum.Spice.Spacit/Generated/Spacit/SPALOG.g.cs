@@ -290,14 +290,14 @@ public unsafe partial class SpacitMain
     private void _SPALOG_with_arena(byte* versn, int versn_len, int* logfil, int* loglun)
     {
         // SPALOG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPALOG_core(versn, versn_len, logfil, loglun);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

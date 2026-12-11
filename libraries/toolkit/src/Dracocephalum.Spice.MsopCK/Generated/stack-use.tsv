@@ -1,5 +1,5 @@
 project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
-Dracocephalum.Spice.MsopCK	MsopCK	LINROT_M	168	5682	False	False	LINROT_M > RAXISA > M2Q > ISROT > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.MsopCK	MsopCK	MKFCLK	0	5420	False	False	MKFCLK > DPFMT > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.MsopCK	MsopCK	MSOPCK	286	17163	False	False	MSOPCK > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
-Dracocephalum.Spice.MsopCK	MsopCK	ZZMCKDMP	0	8833	False	False	ZZMCKDMP > CKGR02 > DAFGDA > DAFGDR > ZZDAFGDR > ZZXLATED > SIGERR > OUTMSG > MSGSEL > WRLINE > INTSTR
+Dracocephalum.Spice.MsopCK	MsopCK	LINROT_M	168	4157	False	False	LINROT_M > RAXISA > M2Q > ISROT > ERRDP > DPSTR > INTSTR
+Dracocephalum.Spice.MsopCK	MsopCK	MKFCLK	0	3808	False	False	MKFCLK > WRITLA > WRITLN > ERRFNM > ERRCH > ALLOWD
+Dracocephalum.Spice.MsopCK	MsopCK	MSOPCK	286	14524	False	False	MSOPCK > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > ERRINT > INTSTR
+Dracocephalum.Spice.MsopCK	MsopCK	ZZMCKDMP	0	7218	False	False	ZZMCKDMP > CKGR02 > DAFGDA > DAFGDR > ZZDAFGDR > ZZXLATED > ERRINT > INTSTR

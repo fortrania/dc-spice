@@ -3681,14 +3681,14 @@ public unsafe partial class FrmDiffMain
     private void _CHWCML_with_arena(byte* line, int line_len, byte* kernam, int kernam_len, byte* ffrnam, int ffrnam_len, int* ffrid, byte* tfrnam, int tfrnam_len, int* tfrid, int* avflg, int* avfflg, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sclkid, int* axes, byte* aunits, int aunits_len, int* sigdig)
     {
         // CHWCML called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHWCML_core(line, line_len, kernam, kernam_len, ffrnam, ffrnam_len, ffrid, tfrnam, tfrnam_len, tfrid, avflg, avfflg, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sclkid, axes, aunits, aunits_len, sigdig);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

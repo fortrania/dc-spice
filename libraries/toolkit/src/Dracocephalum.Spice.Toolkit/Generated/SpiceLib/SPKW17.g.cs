@@ -623,14 +623,14 @@ public unsafe partial class SpiceLib
     private void _SPKW17_with_arena(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* eqel, double* rapol, double* decpol)
     {
         // SPKW17 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKW17_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, eqel, rapol, decpol);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

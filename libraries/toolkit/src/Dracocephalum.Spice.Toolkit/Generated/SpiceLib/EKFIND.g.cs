@@ -774,28 +774,28 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 2048;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[17600];
+            byte* _onStack = stackalloc byte[3600];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 19648;
+        byte* _large = _region.Start + 5648;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[111504];
+            byte* _largeOnStack = stackalloc byte[125504];
             _large = _largeOnStack;
         }
-        byte* chrbuf = _locals + 13600;
-        byte* eqryc = _locals + 15600;
+        byte* chrbuf = _locals + 1600;
+        byte* eqryc = _large + 123500;
         double* eqryd = (double*)_locals;
         double* numvls = (double*)(_locals + 800);
-        int* chbegs = (int*)(_locals + 1600);
-        int* chends = (int*)(_locals + 3600);
-        int* eqryi = (int*)_large;
+        int* chbegs = (int*)_large;
+        int* chends = (int*)(_large + 2000);
+        int* eqryi = (int*)(_large + 4000);
         int errptr = 0;
-        int* lxbegs = (int*)(_locals + 5600);
-        int* lxends = (int*)(_locals + 7600);
+        int* lxbegs = (int*)(_large + 115500);
+        int* lxends = (int*)(_large + 117500);
         int ntoken = 0;
-        int* tokens = (int*)(_locals + 9600);
-        int* values = (int*)(_locals + 11600);
+        int* tokens = (int*)(_large + 119500);
+        int* values = (int*)(_large + 121500);
         int _i1 = 0;
         int _i2 = 0;
 
@@ -884,14 +884,14 @@ public unsafe partial class SpiceLib
     private void _EKFIND_with_arena(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
     {
         // EKFIND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKFIND_core(query, query_len, nmrows, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

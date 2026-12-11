@@ -205,18 +205,24 @@ public unsafe partial class TestUtil
         byte* _locals = _region.Start + 1538296;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8568];
+            byte* _onStack = stackalloc byte[568];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 1538864;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[8000];
+            _large = _largeOnStack;
         }
         byte* messge = _locals;
         int fail = 0;
         int lval = 0;
         int lexp = 0;
-        byte* myval = _locals + 320;
-        byte* myexp = _locals + 4320;
-        byte* mycomp = _locals + 8320;
-        byte* good = _locals + 8324;
-        byte* bad = _locals + 8444;
+        byte* myval = _large;
+        byte* myexp = _large + 4000;
+        byte* mycomp = _locals + 320;
+        byte* good = _locals + 324;
+        byte* bad = _locals + 444;
         TSTSTY(good, 120, bad, 120);
         TSTLGS(_text + 32 /* "LEFT 3 RIGHT 75 NEWLINE /cr " */, 28, _text + 64 /* "LEFT 3 RIGHT 75 NEWLINE /cr FLAG --- LEADER ---" */, 47);
 
@@ -352,14 +358,14 @@ public unsafe partial class TestUtil
     private void _CHCKSC_with_arena(byte* name, int name_len, byte* val, int val_len, byte* comp, int comp_len, byte* exp, int exp_len, int* ok)
     {
         // CHCKSC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHCKSC_core(name, name_len, val, val_len, comp, comp_len, exp, exp_len, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -673,14 +673,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKSCMP_with_arena(int* op, int* handle, int* segdsc, int* coldsc, int* row, int* eltidx, int* dtype, byte* cval, int cval_len, double* dval, int* ival, int* @null)
     {
         // ZZEKSCMP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZEKSCMP_core(op, handle, segdsc, coldsc, row, eltidx, dtype, cval, cval_len, dval, ival, @null);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

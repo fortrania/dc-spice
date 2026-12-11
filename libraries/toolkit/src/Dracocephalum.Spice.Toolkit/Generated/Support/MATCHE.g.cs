@@ -377,14 +377,14 @@ public unsafe partial class Support
     private void _MATCHE_with_arena(byte* word, int word_len, byte* guess, int guess_len, byte* transf, int transf_len, int* loc)
     {
         // MATCHE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _MATCHE_core(word, word_len, guess, guess_len, transf, transf_len, loc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

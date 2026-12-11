@@ -440,14 +440,14 @@ public unsafe partial class SpiceLib
     private void _DSKOBJ_with_arena(byte* dskfnm, int dskfnm_len, int* bodids)
     {
         // DSKOBJ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKOBJ_core(dskfnm, dskfnm_len, bodids);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

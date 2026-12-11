@@ -422,14 +422,14 @@ public unsafe partial class DskBriefMain
     private void _DSPGAP_with_arena(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
     {
         // DSPGAP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSPGAP_core(gap, corsys, nsig, ncomp, bds1, bds2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

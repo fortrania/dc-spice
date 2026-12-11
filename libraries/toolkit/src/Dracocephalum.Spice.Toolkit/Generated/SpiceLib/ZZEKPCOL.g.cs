@@ -561,14 +561,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKPCOL_with_arena(byte* qcol, int qcol_len, int* eqryi, byte* eqryc, int eqryc_len, byte* table, int table_len, byte* alias, int alias_len, int* tabidx, byte* column, int column_len, int* colidx, int* error, byte* errmsg, int errmsg_len)
     {
         // ZZEKPCOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKPCOL_core(qcol, qcol_len, eqryi, eqryc, eqryc_len, table, table_len, alias, alias_len, tabidx, column, column_len, colidx, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

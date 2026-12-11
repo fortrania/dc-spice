@@ -238,14 +238,14 @@ public unsafe partial class Support
     private void _CMSTUP_with_arena()
     {
         // CMSTUP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CMSTUP_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

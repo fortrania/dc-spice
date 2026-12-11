@@ -65,42 +65,42 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZSFXCOR_passes_ZZRAYNP(object target, double* a1, double* a2, double* a3, double* a4, double* a5)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZRAYNP(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZSFXCOR_passes_ZZMAXRAD(object target, double* a1)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZMAXRAD(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZSFXCOR_passes_ZZRAYSFX(object target, double* a1, double* a2, double* a3, double* a4, int* a5)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZRAYSFX(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1391,14 +1391,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZSFXCOR_with_arena(int* ok)
     {
         // F_ZZSFXCOR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZSFXCOR_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

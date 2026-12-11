@@ -226,14 +226,14 @@ public unsafe partial class Support
     private void _FLGRPT_with_arena(int* nitems, byte* names, int names_len, byte* values, int values_len, void* myio, object myio_target)
     {
         // FLGRPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _FLGRPT_core(nitems, names, names_len, values, values_len, myio, myio_target);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

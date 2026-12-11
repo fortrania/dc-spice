@@ -361,18 +361,24 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 127096;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[6776];
+            byte* _onStack = stackalloc byte[2744];
             _locals = _onStack;
         }
-        byte* errmsg = _locals + 4936;
+        byte* _large = _region.Start + 129840;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4032];
+            _large = _largeOnStack;
+        }
+        byte* errmsg = _locals + 904;
         double* tempxf = (double*)_locals;
-        double* trans = (double*)(_locals + 288);
-        double* trans2 = (double*)(_locals + 4320);
+        double* trans = (double*)_large;
+        double* trans2 = (double*)(_locals + 288);
         int cent = 0;
         int @class = 0;
         int clssid = 0;
         int cmnode = 0;
-        int* frame = (int*)(_locals + 4896);
+        int* frame = (int*)(_locals + 864);
         int get = 0;
         int i = 0;
         int inc = 0;
@@ -807,14 +813,14 @@ public unsafe partial class SpiceLib
     private void _ZZFRMCH0_with_arena(int* frame1, int* frame2, double* et, double* xform)
     {
         // ZZFRMCH0 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZFRMCH0_core(frame1, frame2, et, xform);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

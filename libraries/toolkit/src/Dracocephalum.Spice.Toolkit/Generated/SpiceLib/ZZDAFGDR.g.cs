@@ -420,14 +420,14 @@ public unsafe partial class SpiceLib
     private void _ZZDAFGDR_with_arena(int* handle, int* recno, double* dprec, int* found)
     {
         // ZZDAFGDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDAFGDR_core(handle, recno, dprec, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

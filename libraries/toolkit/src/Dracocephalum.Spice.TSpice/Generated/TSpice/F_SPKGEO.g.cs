@@ -96,13 +96,19 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[7704];
+            byte* _onStack = stackalloc byte[4024];
             _locals = _onStack;
         }
+        byte* _large = _region.Start + 5048;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[3680];
+            _large = _largeOnStack;
+        }
         byte* error = _locals + 3832;
-        byte* lines = _locals + 3912;
-        byte* segid = _locals + 7592;
-        byte* @ref = _locals + 7632;
+        byte* lines = _large;
+        byte* segid = _locals + 3912;
+        byte* @ref = _locals + 3952;
         int center = 0;
         int ckhan = 0;
         int iaue = 0;
@@ -150,7 +156,7 @@ public unsafe partial class TSpiceMain
         double* xform6 = (double*)(_locals + 2784);
         double* xform7 = (double*)(_locals + 3072);
         double* stxfrm = (double*)(_locals + 3360);
-        byte* _s1 = _locals + 7664;
+        byte* _s1 = _locals + 3984;
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
@@ -439,14 +445,14 @@ public unsafe partial class TSpiceMain
     private void _F_SPKGEO_with_arena(int* ok)
     {
         // F_SPKGEO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_SPKGEO_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

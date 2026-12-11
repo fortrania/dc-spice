@@ -456,14 +456,14 @@ public unsafe partial class TSpiceMain
     private void _T_CPTFIL_with_arena(byte* name, int name_len, int* arch, int* fdrec, byte* bffid, int bffid_len, byte* cni, int cni_len, byte* cfdrec, int cfdrec_len, byte* cnsum, int cnsum_len, int* addftp, int* brkftp, byte* newidw, int newidw_len)
     {
         // T_CPTFIL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_CPTFIL_core(name, name_len, arch, fdrec, bffid, bffid_len, cni, cni_len, cfdrec, cfdrec_len, cnsum, cnsum_len, addftp, brkftp, newidw, newidw_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

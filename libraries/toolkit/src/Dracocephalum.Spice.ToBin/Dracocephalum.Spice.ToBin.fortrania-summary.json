@@ -11,7 +11,7 @@
       "class": "ToBinMain",
       "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
       "procedures": [
-        {"name":"ZZCONVTB","line":3,"arguments":[{"name":"TXTFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"ARCH","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"TYPE","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"BINFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"NUMBER","kind":"variable","type":"integer","rank":0,"uses":"read"}],"deepest":{"bytes":24707,"chain":"ZZCONVTB DASTB DASCLS DASSDR DASADI DASCUD DASRRI ZZDASGRI ZZDDHHLU ZZDDHGTU GETLUN SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+        {"name":"ZZCONVTB","line":3,"arguments":[{"name":"TXTFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"ARCH","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"TYPE","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"BINFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"NUMBER","kind":"variable","type":"integer","rank":0,"uses":"read"}],"deepest":{"bytes":14493,"chain":"ZZCONVTB SPCAC DAFARR DAFBFS DAFGSR ZZDAFGSR ZZXLATED ERRINT INTSTR","isRecursive":false}}
       ]
     }
   ]

@@ -364,14 +364,14 @@ public unsafe partial class SpiceLib
     private void _ZZROTGT1_with_arena(int* infrm, double* et, double* rotate, int* outfrm, int* found)
     {
         // ZZROTGT1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZROTGT1_core(infrm, et, rotate, outfrm, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -255,14 +255,14 @@ public unsafe partial class BriefMain
     private void _MAKNAM_with_arena(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
     {
         // MAKNAM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _MAKNAM_core(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

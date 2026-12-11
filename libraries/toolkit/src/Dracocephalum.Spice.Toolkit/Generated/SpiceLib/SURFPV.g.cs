@@ -742,14 +742,14 @@ public unsafe partial class SpiceLib
     private void _SURFPV_with_arena(double* stvrtx, double* stdir, double* a, double* b, double* c, double* stx, int* found)
     {
         // SURFPV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SURFPV_core(stvrtx, stdir, a, b, c, stx, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

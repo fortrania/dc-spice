@@ -160,29 +160,35 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8872];
+            byte* _onStack = stackalloc byte[3776];
             _locals = _onStack;
         }
-        byte* casenm = _locals + 8128;
-        byte* fname = _locals + 8208;
-        byte* fnmtmp = _locals + 8463;
-        byte* idword = _locals + 8718;
-        byte* ifname = _locals + 8726;
-        byte* stramh = _locals + 8786;
-        byte* strarc = _locals + 8818;
-        byte* strbff = _locals + 8834;
-        double* array = (double*)_locals;
-        double* data = (double*)(_locals + 1024);
-        double* dc = (double*)(_locals + 2048);
-        double* paary = (double*)(_locals + 3048);
-        double* rdrec = (double*)(_locals + 4072);
-        double* tdc = (double*)(_locals + 5096);
+        byte* _large = _region.Start + 4800;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[5096];
+            _large = _largeOnStack;
+        }
+        byte* casenm = _locals + 3032;
+        byte* fname = _locals + 3112;
+        byte* fnmtmp = _locals + 3367;
+        byte* idword = _locals + 3622;
+        byte* ifname = _locals + 3630;
+        byte* stramh = _locals + 3690;
+        byte* strarc = _locals + 3722;
+        byte* strbff = _locals + 3738;
+        double* array = (double*)_large;
+        double* data = (double*)(_large + 1024);
+        double* dc = (double*)_locals;
+        double* paary = (double*)(_large + 2048);
+        double* rdrec = (double*)(_large + 3072);
+        double* tdc = (double*)(_locals + 1000);
         int bward = 0;
         int free = 0;
         int fward = 0;
-        int* hanlst = (int*)(_locals + 6096);
+        int* hanlst = (int*)(_locals + 2000);
         int i = 0;
-        int* ic = (int*)(_locals + 6112);
+        int* ic = (int*)(_locals + 2016);
         int j = 0;
         int k = 0;
         int l = 0;
@@ -194,8 +200,8 @@ public unsafe partial class TSpiceMain
         int numsup = 0;
         int prev = 0;
         int sumsiz = 0;
-        int* supbff = (int*)(_locals + 7112);
-        int* tic = (int*)(_locals + 7128);
+        int* supbff = (int*)(_locals + 3016);
+        int* tic = (int*)(_large + 4096);
         int unit = 0;
         int addftp = 0;
         int found = 0;
@@ -483,14 +489,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZDGSR_with_arena(int* ok)
     {
         // F_ZZDGSR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZDGSR_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

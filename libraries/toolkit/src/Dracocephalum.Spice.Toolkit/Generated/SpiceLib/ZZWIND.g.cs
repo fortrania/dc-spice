@@ -452,14 +452,14 @@ public unsafe partial class SpiceLib
     private int _ZZWIND_with_arena(double* plane, int* n, double* vertcs, double* point)
     {
         // ZZWIND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZWIND_core(plane, n, vertcs, point);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

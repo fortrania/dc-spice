@@ -451,14 +451,14 @@ public unsafe partial class SpiceLib
     private void _DSKSRF_with_arena(byte* dskfnm, int dskfnm_len, int* bodyid, int* srfids)
     {
         // DSKSRF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKSRF_core(dskfnm, dskfnm_len, bodyid, srfids);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

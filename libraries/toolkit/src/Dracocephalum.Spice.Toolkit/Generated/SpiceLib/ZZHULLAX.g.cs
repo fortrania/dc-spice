@@ -843,14 +843,14 @@ public unsafe partial class SpiceLib
     private void _ZZHULLAX_with_arena(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
         // ZZHULLAX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZHULLAX_core(inst, inst_len, n, bounds, axis);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

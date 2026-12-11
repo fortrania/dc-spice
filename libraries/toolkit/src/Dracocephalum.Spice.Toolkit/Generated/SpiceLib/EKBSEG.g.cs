@@ -718,14 +718,14 @@ public unsafe partial class SpiceLib
     private void _EKBSEG_with_arena(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno)
     {
         // EKBSEG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKBSEG_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, decls, decls_len, segno);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

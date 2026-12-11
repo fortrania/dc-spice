@@ -183,14 +183,14 @@ public unsafe partial class TSpiceMain
     private void _GFQ_with_arena(double* et, double* value)
     {
         // GFQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GFQ_core(et, value);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

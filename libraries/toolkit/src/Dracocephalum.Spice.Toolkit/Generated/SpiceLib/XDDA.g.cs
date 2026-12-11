@@ -874,14 +874,14 @@ public unsafe partial class SpiceLib
     private void _XDDA_with_arena(double* vertex, double* raydir, int* grdext, int* maxnvx, int* nvx, int* voxlst)
     {
         // XDDA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _XDDA_core(vertex, raydir, grdext, maxnvx, nvx, voxlst);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

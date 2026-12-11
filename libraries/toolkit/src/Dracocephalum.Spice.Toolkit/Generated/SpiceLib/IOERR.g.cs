@@ -303,14 +303,14 @@ public unsafe partial class SpiceLib
     private void _IOERR_with_arena(byte* action, int action_len, byte* file, int file_len, int* iostat)
     {
         // IOERR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _IOERR_core(action, action_len, file, file_len, iostat);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

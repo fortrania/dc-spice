@@ -593,14 +593,14 @@ public unsafe partial class TestUtil
     private void _T_T13XMD_with_arena(double* t13rec, double* mdabeg, double* mdaend, double* t21rec, int* found)
     {
         // T_T13XMD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_T13XMD_core(t13rec, mdabeg, mdaend, t21rec, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

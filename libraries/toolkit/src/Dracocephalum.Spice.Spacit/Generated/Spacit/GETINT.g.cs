@@ -249,14 +249,14 @@ public unsafe partial class SpacitMain
     private void _GETINT_with_arena(byte* prmpt, int prmpt_len, int* value, int* gotval, int* error, byte* errmsg, int errmsg_len)
     {
         // GETINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETINT_core(prmpt, prmpt_len, value, gotval, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

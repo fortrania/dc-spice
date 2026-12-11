@@ -298,14 +298,14 @@ public unsafe partial class SpiceLib
     private void _ZZUTCPM_with_arena(byte* @string, int string_len, int* start, double* hoff, double* moff, int* last, int* succes)
     {
         // ZZUTCPM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZUTCPM_core(@string, string_len, start, hoff, moff, last, succes);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

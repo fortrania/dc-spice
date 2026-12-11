@@ -467,14 +467,14 @@ public unsafe partial class SpiceLib
     private void _DASWFR_with_arena(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
         // DASWFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASWFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

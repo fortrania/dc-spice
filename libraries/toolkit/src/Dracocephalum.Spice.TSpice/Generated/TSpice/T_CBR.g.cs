@@ -4540,14 +4540,14 @@ public unsafe partial class TSpiceMain
     private void _T_CSN_with_arena(int* handle, double* descr, byte* segid, int segid_len, int* found)
     {
         // T_CSN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_CSN_core(handle, descr, segid, segid_len, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

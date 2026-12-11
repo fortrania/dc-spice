@@ -225,14 +225,14 @@ public unsafe partial class SpiceLib
     private void _ZZTEME_with_arena(double* et, double* j2tm, double* tm2j)
     {
         // ZZTEME called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZTEME_core(et, j2tm, tm2j);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

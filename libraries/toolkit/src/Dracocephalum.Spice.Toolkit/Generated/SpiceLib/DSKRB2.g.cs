@@ -758,14 +758,14 @@ public unsafe partial class SpiceLib
     private void _DSKRB2_with_arena(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
     {
         // DSKRB2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKRB2_core(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

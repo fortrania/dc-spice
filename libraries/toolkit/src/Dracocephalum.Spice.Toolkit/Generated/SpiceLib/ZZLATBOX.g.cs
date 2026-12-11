@@ -442,14 +442,14 @@ public unsafe partial class SpiceLib
     private void _ZZLATBOX_with_arena(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
     {
         // ZZLATBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZLATBOX_core(bounds, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

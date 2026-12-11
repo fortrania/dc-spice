@@ -359,13 +359,13 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 16896;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[8216];
+            byte* _onStack = stackalloc byte[4216];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 25112;
+        byte* _large = _region.Start + 21112;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[80000];
+            byte* _largeOnStack = stackalloc byte[84000];
             _large = _largeOnStack;
         }
         double* segdir = (double*)_locals;
@@ -387,7 +387,7 @@ public unsafe partial class SpiceLib
         int nxpts = 0;
         int prvfrm = 0;
         int segfid = 0;
-        int* sghit = (int*)(_locals + 4216);
+        int* sghit = (int*)(_large + 80000);
         int surfce = 0;
         int winner = 0;
         int bodyok = 0;
@@ -930,14 +930,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKBUX_with_arena(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* vertex, double* raydir, double* xpt, int* segidx, double* dc, int* ic, int* found)
     {
         // ZZDSKBUX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDSKBUX_core(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, vertex, raydir, xpt, segidx, dc, ic, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -699,14 +699,14 @@ public unsafe partial class MkDskMain
     private void _MKVARR_with_arena(byte* infile, int infile_len, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* rowmaj, int* topdwn, int* leftrt, int* corsys, double* corpar, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp, int* maxnv, double* verts)
     {
         // MKVARR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _MKVARR_core(infile, infile_len, aunits, aunits_len, dunits, dunits_len, rowmaj, topdwn, leftrt, corsys, corpar, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp, maxnv, verts);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

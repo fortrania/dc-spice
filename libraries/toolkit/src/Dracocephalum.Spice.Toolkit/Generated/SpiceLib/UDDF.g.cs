@@ -420,14 +420,14 @@ public unsafe partial class SpiceLib
     private void _UDDF_with_arena(delegate*<object, double*, double*, void> udfunc, object udfunc_target, double* x, double* dx, double* deriv)
     {
         // UDDF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _UDDF_core(udfunc, udfunc_target, x, dx, deriv);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

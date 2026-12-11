@@ -50,14 +50,14 @@ public unsafe partial class SpiceLib
     private static void _SPKCVO_passes_ZZCVXSTA(object target, double* a1, byte* a2, int a2_len, int* a3, double* a4)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZCVXSTA(a1, a2, a2_len, a3, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1844,14 +1844,14 @@ public unsafe partial class SpiceLib
     private void _SPKCVO_with_arena(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obssta, double* obsepc, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
     {
         // SPKCVO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKCVO_core(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obssta, obsepc, obsctr, obsctr_len, obsref, obsref_len, state, lt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

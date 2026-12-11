@@ -390,14 +390,14 @@ public unsafe partial class TSpiceMain
     private void _T_DAFWDR_with_arena(int* unit, int* recno, int* outbff, int* numdp, double* array)
     {
         // T_DAFWDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_DAFWDR_core(unit, recno, outbff, numdp, array);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

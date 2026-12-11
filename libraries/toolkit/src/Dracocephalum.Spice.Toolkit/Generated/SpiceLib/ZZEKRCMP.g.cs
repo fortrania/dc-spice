@@ -415,14 +415,14 @@ public unsafe partial class SpiceLib
     private bool _ZZEKRCMP_with_arena(int* op, int* ncols, int* han1, int* sgdsc1, int* cdlst1, int* row1, int* elts1, int* han2, int* sgdsc2, int* cdlst2, int* row2, int* elts2)
     {
         // ZZEKRCMP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZEKRCMP_core(op, ncols, han1, sgdsc1, cdlst1, row1, elts1, han2, sgdsc2, cdlst2, row2, elts2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

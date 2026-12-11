@@ -295,14 +295,14 @@ public unsafe partial class TestUtil
     private void _MPRINT_with_arena(double* mat, int* rows, int* cols, byte* fmt, int fmt_len)
     {
         // MPRINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _MPRINT_core(mat, rows, cols, fmt, fmt_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

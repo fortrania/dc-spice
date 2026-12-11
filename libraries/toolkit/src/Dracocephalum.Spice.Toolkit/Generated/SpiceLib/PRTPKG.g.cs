@@ -421,14 +421,14 @@ public unsafe partial class SpiceLib
     private bool _PRTPKG_with_arena(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
     {
         // PRTPKG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _PRTPKG_core(@short, @long, expl, trace, dfault, type, type_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -977,14 +977,14 @@ public unsafe partial class SpiceLib
     private bool _MSGSEL_with_arena(byte* type, int type_len)
     {
         // MSGSEL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _MSGSEL_core(type, type_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

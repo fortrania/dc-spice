@@ -348,14 +348,14 @@ public unsafe partial class SpiceLib
     private void _SPKS05_with_arena(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS05 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKS05_core(handle, baddr, eaddr, begin, end);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

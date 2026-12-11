@@ -602,14 +602,14 @@ public unsafe partial class SpiceLib
     private void _RDENCC_with_arena(int* unit, int* n, byte* data, int data_len)
     {
         // RDENCC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RDENCC_core(unit, n, data, data_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

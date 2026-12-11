@@ -311,14 +311,14 @@ public unsafe partial class InspektMain
     private void _WRTPRS_with_arena(int* idlist, int* n, byte* del, int del_len, byte* quote, int quote_len)
     {
         // WRTPRS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _WRTPRS_core(idlist, n, del, del_len, quote, quote_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

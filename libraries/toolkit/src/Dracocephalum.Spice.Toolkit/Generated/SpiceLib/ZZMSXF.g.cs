@@ -455,14 +455,14 @@ public unsafe partial class SpiceLib
     private void _ZZMSXF_with_arena(double* matrix, int* n, double* output)
     {
         // ZZMSXF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZMSXF_core(matrix, n, output);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

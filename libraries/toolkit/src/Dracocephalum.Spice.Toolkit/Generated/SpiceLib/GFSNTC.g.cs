@@ -31,84 +31,84 @@ public unsafe partial class SpiceLib
     private static void _GFSNTC_passes_GFSTEP(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSNTC_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSNTC_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREPI(a1, a2, a2_len, a3, a3_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSNTC_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSNTC_passes_GFREPF(object target)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREPF();
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _GFSNTC_passes_GFBAIL(object target)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.GFBAIL();
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1724,14 +1724,14 @@ public unsafe partial class SpiceLib
     private void _GFSNTC_with_arena(byte* target, int target_len, byte* fixref, int fixref_len, byte* method, int method_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* coord, int coord_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
         // GFSNTC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GFSNTC_core(target, target_len, fixref, fixref_len, method, method_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, coord, coord_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

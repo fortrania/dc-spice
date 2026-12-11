@@ -1348,14 +1348,14 @@ public unsafe partial class Support
     private void _M2GMCH_with_arena(byte* temp, int temp_len, byte* thnwds, int thnwds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* pssthn, int* m2code, int* score, byte* cause, int cause_len)
     {
         // M2GMCH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2GMCH_core(temp, temp_len, thnwds, thnwds_len, @string, string_len, sbeg, reason, cutoff, pssthn, m2code, score, cause, cause_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

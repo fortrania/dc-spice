@@ -48,42 +48,42 @@ public unsafe partial class SpiceLib
     private static void _SINCPT_passes_ZZRAYNP(object target, double* a1, double* a2, double* a3, double* a4, double* a5)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZRAYNP(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _SINCPT_passes_ZZMAXRAD(object target, double* a1)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZMAXRAD(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _SINCPT_passes_ZZRAYSFX(object target, double* a1, double* a2, double* a3, double* a4, int* a5)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZRAYSFX(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2299,14 +2299,14 @@ public unsafe partial class SpiceLib
     private void _SINCPT_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
         // SINCPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SINCPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, trgepc, srfvec, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

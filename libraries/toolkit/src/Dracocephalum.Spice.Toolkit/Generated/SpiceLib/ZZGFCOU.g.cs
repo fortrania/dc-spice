@@ -1270,14 +1270,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOIN_with_arena(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len)
     {
         // ZZGFCOIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1482,14 +1482,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOG_with_arena(double* et, double* crdval)
     {
         // ZZGFCOG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOG_core(et, crdval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1751,14 +1751,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCODC_with_arena(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCODC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCODC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1964,14 +1964,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOEX_with_arena(void* udfunc, object udfunc_target, double* et, int* crdfnd)
     {
         // ZZGFCOEX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOEX_core(udfunc, udfunc_target, et, crdfnd);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2175,14 +2175,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOCG_with_arena(double* et, double* crdval)
     {
         // ZZGFCOCG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOCG_core(et, crdval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2383,14 +2383,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOSG_with_arena(double* et, double* crdval)
     {
         // ZZGFCOSG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOSG_core(et, crdval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2715,14 +2715,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOCD_with_arena(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCOCD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOCD_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -3045,14 +3045,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOSD_with_arena(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCOSD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOSD_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

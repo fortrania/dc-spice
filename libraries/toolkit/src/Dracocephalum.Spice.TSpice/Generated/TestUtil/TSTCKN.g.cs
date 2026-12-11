@@ -603,14 +603,14 @@ public unsafe partial class TestUtil
     private void _TSTCKN_with_arena(byte* cknm, int cknm_len, byte* sclknm, int sclknm_len, int* loadck, int* loadsc, int* keepsc, int* handle)
     {
         // TSTCKN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TSTCKN_core(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

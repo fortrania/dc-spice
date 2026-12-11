@@ -627,14 +627,14 @@ public unsafe partial class SpiceLib
     private void _INELPL_with_arena(double* ellips, double* plane, int* nxpts, double* xpt1, double* xpt2)
     {
         // INELPL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _INELPL_core(ellips, plane, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

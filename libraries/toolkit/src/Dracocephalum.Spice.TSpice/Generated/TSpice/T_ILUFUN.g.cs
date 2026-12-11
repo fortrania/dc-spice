@@ -580,14 +580,14 @@ public unsafe partial class TSpiceMain
     private double _T_ILUPHS_with_arena(double* et)
     {
         // T_ILUPHS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_ILUPHS_core(et);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -762,14 +762,14 @@ public unsafe partial class TSpiceMain
     private double _T_ILUINC_with_arena(double* et)
     {
         // T_ILUINC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_ILUINC_core(et);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -944,14 +944,14 @@ public unsafe partial class TSpiceMain
     private double _T_ILUEMI_with_arena(double* et)
     {
         // T_ILUEMI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_ILUEMI_core(et);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

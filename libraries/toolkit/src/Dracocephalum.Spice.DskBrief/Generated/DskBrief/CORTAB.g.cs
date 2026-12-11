@@ -410,14 +410,14 @@ public unsafe partial class DskBriefMain
     private void _CORTAB_with_arena(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
     {
         // CORTAB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CORTAB_core(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

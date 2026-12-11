@@ -31,14 +31,14 @@ public unsafe partial class Support
     private static void _NSPOPL_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         Support library = Unsafe.As<Support>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -216,14 +216,14 @@ public unsafe partial class Support
     private void _NSPOPL_with_arena(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
         // NSPOPL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NSPOPL_core(lognam, lognam_len, versn, versn_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -621,14 +621,14 @@ public unsafe partial class SpiceLib
     private void _DASACR_with_arena(int* handle, int* n)
     {
         // DASACR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASACR_core(handle, n);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

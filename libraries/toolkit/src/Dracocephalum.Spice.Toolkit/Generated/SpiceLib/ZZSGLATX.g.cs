@@ -541,14 +541,14 @@ public unsafe partial class SpiceLib
     private void _ZZSGLATX_with_arena(double* p1, double* p2, double* minlat, double* minp, double* maxlat, double* maxp)
     {
         // ZZSGLATX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSGLATX_core(p1, p2, minlat, minp, maxlat, maxp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

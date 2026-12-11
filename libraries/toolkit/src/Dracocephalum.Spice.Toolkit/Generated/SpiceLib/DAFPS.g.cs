@@ -391,14 +391,14 @@ public unsafe partial class SpiceLib
     private void _DAFPS_with_arena(int* nd, int* ni, double* dc, int* ic, double* sum)
     {
         // DAFPS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFPS_core(nd, ni, dc, ic, sum);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -752,14 +752,14 @@ public unsafe partial class SpiceLib
     private void _DAFUS_with_arena(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
         // DAFUS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFUS_core(sum, nd, ni, dc, ic);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

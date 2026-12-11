@@ -420,14 +420,14 @@ public unsafe partial class MsopCKMain
     private void _LINROT_M_with_arena(double* init, double* final, double* frac, double* r, double* scldav)
     {
         // LINROT_M called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LINROT_M_core(init, final, frac, r, scldav);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

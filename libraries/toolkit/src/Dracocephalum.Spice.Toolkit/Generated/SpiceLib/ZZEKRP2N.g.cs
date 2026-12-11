@@ -239,14 +239,14 @@ public unsafe partial class SpiceLib
     private int _ZZEKRP2N_with_arena(int* handle, int* segno, int* recptr)
     {
         // ZZEKRP2N called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZEKRP2N_core(handle, segno, recptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

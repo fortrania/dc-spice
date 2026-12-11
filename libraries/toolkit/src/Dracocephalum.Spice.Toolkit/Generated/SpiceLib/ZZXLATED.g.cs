@@ -1135,14 +1135,14 @@ public unsafe partial class SpiceLib
     private void _ZZXLATED_with_arena(int* inbff, byte* input, int input_len, int* space, double* output)
     {
         // ZZXLATED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZXLATED_core(inbff, input, input_len, space, output);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

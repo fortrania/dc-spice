@@ -748,14 +748,14 @@ public unsafe partial class SpacitMain
     private void _SUMEK_with_arena(int* handle, byte* binfnm, int binfnm_len, int* logfil, int* loglun)
     {
         // SUMEK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SUMEK_core(handle, binfnm, binfnm_len, logfil, loglun);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

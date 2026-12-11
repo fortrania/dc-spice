@@ -293,25 +293,25 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[9432];
+            byte* _onStack = stackalloc byte[1240];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 9440;
+        byte* _large = _region.Start + 1248;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8192];
+            byte* _largeOnStack = stackalloc byte[16384];
             _large = _largeOnStack;
         }
-        byte* cbuffr = _locals + 4096;
-        byte* crecrd = _locals + 8192;
-        byte* idword = _locals + 9216;
-        byte* ifname = _locals + 9224;
-        byte* line = _locals + 9284;
+        byte* cbuffr = _large + 12288;
+        byte* crecrd = _locals;
+        byte* idword = _locals + 1024;
+        byte* ifname = _locals + 1032;
+        byte* line = _locals + 1092;
         double* dbuffr = (double*)_large;
         int daslun = 0;
         int dtabeg = 0;
         int handle = 0;
-        int* ibuffr = (int*)_locals;
+        int* ibuffr = (int*)(_large + 8192);
         int iostat = 0;
         int ncdata = 0;
         int nddata = 0;
@@ -324,7 +324,7 @@ public unsafe partial class SpiceLib
         int numdta = 0;
         int numlft = 0;
         int recno = 0;
-        byte* _s1 = _locals + 9364;
+        byte* _s1 = _locals + 1172;
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
@@ -1281,14 +1281,14 @@ public unsafe partial class SpiceLib
     private void _DASBT_with_arena(byte* binfil, int binfil_len, int* xfrlun)
     {
         // DASBT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASBT_core(binfil, binfil_len, xfrlun);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

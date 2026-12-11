@@ -424,14 +424,14 @@ public unsafe partial class Support
     private void _M2GETB_with_arena(byte* name, int name_len, byte* @string, int string_len, int* found, int* @int)
     {
         // M2GETB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _M2GETB_core(name, name_len, @string, string_len, found, @int);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

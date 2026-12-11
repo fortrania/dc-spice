@@ -3111,14 +3111,14 @@ public unsafe partial class ChronosMain
     private void _CRONOS_with_arena(byte* cmdlin, int cmdlin_len, int* ntimes, byte* inptim, int inptim_len, byte* outtim, int outtim_len)
     {
         // CRONOS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CRONOS_core(cmdlin, cmdlin_len, ntimes, inptim, inptim_len, outtim, outtim_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

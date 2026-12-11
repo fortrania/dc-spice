@@ -419,14 +419,14 @@ public unsafe partial class SpiceLib
     private void _SCN2ID_with_arena(byte* clknam, int clknam_len, int* clkid, int* found)
     {
         // SCN2ID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SCN2ID_core(clknam, clknam_len, clkid, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

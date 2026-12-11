@@ -937,14 +937,14 @@ public unsafe partial class SpiceLib
     private void _OSCLTX_with_arena(double* state, double* et, double* mu, double* elts)
     {
         // OSCLTX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _OSCLTX_core(state, et, mu, elts);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

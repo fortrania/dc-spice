@@ -409,14 +409,14 @@ public unsafe partial class SpiceLib
     private void _REPMD_with_arena(byte* @in, int in_len, byte* marker, int marker_len, double* value, int* sigdig, byte* @out, int out_len)
     {
         // REPMD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _REPMD_core(@in, in_len, marker, marker_len, value, sigdig, @out, out_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

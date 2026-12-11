@@ -1214,14 +1214,14 @@ public unsafe partial class SpiceLib
     private void _ZZRYTPDT_with_arena(double* vertex, double* raydir, double* bounds, double* corpar, double* margin, int* nxpts, double* xpt)
     {
         // ZZRYTPDT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZRYTPDT_core(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

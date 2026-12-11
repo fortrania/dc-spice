@@ -194,14 +194,14 @@ public unsafe partial class TSpiceMain
     private void _T_GENCSM_with_arena(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, int* subtyp, double* epochs, double* quats, double* avvs, int* ok)
     {
         // T_GENCSM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_GENCSM_core(segno, mnsgno, begrec, n, frame, frame_len, rate, subtyp, epochs, quats, avvs, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

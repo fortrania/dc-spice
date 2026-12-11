@@ -11,7 +11,7 @@
       "class": "CommntMain",
       "uses": ["Dracocephalum.Spice.Toolkit.SpiceLib","Dracocephalum.Spice.Toolkit.Support"],
       "procedures": [
-        {"name":"CLCOMM","line":3,"arguments":[],"deepest":{"bytes":16877,"chain":"CLCOMM SPCAC DAFARR DAFBFS DAFGSR ZZDAFGSR ZZXLATED SIGERR OUTMSG MSGSEL WRLINE INTSTR","isRecursive":false}}
+        {"name":"CLCOMM","line":3,"arguments":[],"deepest":{"bytes":14238,"chain":"CLCOMM SPCAC DAFARR DAFBFS DAFGSR ZZDAFGSR ZZXLATED ERRINT INTSTR","isRecursive":false}}
       ]
     }
   ]

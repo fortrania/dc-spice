@@ -773,14 +773,14 @@ public unsafe partial class Support
     private void _BESTWD_with_arena(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
     {
         // BESTWD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _BESTWD_core(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

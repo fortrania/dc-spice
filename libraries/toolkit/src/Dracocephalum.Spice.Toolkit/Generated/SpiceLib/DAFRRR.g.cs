@@ -256,21 +256,27 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 64;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5088];
+            byte* _onStack = stackalloc byte[4064];
             _locals = _onStack;
         }
-        byte* crec = _locals + 4024;
-        byte* ifname = _locals + 5024;
+        byte* _large = _region.Start + 4128;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[1024];
+            _large = _largeOnStack;
+        }
+        byte* crec = _locals + 3000;
+        byte* ifname = _locals + 4000;
         double* dc = (double*)_locals;
-        double* drec = (double*)(_locals + 1000);
-        double* sum = (double*)(_locals + 2024);
+        double* drec = (double*)_large;
+        double* sum = (double*)(_locals + 1000);
         int begblk = 0;
         int bward = 0;
         int decr = 0;
         int endblk = 0;
         int free = 0;
         int fward = 0;
-        int* ic = (int*)(_locals + 3024);
+        int* ic = (int*)(_locals + 2000);
         int nd = 0;
         int next = 0;
         int ni = 0;
@@ -456,14 +462,14 @@ public unsafe partial class SpiceLib
     private void _DAFRRR_with_arena(int* handle, int* resv)
     {
         // DAFRRR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFRRR_core(handle, resv);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

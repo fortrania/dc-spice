@@ -460,14 +460,14 @@ public unsafe partial class TSpiceMain
     private void _T_DAFWFR_with_arena(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
     {
         // T_DAFWFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_DAFWFR_core(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

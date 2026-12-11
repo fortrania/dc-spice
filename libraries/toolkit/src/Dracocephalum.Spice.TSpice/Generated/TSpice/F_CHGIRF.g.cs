@@ -126,13 +126,19 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4576];
+            byte* _onStack = stackalloc byte[1184];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 2208;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[3392];
+            _large = _largeOnStack;
         }
         byte* newnam = _locals + 480;
         byte* name = _locals + 1120;
         byte* expct = _locals + 1152;
-        byte* @new = _locals + 1184;
+        byte* @new = _large;
         double* matrix = (double*)_locals;
         double* rotate = (double*)(_locals + 72);
         double* quotnt = (double*)(_locals + 144);
@@ -340,14 +346,14 @@ public unsafe partial class TSpiceMain
     private void _F_CHGIRF_with_arena(int* ok)
     {
         // F_CHGIRF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_CHGIRF_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

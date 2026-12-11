@@ -173,14 +173,14 @@ public unsafe partial class TSpiceMain
     private void _XINPUT_with_arena(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2, double* oview, double* octr1, double* oax1, double* octr2, double* oax2)
     {
         // XINPUT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _XINPUT_core(viewpt, centr1, semax1, centr2, semax2, oview, octr1, oax1, octr2, oax2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

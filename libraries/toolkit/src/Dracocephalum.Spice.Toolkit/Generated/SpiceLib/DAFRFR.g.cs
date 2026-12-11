@@ -334,14 +334,14 @@ public unsafe partial class SpiceLib
     private void _DAFRFR_with_arena(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
     {
         // DAFRFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFRFR_core(handle, nd, ni, ifname, ifname_len, fward, bward, free);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

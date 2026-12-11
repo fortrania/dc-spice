@@ -140,14 +140,14 @@ public unsafe partial class BriefMain
     private void _FILTEM_with_arena(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
         // FILTEM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _FILTEM_core(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

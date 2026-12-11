@@ -1441,14 +1441,14 @@ public unsafe partial class SpkMergeMain
     private void _EVALCP_with_arena(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
         // EVALCP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EVALCP_core(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

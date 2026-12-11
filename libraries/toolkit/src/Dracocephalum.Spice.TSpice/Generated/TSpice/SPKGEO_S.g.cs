@@ -1071,14 +1071,14 @@ public unsafe partial class TSpiceMain
     private void _SPKGEO_S_with_arena(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* state, double* lt)
     {
         // SPKGEO_S called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKGEO_S_core(targ, et, @ref, ref_len, obs, state, lt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

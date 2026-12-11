@@ -31,14 +31,14 @@ public unsafe partial class SpiceLib
     private static void _GFFOVE_passes_ZZGFFVST(object target, double* a1, int* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZGFFVST(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 

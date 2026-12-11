@@ -972,14 +972,14 @@ public unsafe partial class SpiceLib
     private void _CKE05_with_arena(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
         // CKE05 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKE05_core(needav, record, cmat, av, clkout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

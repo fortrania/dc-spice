@@ -781,14 +781,14 @@ public unsafe partial class SpiceLib
     private void _SCENCD_with_arena(int* sc, byte* sclkch, int sclkch_len, double* sclkdp)
     {
         // SCENCD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SCENCD_core(sc, sclkch, sclkch_len, sclkdp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -151,14 +151,14 @@ public unsafe partial class TSpiceMain
     private void _T_ETERM_with_arena(byte* title, int title_len, int* umbral, double* srcpos, double* srcrad, double* a, double* b, double* c, double* x, int* ok)
     {
         // T_ETERM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_ETERM_core(title, title_len, umbral, srcpos, srcrad, a, b, c, x, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

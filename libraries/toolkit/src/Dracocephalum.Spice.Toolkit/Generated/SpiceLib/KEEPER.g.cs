@@ -1742,14 +1742,14 @@ public unsafe partial class SpiceLib
     private void _FURNSH_with_arena(byte* file, int file_len)
     {
         // FURNSH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _FURNSH_core(file, file_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

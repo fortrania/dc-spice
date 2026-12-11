@@ -164,85 +164,91 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[7592];
+            byte* _onStack = stackalloc byte[4872];
             _locals = _onStack;
         }
-        int* usrctr = (int*)(_locals + 6440);
-        int* savctr = (int*)(_locals + 6448);
-        byte* frname = _locals + 6552;
+        byte* _large = _region.Start + 5896;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[2720];
+            _large = _largeOnStack;
+        }
+        int* usrctr = (int*)(_locals + 4520);
+        int* savctr = (int*)(_locals + 4528);
+        byte* frname = _locals + 4632;
         int frcode = 0;
         int found = 0;
-        byte* savnam = _locals + 6584;
+        byte* savnam = _locals + 4664;
         int savcde = 0;
-        byte* buffer = _locals + 6616;
+        byte* buffer = _large + 1920;
         int handle = 0;
         int handl1 = 0;
         double et = 0;
-        byte* frame1 = _locals + 7416;
-        byte* frame2 = _locals + 7448;
-        byte* body2 = _locals + 7480;
+        byte* frame1 = _locals + 4696;
+        byte* frame2 = _locals + 4728;
+        byte* body2 = _locals + 4760;
         int i = 0;
         int ci = 0;
-        byte* title = _locals + 7512;
-        int* n = (int*)(_locals + 6456);
+        byte* title = _locals + 4792;
+        int* n = (int*)(_locals + 4536);
         double* radii = (double*)_locals;
         double sclkdp = 0;
         double* cmat1 = (double*)(_locals + 96);
         double* clkou1 = (double*)(_locals + 384);
-        int* found1 = (int*)(_locals + 6472);
+        int* found1 = (int*)(_locals + 4552);
         double* cmat2 = (double*)(_locals + 416);
         double* av2 = (double*)(_locals + 704);
         double* clkou2 = (double*)(_locals + 800);
-        int* found2 = (int*)(_locals + 6488);
+        int* found2 = (int*)(_locals + 4568);
         double* trgep1 = (double*)(_locals + 832);
         double* obspo1 = (double*)(_locals + 864);
-        double* trmpt1 = (double*)(_locals + 960);
-        double* trgep2 = (double*)(_locals + 1728);
-        double* srfve2 = (double*)(_locals + 1760);
-        double* phase2 = (double*)(_locals + 1856);
-        double* incdn2 = (double*)(_locals + 1888);
-        double* emiss2 = (double*)(_locals + 1920);
-        double* mat1 = (double*)(_locals + 1952);
-        double* mat2 = (double*)(_locals + 2240);
-        double* spoin3 = (double*)(_locals + 2528);
-        double* trgep3 = (double*)(_locals + 2624);
-        double* srfve3 = (double*)(_locals + 2656);
-        int* found3 = (int*)(_locals + 6504);
-        double* state1 = (double*)(_locals + 2752);
-        double* lt1 = (double*)(_locals + 2944);
-        double* state2 = (double*)(_locals + 2976);
-        double* lt2 = (double*)(_locals + 3168);
-        double* state3 = (double*)(_locals + 3200);
-        double* lt3 = (double*)(_locals + 3392);
-        double* pos4 = (double*)(_locals + 3424);
-        double* lt4 = (double*)(_locals + 3520);
-        double* state5 = (double*)(_locals + 3552);
-        double* lt5 = (double*)(_locals + 3744);
-        double* pos6 = (double*)(_locals + 3776);
-        double* lt6 = (double*)(_locals + 3872);
-        double* descr = (double*)(_locals + 3904);
-        double* state7 = (double*)(_locals + 3944);
-        double* lt7 = (double*)(_locals + 4136);
-        double* pos8 = (double*)(_locals + 4168);
-        double* lt8 = (double*)(_locals + 4264);
-        double* state9 = (double*)(_locals + 4296);
-        int* cente9 = (int*)(_locals + 6520);
-        double* spoin4 = (double*)(_locals + 4488);
-        double* dist4 = (double*)(_locals + 4584);
-        double* trgep4 = (double*)(_locals + 4616);
-        double* obspo4 = (double*)(_locals + 4648);
-        int* found4 = (int*)(_locals + 6536);
-        double* spoin5 = (double*)(_locals + 4744);
-        double* trgep5 = (double*)(_locals + 4840);
-        double* srfve5 = (double*)(_locals + 4872);
-        double* spoin7 = (double*)(_locals + 4968);
-        double* trgep7 = (double*)(_locals + 5064);
-        double* srfve7 = (double*)(_locals + 5096);
-        double* mat3 = (double*)(_locals + 5192);
-        double* spoint = (double*)(_locals + 6344);
-        double* dvec = (double*)(_locals + 6368);
+        double* trmpt1 = (double*)_large;
+        double* trgep2 = (double*)(_locals + 960);
+        double* srfve2 = (double*)(_locals + 992);
+        double* phase2 = (double*)(_locals + 1088);
+        double* incdn2 = (double*)(_locals + 1120);
+        double* emiss2 = (double*)(_locals + 1152);
+        double* mat1 = (double*)(_locals + 1184);
+        double* mat2 = (double*)(_locals + 1472);
+        double* spoin3 = (double*)(_locals + 1760);
+        double* trgep3 = (double*)(_locals + 1856);
+        double* srfve3 = (double*)(_locals + 1888);
+        int* found3 = (int*)(_locals + 4584);
+        double* state1 = (double*)(_locals + 1984);
+        double* lt1 = (double*)(_locals + 2176);
+        double* state2 = (double*)(_locals + 2208);
+        double* lt2 = (double*)(_locals + 2400);
+        double* state3 = (double*)(_locals + 2432);
+        double* lt3 = (double*)(_locals + 2624);
+        double* pos4 = (double*)(_locals + 2656);
+        double* lt4 = (double*)(_locals + 2752);
+        double* state5 = (double*)(_locals + 2784);
+        double* lt5 = (double*)(_locals + 2976);
+        double* pos6 = (double*)(_locals + 3008);
+        double* lt6 = (double*)(_locals + 3104);
+        double* descr = (double*)(_locals + 3136);
+        double* state7 = (double*)(_locals + 3176);
+        double* lt7 = (double*)(_locals + 3368);
+        double* pos8 = (double*)(_locals + 3400);
+        double* lt8 = (double*)(_locals + 3496);
+        double* state9 = (double*)(_locals + 3528);
+        int* cente9 = (int*)(_locals + 4600);
+        double* spoin4 = (double*)(_locals + 3720);
+        double* dist4 = (double*)(_locals + 3816);
+        double* trgep4 = (double*)(_locals + 3848);
+        double* obspo4 = (double*)(_locals + 3880);
+        int* found4 = (int*)(_locals + 4616);
+        double* spoin5 = (double*)(_locals + 3976);
+        double* trgep5 = (double*)(_locals + 4072);
+        double* srfve5 = (double*)(_locals + 4104);
+        double* spoin7 = (double*)(_locals + 4200);
+        double* trgep7 = (double*)(_locals + 4296);
+        double* srfve7 = (double*)(_locals + 4328);
+        double* mat3 = (double*)(_large + 768);
+        double* spoint = (double*)(_locals + 4424);
+        double* dvec = (double*)(_locals + 4448);
         double lt = 0;
-        double* obssta = (double*)(_locals + 6392);
+        double* obssta = (double*)(_locals + 4472);
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
@@ -888,14 +894,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZNAMFRM_with_arena(int* ok)
     {
         // F_ZZNAMFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZNAMFRM_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

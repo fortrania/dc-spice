@@ -1361,14 +1361,14 @@ public unsafe partial class SpiceLib
     private void _XFMSTA_with_arena(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
     {
         // XFMSTA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _XFMSTA_core(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

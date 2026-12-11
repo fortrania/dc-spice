@@ -1902,14 +1902,14 @@ public unsafe partial class SpiceLib
     private void _SGBWFS_with_arena(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
         // SGBWFS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SGBWFS_core(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2480,14 +2480,14 @@ public unsafe partial class SpiceLib
     private void _SGBWVS_with_arena(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
         // SGBWVS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SGBWVS_core(handle, descr, segid, segid_len, nconst, @const, idxtyp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -4521,14 +4521,14 @@ public unsafe partial class SpiceLib
     private void _SGWES_with_arena(int* handle)
     {
         // SGWES called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SGWES_core(handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

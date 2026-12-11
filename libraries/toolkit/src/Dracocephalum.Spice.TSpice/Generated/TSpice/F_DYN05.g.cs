@@ -275,12 +275,18 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5944];
+            byte* _onStack = stackalloc byte[1944];
             _locals = _onStack;
         }
-        byte* deftxt = _locals + 1872;
-        byte* frname = _locals + 5872;
-        byte* ident = _locals + 5904;
+        byte* _large = _region.Start + 2968;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[4000];
+            _large = _largeOnStack;
+        }
+        byte* deftxt = _large;
+        byte* frname = _locals + 1872;
+        byte* ident = _locals + 1904;
         double* av0 = (double*)_locals;
         double* av1 = (double*)(_locals + 24);
         double* av2 = (double*)(_locals + 48);
@@ -2088,14 +2094,14 @@ public unsafe partial class TSpiceMain
     private void _F_DYN05_with_arena(int* ok)
     {
         // F_DYN05 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_DYN05_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -722,14 +722,14 @@ public unsafe partial class SpiceLib
     private void _DPFMT_with_arena(double* x, byte* pictur, int pictur_len, byte* str, int str_len)
     {
         // DPFMT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DPFMT_core(x, pictur, pictur_len, str, str_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -496,14 +496,14 @@ public unsafe partial class SpiceLib
     private void _ERRDEV_with_arena(byte* op, int op_len, byte* device, int device_len)
     {
         // ERRDEV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ERRDEV_core(op, op_len, device, device_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

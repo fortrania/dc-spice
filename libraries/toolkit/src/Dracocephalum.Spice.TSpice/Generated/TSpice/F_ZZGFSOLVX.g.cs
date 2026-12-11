@@ -31,112 +31,112 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZGFSOLVX_passes_UDFUNCX(object target, double* a1, double* a2)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.UDFUNCX(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFSOLVX_passes_T_UDQLTX(object target, delegate*<object, double*, double*, void> a1, object a1_target, double* a2, int* a3)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.T_UDQLTX(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFSOLVX_passes_GFSTEP(object target, double* a1, double* a2)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFSOLVX_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _F_ZZGFSOLVX_passes_GFBAIL(object target)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.GFBAIL();
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFSOLVX_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFSOLVX_passes_T_REPUX(object target, double* a1, double* a2, double* a3)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.T_REPUX(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFSOLVX_passes_T_REFNX(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.T_REFNX(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -527,14 +527,14 @@ public unsafe partial class TSpiceMain
     private void _F_ZZGFSOLVX_with_arena(int* ok)
     {
         // F_ZZGFSOLVX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_ZZGFSOLVX_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

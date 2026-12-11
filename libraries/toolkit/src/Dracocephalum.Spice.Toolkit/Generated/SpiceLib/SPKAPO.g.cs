@@ -978,14 +978,14 @@ public unsafe partial class SpiceLib
     private void _SPKAPO_with_arena(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* ptarg, double* lt)
     {
         // SPKAPO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKAPO_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, ptarg, lt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

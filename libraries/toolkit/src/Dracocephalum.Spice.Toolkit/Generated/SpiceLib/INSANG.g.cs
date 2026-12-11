@@ -407,14 +407,14 @@ public unsafe partial class SpiceLib
     private void _INSANG_with_arena(double* v, double* e1, double* e2, double* e3, int* found, double* scale)
     {
         // INSANG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _INSANG_core(v, e1, e2, e3, found, scale);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

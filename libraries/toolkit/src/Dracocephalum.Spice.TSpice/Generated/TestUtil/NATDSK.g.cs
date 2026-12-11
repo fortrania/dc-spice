@@ -371,14 +371,14 @@ public unsafe partial class TestUtil
     private void _NATDSK_with_arena(byte* dsk, int dsk_len, byte* aframe, int aframe_len, int* anlon, int* anlat, byte* bframe, int bframe_len, int* bnlon, int* bnlat)
     {
         // NATDSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NATDSK_core(dsk, dsk_len, aframe, aframe_len, anlon, anlat, bframe, bframe_len, bnlon, bnlat);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

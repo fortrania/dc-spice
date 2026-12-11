@@ -342,14 +342,14 @@ public unsafe partial class SpiceLib
     private void _ZZDASGRI_with_arena(int* handle, int* recno, int* record)
     {
         // ZZDASGRI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDASGRI_core(handle, recno, record);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

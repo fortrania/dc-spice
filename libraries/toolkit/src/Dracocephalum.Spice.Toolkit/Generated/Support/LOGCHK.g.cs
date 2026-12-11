@@ -211,14 +211,14 @@ public unsafe partial class Support
     private void _LOGCHK_with_arena(byte* defalt, int defalt_len, byte* usenam, int usenam_len, int* dolog)
     {
         // LOGCHK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LOGCHK_core(defalt, defalt_len, usenam, usenam_len, dolog);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

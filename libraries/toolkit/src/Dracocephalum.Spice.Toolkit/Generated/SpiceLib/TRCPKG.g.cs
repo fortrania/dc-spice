@@ -871,14 +871,14 @@ public unsafe partial class SpiceLib
     private void _CHKIN_with_arena(byte* module, int module_len)
     {
         // CHKIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHKIN_core(module, module_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1298,14 +1298,14 @@ public unsafe partial class SpiceLib
     private void _CHKOUT_with_arena(byte* module, int module_len)
     {
         // CHKOUT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHKOUT_core(module, module_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2185,14 +2185,14 @@ public unsafe partial class SpiceLib
     private void _TRCNAM_with_arena(int* index, byte* name, int name_len)
     {
         // TRCNAM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TRCNAM_core(index, name, name_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2592,14 +2592,14 @@ public unsafe partial class SpiceLib
     private void _QCKTRC_with_arena(byte* trace, int trace_len)
     {
         // QCKTRC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _QCKTRC_core(trace, trace_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

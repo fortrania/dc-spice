@@ -308,24 +308,24 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5176];
+            byte* _onStack = stackalloc byte[4176];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 5440;
+        byte* _large = _region.Start + 4440;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8192];
+            byte* _largeOnStack = stackalloc byte[9192];
             _large = _largeOnStack;
         }
-        byte* idword = _locals + 3000;
-        byte* ifname = _locals + 3008;
-        byte* errmsg = _locals + 3068;
-        byte* line = _locals + 3388;
-        byte* name = _locals + 3643;
-        byte* rest = _locals + 4643;
-        byte* tarch = _locals + 4898;
-        byte* ttype = _locals + 4906;
-        byte* word = _locals + 4914;
+        byte* idword = _locals + 2000;
+        byte* ifname = _locals + 2008;
+        byte* errmsg = _locals + 2068;
+        byte* line = _locals + 2388;
+        byte* name = _locals + 2643;
+        byte* rest = _locals + 3643;
+        byte* tarch = _locals + 3898;
+        byte* ttype = _locals + 3906;
+        byte* word = _locals + 3914;
         double* buffer = (double*)_large;
         double* dsumry = (double*)_locals;
         double* summry = (double*)(_locals + 1000);
@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         int ecnt = 0;
         int errptr = 0;
         int iostat = 0;
-        int* isumry = (int*)(_locals + 2000);
+        int* isumry = (int*)(_large + 8192);
         int lftovr = 0;
         int nd = 0;
         int ni = 0;
@@ -982,14 +982,14 @@ public unsafe partial class SpiceLib
     private void _DAFTB_with_arena(int* xfrlun, byte* binfil, int binfil_len)
     {
         // DAFTB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFTB_core(xfrlun, binfil, binfil_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

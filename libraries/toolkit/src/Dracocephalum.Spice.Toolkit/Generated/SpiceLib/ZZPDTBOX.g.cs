@@ -529,14 +529,14 @@ public unsafe partial class SpiceLib
     private void _ZZPDTBOX_with_arena(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
         // ZZPDTBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPDTBOX_core(bounds, corpar, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -1078,14 +1078,14 @@ public unsafe partial class SpiceLib
     private void _GETFAT_with_arena(byte* file, int file_len, byte* arch, int arch_len, byte* kertyp, int kertyp_len)
     {
         // GETFAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GETFAT_core(file, file_len, arch, arch_len, kertyp, kertyp_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

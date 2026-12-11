@@ -660,15 +660,21 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5656];
+            byte* _onStack = stackalloc byte[2888];
             _locals = _onStack;
         }
-        byte* zzrqst = _locals + 5536;
-        byte* zzint = _locals + 5540;
-        byte* zzline = _locals + 5576;
+        byte* _large = _region.Start + 2888;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[2768];
+            _large = _largeOnStack;
+        }
+        byte* zzrqst = _locals + 2768;
+        byte* zzint = _locals + 2772;
+        byte* zzline = _locals + 2808;
         int i = 0;
         int* zzocod = (int*)_locals;
-        int* zzonam = (int*)(_locals + 2768);
+        int* zzonam = (int*)_large;
         int _i1 = 0;
 
         // $ Abstract
@@ -914,14 +920,14 @@ public unsafe partial class SpiceLib
     private void _ZZBODLST_with_arena(byte* device, int device_len, byte* reqst, int reqst_len)
     {
         // ZZBODLST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZBODLST_core(device, device_len, reqst, reqst_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

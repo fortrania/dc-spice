@@ -449,14 +449,14 @@ public unsafe partial class SpiceLib
     private void _RDKVAR_with_arena(byte* tabsym, int tabsym_len, int* tabptr, double* tabval, byte* name, int name_len, int* eof)
     {
         // RDKVAR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RDKVAR_core(tabsym, tabsym_len, tabptr, tabval, name, name_len, eof);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

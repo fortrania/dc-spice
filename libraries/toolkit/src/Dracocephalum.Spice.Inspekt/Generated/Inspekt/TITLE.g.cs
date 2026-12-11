@@ -296,14 +296,14 @@ public unsafe partial class InspektMain
     private void _TITLE_with_arena(byte* source, int source_len, int* n)
     {
         // TITLE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TITLE_core(source, source_len, n);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

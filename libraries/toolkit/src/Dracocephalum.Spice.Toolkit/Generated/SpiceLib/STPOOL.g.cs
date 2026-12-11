@@ -528,14 +528,14 @@ public unsafe partial class SpiceLib
     private void _STPOOL_with_arena(byte* item, int item_len, int* nth, byte* contin, int contin_len, byte* nthstr, int nthstr_len, int* size, int* found)
     {
         // STPOOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _STPOOL_core(item, item_len, nth, contin, contin_len, nthstr, nthstr_len, size, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -568,14 +568,14 @@ public unsafe partial class SpiceLib
     private void _DASADI_with_arena(int* handle, int* n, int* data)
     {
         // DASADI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASADI_core(handle, n, data);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

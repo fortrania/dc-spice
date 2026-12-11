@@ -522,14 +522,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKJSQZ_with_arena(int* jrsbas)
     {
         // ZZEKJSQZ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKJSQZ_core(jrsbas);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

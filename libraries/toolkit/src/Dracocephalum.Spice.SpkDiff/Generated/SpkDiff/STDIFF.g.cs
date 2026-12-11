@@ -1285,14 +1285,14 @@ public unsafe partial class SpkDiffMain
     private void _STDIFF_with_arena(double* sta, double* stb, double* cmpwin, int* nitr, double* times, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, int* sample, int* sigdig)
     {
         // STDIFF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _STDIFF_core(sta, stb, cmpwin, nitr, times, diftyp, diftyp_len, timfmt, timfmt_len, sample, sigdig);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

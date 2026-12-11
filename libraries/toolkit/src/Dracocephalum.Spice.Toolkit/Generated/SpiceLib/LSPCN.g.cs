@@ -552,14 +552,14 @@ public unsafe partial class SpiceLib
     private double _LSPCN_with_arena(byte* body, int body_len, double* et, byte* abcorr, int abcorr_len)
     {
         // LSPCN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _LSPCN_core(body, body_len, et, abcorr, abcorr_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

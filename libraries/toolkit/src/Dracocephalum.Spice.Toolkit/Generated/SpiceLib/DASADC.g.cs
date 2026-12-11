@@ -747,14 +747,14 @@ public unsafe partial class SpiceLib
     private void _DASADC_with_arena(int* handle, int* n, int* bpos, int* epos, byte* data, int data_len)
     {
         // DASADC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DASADC_core(handle, n, bpos, epos, data, data_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

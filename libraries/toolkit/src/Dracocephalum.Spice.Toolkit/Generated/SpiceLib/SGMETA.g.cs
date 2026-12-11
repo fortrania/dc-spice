@@ -670,14 +670,14 @@ public unsafe partial class SpiceLib
     private void _SGMETA_with_arena(int* handle, double* descr, int* mnemon, int* value)
     {
         // SGMETA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SGMETA_core(handle, descr, mnemon, value);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

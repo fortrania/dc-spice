@@ -300,14 +300,14 @@ public unsafe partial class TestUtil
     private void _CHCKXC_with_arena(int* except, byte* @short, int short_len, int* ok)
     {
         // CHCKXC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHCKXC_core(except, @short, short_len, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -414,14 +414,14 @@ public unsafe partial class SpiceLib
     private void _ZZPRSCOR_with_arena(byte* abcorr, int abcorr_len, int* attblk)
     {
         // ZZPRSCOR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPRSCOR_core(abcorr, abcorr_len, attblk);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

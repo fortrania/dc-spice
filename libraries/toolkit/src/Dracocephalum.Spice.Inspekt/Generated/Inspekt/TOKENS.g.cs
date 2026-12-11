@@ -370,14 +370,14 @@ public unsafe partial class InspektMain
     private void _TOKENS_with_arena(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
     {
         // TOKENS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TOKENS_core(action, action_len, source, source_len, n, token, token_len, length);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -143,14 +143,14 @@ public unsafe partial class TSpiceMain
     private void _T_CRCKDS_with_arena(int* segno, int* inst, double* start, double* stop, double* descr, int* gotav)
     {
         // T_CRCKDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_CRCKDS_core(segno, inst, start, stop, descr, gotav);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

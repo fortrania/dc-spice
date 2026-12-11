@@ -1092,14 +1092,14 @@ public unsafe partial class SpiceLib
     private void _ZZPRSMET_with_arena(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
     {
         // ZZPRSMET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPRSMET_core(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

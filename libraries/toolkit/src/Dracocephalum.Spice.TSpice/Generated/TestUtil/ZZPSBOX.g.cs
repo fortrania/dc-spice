@@ -352,14 +352,14 @@ public unsafe partial class TestUtil
     private void _ZZPSBOX_with_arena(double* a, double* b, double* c, double* vout, int* pout)
     {
         // ZZPSBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPSBOX_core(a, b, c, vout, pout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

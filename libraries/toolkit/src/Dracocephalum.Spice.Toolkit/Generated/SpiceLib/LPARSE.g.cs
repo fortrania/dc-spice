@@ -554,14 +554,14 @@ public unsafe partial class SpiceLib
     private void _LPARSE_with_arena(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
     {
         // LPARSE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LPARSE_core(list, list_len, delim, delim_len, nmax, n, items, items_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

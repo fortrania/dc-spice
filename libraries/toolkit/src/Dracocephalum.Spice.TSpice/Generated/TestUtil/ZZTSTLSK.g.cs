@@ -232,14 +232,14 @@ public unsafe partial class TestUtil
     private void _ZZTSTLSK_with_arena(byte* namels, int namels_len)
     {
         // ZZTSTLSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZTSTLSK_core(namels, namels_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -585,14 +585,14 @@ public unsafe partial class SpiceLib
     private void _ZZEDTMPT_with_arena(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
     {
         // ZZEDTMPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEDTMPT_core(umbral, a, b, c, r, axis, plnvec, point);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

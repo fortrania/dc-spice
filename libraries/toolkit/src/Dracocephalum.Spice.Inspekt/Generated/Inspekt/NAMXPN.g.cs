@@ -451,14 +451,14 @@ public unsafe partial class InspektMain
     private void _NAMXPN_with_arena(byte* commnd, int commnd_len, byte* pref, int pref_len, byte* error, int error_len)
     {
         // NAMXPN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NAMXPN_core(commnd, commnd_len, pref, pref_len, error, error_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

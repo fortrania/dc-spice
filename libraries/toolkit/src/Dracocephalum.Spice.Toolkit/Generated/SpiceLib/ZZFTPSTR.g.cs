@@ -467,14 +467,14 @@ public unsafe partial class SpiceLib
     private void _ZZFTPSTR_with_arena(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
     {
         // ZZFTPSTR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZFTPSTR_core(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

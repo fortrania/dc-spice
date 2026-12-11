@@ -814,14 +814,14 @@ public unsafe partial class SpiceLib
     private void _CHBIGR_with_arena(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
     {
         // CHBIGR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHBIGR_core(degp, cp, x2s, x, p, itgrlp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

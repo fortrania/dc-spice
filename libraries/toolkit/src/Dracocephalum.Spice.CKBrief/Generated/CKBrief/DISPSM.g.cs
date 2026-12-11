@@ -365,14 +365,14 @@ public unsafe partial class CKBriefMain
     private void _DISPSM_with_arena(int* nobj, int* ids, double* tstrts, double* tends, int* avfs, int* frames, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
         // DISPSM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DISPSM_core(nobj, ids, tstrts, tends, avfs, frames, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

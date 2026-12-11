@@ -559,14 +559,14 @@ public unsafe partial class TSpiceMain
     private void _T_XLTFWI_with_arena(int* input, int* numint, int* outbff, byte* output, int output_len)
     {
         // T_XLTFWI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_XLTFWI_core(input, numint, outbff, output, output_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

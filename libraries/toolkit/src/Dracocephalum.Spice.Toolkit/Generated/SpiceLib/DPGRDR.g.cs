@@ -818,14 +818,14 @@ public unsafe partial class SpiceLib
     private void _DPGRDR_with_arena(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
         // DPGRDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DPGRDR_core(body, body_len, x, y, z, re, f, jacobi);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

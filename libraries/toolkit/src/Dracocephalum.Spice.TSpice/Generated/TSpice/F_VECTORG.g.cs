@@ -188,15 +188,21 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4752];
+            byte* _onStack = stackalloc byte[3960];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 4984;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[792];
+            _large = _largeOnStack;
         }
         double* v_zero = (double*)_locals;
         double* v_indx = (double*)(_locals + 792);
         double* v_ran = (double*)(_locals + 1584);
         double* v_out = (double*)(_locals + 2376);
         double* v_expt = (double*)(_locals + 3168);
-        double* v_tmp = (double*)(_locals + 3960);
+        double* v_tmp = (double*)_large;
         double vecmag = 0;
         double eval = 0;
         double expt = 0;
@@ -583,14 +589,14 @@ public unsafe partial class TSpiceMain
     private void _F_VECTORG_with_arena(int* ok)
     {
         // F_VECTORG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_VECTORG_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

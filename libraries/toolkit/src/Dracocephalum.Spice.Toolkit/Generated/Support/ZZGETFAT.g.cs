@@ -751,14 +751,14 @@ public unsafe partial class Support
     private void _ZZGETFAT_with_arena(byte* file, int file_len, byte* arch, int arch_len, byte* type, int type_len, int* number)
     {
         // ZZGETFAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGETFAT_core(file, file_len, arch, arch_len, type, type_len, number);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

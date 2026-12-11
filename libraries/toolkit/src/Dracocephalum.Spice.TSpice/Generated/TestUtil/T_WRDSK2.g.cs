@@ -43,14 +43,14 @@ public unsafe partial class TestUtil
     private static void _T_WRDSK2_passes_T_TORCRV(object target, double* a1, double* a2, double* a3, double* a4)
     {
         TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.T_TORCRV(a1, a2, a3, a4);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -628,14 +628,14 @@ public unsafe partial class TestUtil
     private void _T_WRTPLT_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
     {
         // T_WRTPLT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_WRTPLT_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, nv, np, usrvrt, usrplt, makvtl, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -960,14 +960,14 @@ public unsafe partial class TestUtil
     private void _T_WRTPLZ_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
     {
         // T_WRTPLZ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_WRTPLZ_core(bodyid, surfid, frname, frname_len, nv, np, usrvrt, usrplt, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1348,14 +1348,14 @@ public unsafe partial class TestUtil
     private void _T_ELDSK2_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
     {
         // T_ELDSK2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_ELDSK2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1720,14 +1720,14 @@ public unsafe partial class TestUtil
     private void _T_ELDS2Z_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
     {
         // T_ELDS2Z called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_ELDS2Z_core(bodyid, surfid, frname, frname_len, nlon, nlat, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2033,14 +2033,14 @@ public unsafe partial class TestUtil
     private void _T_SMLDSK_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
         // T_SMLDSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_SMLDSK_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2352,14 +2352,14 @@ public unsafe partial class TestUtil
     private void _T_CG_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
         // T_CG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_CG_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -3008,14 +3008,14 @@ public unsafe partial class TestUtil
     private void _T_SECDS2_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, int* usepad, byte* dsk, int dsk_len)
     {
         // T_SECDS2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_SECDS2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -3446,14 +3446,14 @@ public unsafe partial class TestUtil
     private void _T_TORUS_with_arena(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
     {
         // T_TORUS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_TORUS_core(bodyid, surfid, frname, frname_len, npolyv, ncross, r, rcross, center, normal, dsk, dsk_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -263,14 +263,14 @@ public unsafe partial class SpiceLib
     private int _ZZEKESIZ_with_arena(int* handle, int* segdsc, int* coldsc, int* recptr)
     {
         // ZZEKESIZ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZEKESIZ_core(handle, segdsc, coldsc, recptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

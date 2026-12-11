@@ -594,14 +594,14 @@ public unsafe partial class SpiceLib
     private void _ZZSPKFAP_with_arena(void* trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* accobs, double* starg, double* lt, double* dlt)
     {
         // ZZSPKFAP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSPKFAP_core(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, accobs, starg, lt, dlt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

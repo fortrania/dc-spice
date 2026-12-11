@@ -1564,14 +1564,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFFVIN_with_arena(byte* inst, int inst_len, byte* tshape, int tshape_len, double* raydir, byte* target, int target_len, byte* tframe, int tframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
         // ZZGFFVIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFFVIN_core(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -2236,14 +2236,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFFVST_with_arena(double* time, int* vistat)
     {
         // ZZGFFVST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFFVST_core(time, vistat);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

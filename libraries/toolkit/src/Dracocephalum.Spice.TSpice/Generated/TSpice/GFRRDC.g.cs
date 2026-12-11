@@ -206,14 +206,14 @@ public unsafe partial class TSpiceMain
     private void _GFRRDC_with_arena(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // GFRRDC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _GFRRDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

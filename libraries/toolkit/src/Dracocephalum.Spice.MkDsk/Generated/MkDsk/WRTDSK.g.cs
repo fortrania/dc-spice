@@ -297,14 +297,14 @@ public unsafe partial class MkDskMain
     private void _WRTDSK_with_arena(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len, int* handle)
     {
         // WRTDSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _WRTDSK_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, handle);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

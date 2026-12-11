@@ -503,14 +503,14 @@ public unsafe partial class TSpiceMain
     private void _F_PXFRM2_with_arena(int* ok)
     {
         // F_PXFRM2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_PXFRM2_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -788,14 +788,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFCOQ_with_arena(byte* vecdef, int vecdef_len, byte* method, int method_len, int* trgid, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, int* ctrid, double* re, double* f, byte* crdnam, int crdnam_len, double* value, int* found)
     {
         // ZZGFCOQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFCOQ_core(vecdef, vecdef_len, method, method_len, trgid, et, @ref, ref_len, abcorr, abcorr_len, obsid, dref, dref_len, dvec, crdsys, crdsys_len, ctrid, re, f, crdnam, crdnam_len, value, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

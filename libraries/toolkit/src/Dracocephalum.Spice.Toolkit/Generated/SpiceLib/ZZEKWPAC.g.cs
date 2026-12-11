@@ -321,14 +321,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKWPAC_with_arena(int* handle, int* segdsc, int* nvals, int* l, byte* cvals, int cvals_len, int* p, int* @base)
     {
         // ZZEKWPAC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKWPAC_core(handle, segdsc, nvals, l, cvals, cvals_len, p, @base);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -579,14 +579,14 @@ public unsafe partial class SpiceLib
     private void _SURFPT_with_arena(double* positn, double* u, double* a, double* b, double* c, double* point, int* found)
     {
         // SURFPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SURFPT_core(positn, u, a, b, c, point, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

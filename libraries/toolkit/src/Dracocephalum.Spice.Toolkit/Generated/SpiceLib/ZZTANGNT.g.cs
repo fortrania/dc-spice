@@ -31,42 +31,42 @@ public unsafe partial class SpiceLib
     private static void _ZZTANGNT_passes_ZZTANSTA(object target, double* a1, int* a2, double* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.ZZTANSTA(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZTANGNT_passes_GFSTEP(object target, double* a1, double* a2)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZTANGNT_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -734,14 +734,14 @@ public unsafe partial class SpiceLib
     private void _ZZTANGNT_with_arena(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
     {
         // ZZTANGNT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZTANGNT_core(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -407,14 +407,14 @@ public unsafe partial class ChronosMain
     private double _LS_with_arena(int* body, double* et, byte* corr, int corr_len)
     {
         // LS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _LS_core(body, et, corr, corr_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

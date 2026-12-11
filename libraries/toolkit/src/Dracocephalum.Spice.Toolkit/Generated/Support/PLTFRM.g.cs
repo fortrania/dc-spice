@@ -242,14 +242,14 @@ public unsafe partial class Support
     private void _PLTFRM_with_arena(int* room, int* n, byte* attr, int attr_len)
     {
         // PLTFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PLTFRM_core(room, n, attr, attr_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

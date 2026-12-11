@@ -293,14 +293,14 @@ public unsafe partial class InspektMain
     private void _PARAMS_with_arena(byte* action, int action_len, byte* name, int name_len, int* value)
     {
         // PARAMS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PARAMS_core(action, action_len, name, name_len, value);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

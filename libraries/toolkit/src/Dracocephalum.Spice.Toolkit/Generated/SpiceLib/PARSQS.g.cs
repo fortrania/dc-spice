@@ -488,14 +488,14 @@ public unsafe partial class SpiceLib
     private void _PARSQS_with_arena(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
     {
         // PARSQS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PARSQS_core(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

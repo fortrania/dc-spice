@@ -163,27 +163,27 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4312];
+            byte* _onStack = stackalloc byte[2664];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 5336;
+        byte* _large = _region.Start + 3688;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[51216];
+            byte* _largeOnStack = stackalloc byte[52864];
             _large = _largeOnStack;
         }
-        byte* cset = _large;
-        byte* cvals = _large + 9180;
-        byte* lnvals = _large + 18210;
-        byte* title = _locals + 4072;
-        byte* xitemc = _large + 42210;
-        double* dset = (double*)_locals;
-        double* xitemd = (double*)(_locals + 1648);
+        byte* cset = _large + 1648;
+        byte* cvals = _large + 10828;
+        byte* lnvals = _large + 19858;
+        byte* title = _locals + 2424;
+        byte* xitemc = _large + 43858;
+        double* dset = (double*)_large;
+        double* xitemd = (double*)_locals;
         int card = 0;
         int i = 0;
-        int* iset = (int*)(_locals + 3248);
+        int* iset = (int*)(_locals + 1600);
         int n = 0;
-        int* xitemi = (int*)(_locals + 3672);
+        int* xitemi = (int*)(_locals + 2024);
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
@@ -799,14 +799,14 @@ public unsafe partial class TSpiceMain
     private void _F_INSERT_with_arena(int* ok)
     {
         // F_INSERT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_INSERT_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 

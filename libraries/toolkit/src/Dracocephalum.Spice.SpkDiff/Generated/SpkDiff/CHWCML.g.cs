@@ -2426,14 +2426,14 @@ public unsafe partial class SpkDiffMain
     private void _CHWCML_with_arena(byte* line, int line_len, byte* spk, int spk_len, byte* bodnam, int bodnam_len, int* bodid, byte* cennam, int cennam_len, int* cenid, byte* frame, int frame_len, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sample, int* sigdig)
     {
         // CHWCML called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHWCML_core(line, line_len, spk, spk_len, bodnam, bodnam_len, bodid, cennam, cennam_len, cenid, frame, frame_len, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sample, sigdig);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

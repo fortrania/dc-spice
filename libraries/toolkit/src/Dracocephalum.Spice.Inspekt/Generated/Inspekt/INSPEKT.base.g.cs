@@ -25,42 +25,42 @@ public unsafe partial class InspektMain
     private static void _INSPEKT_base_passes_NSPINT(object target, byte* a1, int a1_len)
     {
         InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.NSPINT(a1, a1_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _INSPEKT_base_passes_PREPRC(object target, byte* a1, int a1_len, byte* a2, int a2_len)
     {
         InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.PREPRC(a1, a1_len, a2, a2_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _INSPEKT_base_passes_INSPKN(object target, byte* a1, int a1_len, byte* a2, int a2_len)
     {
         InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.INSPKN(a1, a1_len, a2, a2_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -370,14 +370,14 @@ public unsafe partial class InspektMain
     private void _INSPEKT_base_with_arena()
     {
         // _INSPEKT_base called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _INSPEKT_base_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

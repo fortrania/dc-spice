@@ -208,14 +208,14 @@ public unsafe partial class Support
     private bool _M2BODY_with_arena(byte* word, int word_len)
     {
         // M2BODY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _M2BODY_core(word, word_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

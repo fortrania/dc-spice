@@ -337,14 +337,14 @@ public unsafe partial class SpiceLib
     private void _SPKE20_with_arena(double* et, double* record, double* xyzdot)
     {
         // SPKE20 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKE20_core(et, record, xyzdot);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

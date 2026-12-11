@@ -277,14 +277,14 @@ public unsafe partial class SpiceLib
     private void _MTXM_with_arena(double* m1, double* m2, double* mout)
     {
         // MTXM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _MTXM_core(m1, m2, mout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

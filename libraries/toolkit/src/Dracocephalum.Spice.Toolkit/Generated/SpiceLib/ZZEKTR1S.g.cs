@@ -952,14 +952,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTR1S_with_arena(int* handle, int* tree, int* size, int* values)
     {
         // ZZEKTR1S called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKTR1S_core(handle, tree, size, values);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

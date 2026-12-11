@@ -468,14 +468,14 @@ public unsafe partial class SpiceLib
     private void _ZZBODKER_with_arena(byte* names, int names_len, byte* nornam, int nornam_len, int* codes, int* nvals, int* extker, int* bnmlst, int* bnmpol, byte* bnmnms, int bnmnms_len, int* bnmidx, int* bidlst, int* bidpol, int* bidids, int* bididx)
     {
         // ZZBODKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZBODKER_core(names, names_len, nornam, nornam_len, codes, nvals, extker, bnmlst, bnmpol, bnmnms, bnmnms_len, bnmidx, bidlst, bidpol, bidids, bididx);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

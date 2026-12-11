@@ -509,14 +509,14 @@ public unsafe partial class SpiceLib
     private void _ZZDAFGFR_with_arena(int* handle, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* found)
     {
         // ZZDAFGFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDAFGFR_core(handle, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

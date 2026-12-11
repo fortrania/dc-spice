@@ -297,13 +297,13 @@ public unsafe partial class ChronosMain
         byte* _locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[18376];
+            byte* _onStack = stackalloc byte[4368];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 18376;
+        byte* _large = _region.Start + 4368;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[38912];
+            byte* _largeOnStack = stackalloc byte[52920];
             _large = _largeOnStack;
         }
         byte* ckfn = _locals + 396;
@@ -320,28 +320,28 @@ public unsafe partial class ChronosMain
         byte* spkfn = _locals + 3212;
         byte* tofrmt = _locals + 3468;
         byte* clvals = _large;
-        byte* cmdlin = _locals + 3724;
-        byte* hline = _locals + 5772;
-        byte* unprsd = _locals + 7820;
-        byte* line = _locals + 9868;
-        byte* setpfn = _locals + 11916;
-        byte* censtr = _locals + 12172;
-        byte* clkeys = _locals + 12204;
-        byte* curkey = _locals + 12812;
-        byte* deftyp = _locals + 12844;
-        byte* fromts = _locals + 12972;
-        byte* fromtt = _locals + 13004;
-        byte* ftyp = _locals + 13036;
-        byte* hwd = _locals + 13068;
-        byte* hword = _locals + 13100;
-        byte* lsttim = _locals + 13132;
-        byte* scstr = _locals + 13164;
-        byte* solids = _locals + 13196;
-        byte* systms = _locals + 13228;
-        byte* tots = _locals + 13356;
-        byte* tott = _locals + 13388;
-        byte* types = _locals + 13420;
-        byte* fmtpic = _locals + 13740;
+        byte* cmdlin = _large + 38912;
+        byte* hline = _large + 40960;
+        byte* unprsd = _large + 43008;
+        byte* line = _large + 45056;
+        byte* setpfn = _large + 47104;
+        byte* censtr = _locals + 3724;
+        byte* clkeys = _large + 47360;
+        byte* curkey = _locals + 3756;
+        byte* deftyp = _locals + 3788;
+        byte* fromts = _locals + 3916;
+        byte* fromtt = _locals + 3948;
+        byte* ftyp = _locals + 3980;
+        byte* hwd = _locals + 4012;
+        byte* hword = _locals + 4044;
+        byte* lsttim = _locals + 4076;
+        byte* scstr = _locals + 4108;
+        byte* solids = _locals + 4140;
+        byte* systms = _locals + 4172;
+        byte* tots = _locals + 4300;
+        byte* tott = _locals + 4332;
+        byte* types = _large + 47968;
+        byte* fmtpic = _large + 48288;
         int bodyid = 0;
         int frsidx = 0;
         int frtidx = 0;
@@ -365,7 +365,7 @@ public unsafe partial class ChronosMain
         int ok = 0;
         int* systyp = (int*)(_locals + 236);
         int envstp = 0;
-        byte* _s1 = _locals + 16300;
+        byte* _s1 = _large + 50848;
         int _i1 = 0;
         int _i2 = 0;
 
@@ -1276,14 +1276,14 @@ public unsafe partial class ChronosMain
     private void _CHRONOS_with_arena()
     {
         // CHRONOS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHRONOS_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -476,14 +476,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRPI_with_arena(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
     {
         // ZZEKTRPI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKTRPI_core(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

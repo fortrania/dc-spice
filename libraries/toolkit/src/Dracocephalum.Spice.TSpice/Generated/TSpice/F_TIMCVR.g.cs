@@ -172,18 +172,24 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[7960];
+            byte* _onStack = stackalloc byte[4120];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 5144;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[3840];
+            _large = _largeOnStack;
         }
         byte* pictur = _locals;
         byte* expctd = _locals + 80;
         byte* ftime = _locals + 3920;
-        byte* times = _locals + 4000;
-        byte* name = _locals + 7840;
+        byte* times = _large;
+        byte* name = _locals + 4000;
         double et = 0;
         int i = 0;
         int j = 0;
-        byte* _s1 = _locals + 7872;
+        byte* _s1 = _locals + 4032;
         int _i1 = 0;
 
         //
@@ -1768,14 +1774,14 @@ public unsafe partial class TSpiceMain
     private void _F_TIMCVR_with_arena(int* ok)
     {
         // F_TIMCVR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_TIMCVR_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

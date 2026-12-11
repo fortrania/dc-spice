@@ -108,14 +108,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISEDPT_with_arena(double* pt, double* a, double* b, double* c, int* ok)
     {
         // T_ISEDPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_ISEDPT_core(pt, a, b, c, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

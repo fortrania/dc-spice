@@ -285,14 +285,14 @@ public unsafe partial class SpacitMain
     private void _CKGSS_with_arena(byte* segid, int segid_len, int* segins, int* segfrm, int* segtyp, int* segrts, double* segbtm, double* segetm, int* segbad, int* segead)
     {
         // CKGSS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKGSS_core(segid, segid_len, segins, segfrm, segtyp, segrts, segbtm, segetm, segbad, segead);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

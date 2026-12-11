@@ -505,14 +505,14 @@ public unsafe partial class SpiceLib
     private void _PCKFRM_with_arena(byte* pckfnm, int pckfnm_len, int* ids)
     {
         // PCKFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PCKFRM_core(pckfnm, pckfnm_len, ids);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

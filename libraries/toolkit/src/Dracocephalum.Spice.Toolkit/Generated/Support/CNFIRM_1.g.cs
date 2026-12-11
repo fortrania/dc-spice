@@ -250,14 +250,14 @@ public unsafe partial class Support
     private void _CNFIRM_1_with_arena(byte* prmpt, int prmpt_len, int* torf)
     {
         // CNFIRM_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CNFIRM_1_core(prmpt, prmpt_len, torf);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

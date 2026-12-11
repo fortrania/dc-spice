@@ -41,84 +41,84 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZGFCSLV_passes_GFSTEP(object target, double* a1, double* a2)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREPI(a1, a2, a2_len, a3, a3_len);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREPF(object target)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             library.GFREPF();
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _F_ZZGFCSLV_passes_GFBAIL(object target)
     {
         global::Dracocephalum.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Dracocephalum.Spice.Toolkit.SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.GFBAIL();
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 

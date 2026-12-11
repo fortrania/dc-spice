@@ -569,14 +569,14 @@ public unsafe partial class SpiceLib
     private void _ZZSRFKER_with_arena(byte* kernam, int kernam_len, byte* nornam, int nornam_len, int* kersid, int* kerbid, int* extker, int* nkvar, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
         // ZZSRFKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSRFKER_core(kernam, kernam_len, nornam, nornam_len, kersid, kerbid, extker, nkvar, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

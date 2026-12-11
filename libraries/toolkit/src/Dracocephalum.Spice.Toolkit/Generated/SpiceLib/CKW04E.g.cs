@@ -391,14 +391,14 @@ public unsafe partial class SpiceLib
     private void _CKW04E_with_arena(int* handle, double* endtim)
     {
         // CKW04E called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKW04E_core(handle, endtim);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

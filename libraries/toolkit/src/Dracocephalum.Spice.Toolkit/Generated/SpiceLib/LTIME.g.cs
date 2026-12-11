@@ -433,14 +433,14 @@ public unsafe partial class SpiceLib
     private void _LTIME_with_arena(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
     {
         // LTIME called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LTIME_core(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

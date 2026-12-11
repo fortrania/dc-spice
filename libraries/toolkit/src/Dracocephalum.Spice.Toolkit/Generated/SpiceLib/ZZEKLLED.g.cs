@@ -361,14 +361,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKLLED_with_arena(int* handle, int* segdsc, int* coldsc, double* dkey, int* prvloc, int* prvptr)
     {
         // ZZEKLLED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKLLED_core(handle, segdsc, coldsc, dkey, prvloc, prvptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

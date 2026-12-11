@@ -637,14 +637,14 @@ public unsafe partial class SpiceLib
     private void _ZZREFCH1_with_arena(int* frame1, int* frame2, double* et, double* rotate)
     {
         // ZZREFCH1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZREFCH1_core(frame1, frame2, et, rotate);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

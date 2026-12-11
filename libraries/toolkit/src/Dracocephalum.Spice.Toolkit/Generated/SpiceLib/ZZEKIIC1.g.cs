@@ -301,14 +301,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKIIC1_with_arena(int* handle, int* segdsc, int* coldsc, byte* ckey, int ckey_len, int* recptr, int* @null)
     {
         // ZZEKIIC1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKIIC1_core(handle, segdsc, coldsc, ckey, ckey_len, recptr, @null);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

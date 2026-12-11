@@ -672,14 +672,14 @@ public unsafe partial class TestUtil
     private void _ZZPSTUBE_with_arena(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
     {
         // ZZPSTUBE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPSTUBE_core(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

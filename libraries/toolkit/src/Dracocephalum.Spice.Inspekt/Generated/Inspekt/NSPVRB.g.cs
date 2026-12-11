@@ -280,14 +280,14 @@ public unsafe partial class InspektMain
     private void _NSPVRB_with_arena(int* idlist, int* n, int* from, int* to, int* every)
     {
         // NSPVRB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NSPVRB_core(idlist, n, from, to, every);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

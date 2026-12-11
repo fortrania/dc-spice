@@ -422,14 +422,14 @@ public unsafe partial class SpiceLib
     private void _INT2HX_with_arena(int* number, byte* @string, int string_len, int* length)
     {
         // INT2HX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _INT2HX_core(number, @string, string_len, length);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

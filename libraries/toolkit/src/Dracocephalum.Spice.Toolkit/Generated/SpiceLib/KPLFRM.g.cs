@@ -722,14 +722,14 @@ public unsafe partial class SpiceLib
     private void _KPLFRM_with_arena(int* frmcls, int* idset)
     {
         // KPLFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _KPLFRM_core(frmcls, idset);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

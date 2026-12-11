@@ -1090,14 +1090,14 @@ public unsafe partial class SpiceLib
     private void _AZLCPO_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, int* azccw, int* elplsz, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* azlsta, double* lt)
     {
         // AZLCPO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _AZLCPO_core(method, method_len, target, target_len, et, abcorr, abcorr_len, azccw, elplsz, obspos, obsctr, obsctr_len, obsref, obsref_len, azlsta, lt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

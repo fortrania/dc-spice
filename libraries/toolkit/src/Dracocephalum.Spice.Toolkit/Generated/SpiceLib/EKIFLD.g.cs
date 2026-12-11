@@ -702,14 +702,14 @@ public unsafe partial class SpiceLib
     private void _EKIFLD_with_arena(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
     {
         // EKIFLD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKIFLD_core(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

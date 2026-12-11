@@ -599,14 +599,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKSEMC_with_arena(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKSEMC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKSEMC_core(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

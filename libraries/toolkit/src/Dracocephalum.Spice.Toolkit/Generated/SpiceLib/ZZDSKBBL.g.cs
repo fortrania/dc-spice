@@ -43,14 +43,14 @@ public unsafe partial class SpiceLib
     private static bool _ZZDSKBBL_passes_ZZDSKNOT(object target, int* a1, int* a2, double* a3)
     {
         SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.ZZDSKNOT(a1, a2, a3);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -306,14 +306,14 @@ public unsafe partial class SpiceLib
     private void _ZZDSKBBL_with_arena(int* bodyid)
     {
         // ZZDSKBBL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZDSKBBL_core(bodyid);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

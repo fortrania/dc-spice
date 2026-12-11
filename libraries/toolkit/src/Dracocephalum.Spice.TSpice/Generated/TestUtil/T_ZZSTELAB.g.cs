@@ -409,14 +409,14 @@ public unsafe partial class TestUtil
     private void _T_ZZSTELAB_with_arena(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
         // T_ZZSTELAB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_ZZSTELAB_core(xmit, accobs, vobs, starg, scorr, dscorr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

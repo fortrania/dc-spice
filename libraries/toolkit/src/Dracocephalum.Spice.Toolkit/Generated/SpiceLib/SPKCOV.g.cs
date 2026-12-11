@@ -772,14 +772,14 @@ public unsafe partial class SpiceLib
     private void _SPKCOV_with_arena(byte* spkfnm, int spkfnm_len, int* idcode, double* cover)
     {
         // SPKCOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SPKCOV_core(spkfnm, spkfnm_len, idcode, cover);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

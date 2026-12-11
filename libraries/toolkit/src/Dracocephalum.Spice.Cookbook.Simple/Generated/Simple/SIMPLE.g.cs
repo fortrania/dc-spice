@@ -408,14 +408,14 @@ public unsafe partial class SimpleMain
     private void _SIMPLE_with_arena()
     {
         // SIMPLE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SIMPLE_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

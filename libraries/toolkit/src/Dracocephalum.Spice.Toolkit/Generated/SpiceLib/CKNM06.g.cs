@@ -602,14 +602,14 @@ public unsafe partial class SpiceLib
     private void _CKNM06_with_arena(int* handle, double* descr, int* nmini)
     {
         // CKNM06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CKNM06_core(handle, descr, nmini);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

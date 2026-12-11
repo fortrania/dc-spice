@@ -310,13 +310,13 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 8;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[5152];
+            byte* _onStack = stackalloc byte[4152];
             _locals = _onStack;
         }
-        byte* _large = _region.Start + 5160;
+        byte* _large = _region.Start + 4160;
         if (_region.LargeSource == BufferSource.Stack)
         {
-            byte* _largeOnStack = stackalloc byte[8192];
+            byte* _largeOnStack = stackalloc byte[9200];
             _large = _largeOnStack;
         }
         byte* idword = _locals + 3000;
@@ -342,7 +342,7 @@ public unsafe partial class SpiceLib
         int numlft = 0;
         int snmlen = 0;
         int found = 0;
-        byte* _s1 = _locals + 4148;
+        byte* _s1 = _large + 8192;
         int _i1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int xfrlun_value = *xfrlun;
@@ -904,14 +904,14 @@ public unsafe partial class SpiceLib
     private void _DAFBT_with_arena(byte* binfil, int binfil_len, int* xfrlun)
     {
         // DAFBT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DAFBT_core(binfil, binfil_len, xfrlun);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

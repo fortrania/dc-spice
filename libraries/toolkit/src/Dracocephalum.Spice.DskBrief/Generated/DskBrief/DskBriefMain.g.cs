@@ -28,7 +28,7 @@ public unsafe partial class DskBriefMain : FortranLibrary, IFortranLibrary<DskBr
     private readonly FortranContext _context;
     private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
-    private readonly BufferRegion _region;
+    private readonly StaticLayoutRegion _region;
     private readonly global::Dracocephalum.Spice.Toolkit.SpiceLib _SpiceLib;
     private readonly global::Dracocephalum.Spice.Toolkit.Support _Support;
 
@@ -49,7 +49,7 @@ public unsafe partial class DskBriefMain : FortranLibrary, IFortranLibrary<DskBr
         _context = context;
         _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.Arena.Register("Dracocephalum.Spice.DskBrief", 165720, 545904, ["Dracocephalum.Spice.Toolkit"], LocalBufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register("Dracocephalum.Spice.DskBrief", 165720, 545904, ["Dracocephalum.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
     }
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>

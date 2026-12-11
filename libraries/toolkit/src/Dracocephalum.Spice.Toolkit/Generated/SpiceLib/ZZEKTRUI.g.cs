@@ -660,14 +660,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKTRUI_with_arena(int* handle, int* tree, int* key, int* value, int* overfl)
     {
         // ZZEKTRUI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKTRUI_core(handle, tree, key, value, overfl);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

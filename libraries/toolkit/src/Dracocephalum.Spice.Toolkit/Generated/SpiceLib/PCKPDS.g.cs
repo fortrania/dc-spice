@@ -331,14 +331,14 @@ public unsafe partial class SpiceLib
     private void _PCKPDS_with_arena(int* body, byte* frame, int frame_len, int* type, double* first, double* last, double* descr)
     {
         // PCKPDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PCKPDS_core(body, frame, frame_len, type, first, last, descr);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

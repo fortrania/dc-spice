@@ -219,14 +219,14 @@ public unsafe partial class TSpiceMain
     private bool _T_ISNPEL_with_arena(double* viewpt, double* ellips, double* pnear, double* d, int* ok)
     {
         // T_ISNPEL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _T_ISNPEL_core(viewpt, ellips, pnear, d, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

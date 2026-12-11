@@ -246,14 +246,14 @@ public unsafe partial class Support
     private void _PRTRAP_with_arena(byte* command, int command_len, int* tran)
     {
         // PRTRAP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PRTRAP_core(command, command_len, tran);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

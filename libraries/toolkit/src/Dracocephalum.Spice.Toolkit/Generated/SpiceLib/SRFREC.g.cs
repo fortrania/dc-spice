@@ -421,14 +421,14 @@ public unsafe partial class SpiceLib
     private void _SRFREC_with_arena(int* body, double* lon, double* lat, double* rectan)
     {
         // SRFREC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SRFREC_core(body, lon, lat, rectan);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

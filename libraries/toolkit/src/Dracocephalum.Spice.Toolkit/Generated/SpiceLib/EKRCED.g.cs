@@ -359,14 +359,14 @@ public unsafe partial class SpiceLib
     private void _EKRCED_with_arena(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
     {
         // EKRCED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EKRCED_core(handle, segno, recno, column, column_len, nvals, dvals, isnull);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

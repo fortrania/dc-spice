@@ -862,14 +862,14 @@ public unsafe partial class SpiceLib
     private void _LXDFID_with_arena(int* idspec)
     {
         // LXDFID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LXDFID_core(idspec);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1198,14 +1198,14 @@ public unsafe partial class SpiceLib
     private void _LXCSID_with_arena(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
         // LXCSID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _LXCSID_core(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

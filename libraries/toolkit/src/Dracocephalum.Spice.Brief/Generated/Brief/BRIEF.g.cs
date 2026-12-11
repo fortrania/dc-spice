@@ -41,42 +41,42 @@ public unsafe partial class BriefMain
     private static bool _BRIEF_passes_IDMCH(object target, int* a1, int* a2)
     {
         BriefMain library = Unsafe.As<BriefMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.IDMCH(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static int _BRIEF_passes_BIGGER(object target, int* a1, int* a2)
     {
         BriefMain library = Unsafe.As<BriefMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.BIGGER(a1, a2);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static int _BRIEF_passes_INC(object target, int* a1)
     {
         BriefMain library = Unsafe.As<BriefMain>(target);
-        library.Context.Arena.Push();
+        library.Context.StaticLayoutArena.Push();
         try
         {
             return library.INC(a1);
         }
         finally
         {
-            library.Context.Arena.Pop();
+            library.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -3253,14 +3253,14 @@ public unsafe partial class BriefMain
     private void _BRIEF_with_arena()
     {
         // BRIEF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _BRIEF_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

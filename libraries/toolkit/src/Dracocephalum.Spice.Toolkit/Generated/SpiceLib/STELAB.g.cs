@@ -484,14 +484,14 @@ public unsafe partial class SpiceLib
     private void _STELAB_with_arena(double* pobj, double* vobs, double* appobj)
     {
         // STELAB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _STELAB_core(pobj, vobs, appobj);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

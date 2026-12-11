@@ -581,20 +581,26 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 374784;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4432];
+            byte* _onStack = stackalloc byte[2592];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 377376;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[1840];
+            _large = _largeOnStack;
         }
         byte* device = _locals;
         byte* line = _locals + 255;
         byte* lmsg = _locals + 335;
         byte* name = _locals + 2175;
-        byte* outwrd = _locals + 2207;
-        byte* smsg = _locals + 4047;
-        byte* tmpmsg = _locals + 4072;
-        byte* upword = _locals + 4177;
-        byte* versn = _locals + 4186;
-        byte* words = _locals + 4266;
-        byte* xmsg = _locals + 4311;
+        byte* outwrd = _large;
+        byte* smsg = _locals + 2207;
+        byte* tmpmsg = _locals + 2232;
+        byte* upword = _locals + 2337;
+        byte* versn = _locals + 2346;
+        byte* words = _locals + 2426;
+        byte* xmsg = _locals + 2471;
         int depth = 0;
         int i = 0;
         int index = 0;
@@ -609,7 +615,7 @@ public unsafe partial class SpiceLib
         int output = 0;
         int @short = 0;
         int trace = 0;
-        byte* _s1 = _locals + 4391;
+        byte* _s1 = _locals + 2551;
         int _i1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
@@ -1051,14 +1057,14 @@ public unsafe partial class SpiceLib
     private void _OUTMSG_with_arena(byte* list, int list_len)
     {
         // OUTMSG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _OUTMSG_core(list, list_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

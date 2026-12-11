@@ -427,14 +427,14 @@ public unsafe partial class DskBriefMain
     private void _DSKB04_with_arena(int* handle, int* dladsc, int* mxitpd, int* mxxd, int* mxnvd, int* nr, int* nc, double* co1psz, double* co2psz, double* cent1, double* cent2, int* nullok, double* nulval, double* itpdsc, double* xdsc, double* nvdsc)
     {
         // DSKB04 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _DSKB04_core(handle, dladsc, mxitpd, mxxd, mxnvd, nr, nc, co1psz, co2psz, cent1, cent2, nullok, nulval, itpdsc, xdsc, nvdsc);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -1678,14 +1678,14 @@ public unsafe partial class SpiceLib
     private void _SCAN_with_arena(byte* @string, int string_len, byte* marks, int marks_len, int* mrklen, int* pnters, int* room, int* start, int* ntokns, int* ident, int* beg, int* end)
     {
         // SCAN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _SCAN_core(@string, string_len, marks, marks_len, mrklen, pnters, room, start, ntokns, ident, beg, end);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

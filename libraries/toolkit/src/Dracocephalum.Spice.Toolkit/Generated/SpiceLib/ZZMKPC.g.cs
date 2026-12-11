@@ -229,14 +229,14 @@ public unsafe partial class SpiceLib
     private void _ZZMKPC_with_arena(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
     {
         // ZZMKPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZMKPC_core(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

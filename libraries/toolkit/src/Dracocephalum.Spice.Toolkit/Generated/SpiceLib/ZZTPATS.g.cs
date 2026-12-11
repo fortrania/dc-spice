@@ -979,14 +979,14 @@ public unsafe partial class SpiceLib
     private bool _ZZTPATS_with_arena(int* room, int* nknown, byte* known, int known_len, byte* meanng, int meanng_len)
     {
         // ZZTPATS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             return _ZZTPATS_core(room, nknown, known, known_len, meanng, meanng_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

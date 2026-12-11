@@ -558,14 +558,14 @@ public unsafe partial class SpiceLib
     private void _ZZSRFINI_with_arena(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
         // ZZSRFINI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZSRFINI_core(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

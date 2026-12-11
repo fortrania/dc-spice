@@ -1093,14 +1093,14 @@ public unsafe partial class SpiceLib
     private void _ZZGFSSIN_with_arena(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, int* dctr, double* dvec, double* radii, double* state, int* found)
     {
         // ZZGFSSIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGFSSIN_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -537,14 +537,14 @@ public unsafe partial class SpiceLib
     private void _ZZEKBS02_with_arena(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, int* cdscrs, int* segno)
     {
         // ZZEKBS02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZEKBS02_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, cdscrs, segno);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

@@ -211,14 +211,14 @@ public unsafe partial class TestUtil
     private void _TSTLSK_with_arena()
     {
         // TSTLSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _TSTLSK_core();
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

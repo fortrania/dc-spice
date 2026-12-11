@@ -366,14 +366,14 @@ public unsafe partial class TestUtil
     private void _T_XFORM_with_arena(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
     {
         // T_XFORM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _T_XFORM_core(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

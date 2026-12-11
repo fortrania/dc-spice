@@ -90,14 +90,14 @@ public unsafe partial class TSpiceMain
     private void _CHKCDS_with_arena(int* cdrec, int* xcdrec, int* ok)
     {
         // CHKCDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _CHKCDS_core(cdrec, xcdrec, ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

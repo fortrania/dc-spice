@@ -162,18 +162,24 @@ public unsafe partial class TSpiceMain
         byte* _locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[4216];
+            byte* _onStack = stackalloc byte[1032];
             _locals = _onStack;
+        }
+        byte* _large = _region.Start + 2056;
+        if (_region.LargeSource == BufferSource.Stack)
+        {
+            byte* _largeOnStack = stackalloc byte[3184];
+            _large = _largeOnStack;
         }
         byte* chritm = _locals;
         byte* delim = _locals + 10;
         byte* delims = _locals + 11;
         byte* list = _locals + 91;
         byte* items = _locals + 171;
-        byte* itmset = _locals + 471;
-        byte* naritm = _locals + 3651;
-        byte* title = _locals + 3671;
-        byte* xitems = _locals + 3911;
+        byte* itmset = _large;
+        byte* naritm = _locals + 471;
+        byte* title = _locals + 491;
+        byte* xitems = _locals + 731;
         int n = 0;
         int nmax = 0;
         int _i1 = 0;
@@ -837,14 +843,14 @@ public unsafe partial class TSpiceMain
     private void _F_LPARSE_with_arena(int* ok)
     {
         // F_LPARSE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _F_LPARSE_core(ok);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

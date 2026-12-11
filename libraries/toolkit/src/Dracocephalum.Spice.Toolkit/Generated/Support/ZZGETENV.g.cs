@@ -405,14 +405,14 @@ public unsafe partial class Support
     private void _ZZGETENV_with_arena(byte* envvar, int envvar_len, byte* value, int value_len)
     {
         // ZZGETENV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZGETENV_core(envvar, envvar_len, value, value_len);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

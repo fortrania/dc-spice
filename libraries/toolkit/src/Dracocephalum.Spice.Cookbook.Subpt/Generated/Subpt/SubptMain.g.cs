@@ -28,7 +28,7 @@ public unsafe partial class SubptMain : FortranLibrary, IFortranLibrary<SubptMai
     private readonly FortranContext _context;
     private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
-    private readonly BufferRegion _region;
+    private readonly StaticLayoutRegion _region;
     private readonly global::Dracocephalum.Spice.Toolkit.SpiceLib _SpiceLib;
 
     /// <summary>Initializes a new instance of the <see cref="SubptMain"/> class as part of a program.</summary>
@@ -47,7 +47,7 @@ public unsafe partial class SubptMain : FortranLibrary, IFortranLibrary<SubptMai
         _context = context;
         _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.Arena.Register("Dracocephalum.Spice.Cookbook.Subpt", 808, 380992, ["Dracocephalum.Spice.Toolkit"], LocalBufferPlacement.Balanced, hasLargeBuffers: false);
+        _region = context.StaticLayoutArena.Register("Dracocephalum.Spice.Cookbook.Subpt", 808, 380992, ["Dracocephalum.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: false);
     }
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>

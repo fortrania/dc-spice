@@ -665,14 +665,14 @@ public unsafe partial class SpiceLib
     private void _EDLIMB_with_arena(double* a, double* b, double* c, double* viewpt, double* limb)
     {
         // EDLIMB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _EDLIMB_core(a, b, c, viewpt, limb);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

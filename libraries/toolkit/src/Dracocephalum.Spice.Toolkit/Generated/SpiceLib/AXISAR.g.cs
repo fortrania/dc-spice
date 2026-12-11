@@ -441,14 +441,14 @@ public unsafe partial class SpiceLib
     private void _AXISAR_with_arena(double* axis, double* angle, double* r)
     {
         // AXISAR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _AXISAR_core(axis, angle, r);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

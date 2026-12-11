@@ -299,14 +299,14 @@ public unsafe partial class SpiceLib
     private void _PRSINT_with_arena(byte* @string, int string_len, int* intval)
     {
         // PRSINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PRSINT_core(@string, string_len, intval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

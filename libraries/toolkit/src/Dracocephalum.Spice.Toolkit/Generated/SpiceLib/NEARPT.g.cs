@@ -2144,14 +2144,14 @@ public unsafe partial class SpiceLib
     private void _NEARPT_with_arena(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
     {
         // NEARPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _NEARPT_core(positn, a, b, c, npoint, alt);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

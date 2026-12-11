@@ -201,14 +201,14 @@ public unsafe partial class BriefMain
     private void _RNDEM_with_arena(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
         // RNDEM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _RNDEM_core(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

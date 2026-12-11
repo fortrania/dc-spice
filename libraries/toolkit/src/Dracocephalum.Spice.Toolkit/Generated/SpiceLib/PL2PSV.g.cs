@@ -331,14 +331,14 @@ public unsafe partial class SpiceLib
     private void _PL2PSV_with_arena(double* plane, double* point, double* span1, double* span2)
     {
         // PL2PSV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _PL2PSV_core(plane, point, span1, span2);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }

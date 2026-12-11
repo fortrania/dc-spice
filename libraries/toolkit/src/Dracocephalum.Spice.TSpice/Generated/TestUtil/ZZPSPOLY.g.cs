@@ -300,14 +300,14 @@ public unsafe partial class TestUtil
     private void _ZZPSPOLY_with_arena(int* n, double* vrtces, double* vout, int* pout)
     {
         // ZZPSPOLY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.Arena.Push();
+        _context.StaticLayoutArena.Push();
         try
         {
             _ZZPSPOLY_core(n, vrtces, vout, pout);
         }
         finally
         {
-            _context.Arena.Pop();
+            _context.StaticLayoutArena.Pop();
         }
     }
 }
